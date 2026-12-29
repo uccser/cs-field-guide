@@ -1,0 +1,125 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  // Shared baseline across the theme-family repos — keep in step with the
+  // other sites (the anu-theme-sync skill owns the canon). Repo-specific
+  // deltas go below the marked line.
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error"
+  },
+  "plugins": ["typescript", "import", "unicorn", "oxc"],
+  "env": {
+    "builtin": true,
+    "browser": true,
+    "node": true,
+    "es2024": true
+  },
+  "options": {
+    "typeAware": true
+  },
+  "jsPlugins": [
+    "@e18e/eslint-plugin",
+    "eslint-plugin-no-only-tests",
+    "eslint-plugin-perfectionist",
+    "eslint-plugin-unused-imports"
+  ],
+  "rules": {
+    "eqeqeq": ["error", "always", { "null": "ignore" }],
+    "no-warning-comments": ["error", { "terms": ["@nocommit"] }],
+    "import/no-self-import": "error",
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
+    "oxc/no-map-spread": "off",
+    "no-only-tests/no-only-tests": "error",
+    "unused-imports/no-unused-imports": "error",
+    "perfectionist/sort-named-imports": "error",
+    "perfectionist/sort-heritage-clauses": "error",
+    // the e18e "recommended" preset, enumerated because oxlint's jsPlugins
+    // bridge can't consume ESLint flat-config presets — minus
+    // prefer-static-regex, whose module-scope-hoisting churn (~260 sites
+    // family-wide, mostly tests and build scripts) isn't worth the perf
+    "e18e/ban-dependencies": "error",
+    "e18e/prefer-array-at": "error",
+    "e18e/prefer-array-fill": "error",
+    "e18e/prefer-array-from-map": "error",
+    "e18e/prefer-array-some": "error",
+    "e18e/prefer-array-to-reversed": "error",
+    "e18e/prefer-array-to-sorted": "error",
+    "e18e/prefer-array-to-spliced": "error",
+    "e18e/prefer-date-now": "error",
+    "e18e/prefer-includes": "error",
+    "e18e/prefer-nullish-coalescing": "error",
+    "e18e/prefer-object-has-own": "error",
+    "e18e/prefer-regex-test": "error",
+    "e18e/prefer-spread-syntax": "error",
+    "e18e/prefer-string-fromcharcode": "error",
+    "e18e/prefer-timer-args": "error",
+    "e18e/prefer-url-canparse": "error"
+  },
+  "ignorePatterns": ["dist/", ".astro/", "csfieldguide/", "public/static/", "**/third-party/"],
+  "overrides": [
+    {
+      // the linter sees only a component's script, not the template that uses
+      // what the script declares
+      "files": ["**/*.astro"],
+      "rules": {
+        "no-unused-vars": "off",
+        "unused-imports/no-unused-imports": "off"
+      }
+    },
+    {
+      // the interactives' scripts came from the Django site and keep their
+      // style. Undefined names stay an error: they were browser globals there
+      "files": ["src/interactives/**/*.js"],
+      "rules": {
+        "eqeqeq": "off",
+        "block-scoped-var": "off",
+        "no-undef": "error",
+        "no-unused-vars": "off",
+        "e18e/ban-dependencies": "off",
+        "e18e/prefer-spread-syntax": "off",
+        "e18e/prefer-array-at": "off",
+        "e18e/prefer-array-from-map": "off",
+        "e18e/prefer-array-to-sorted": "off",
+        "e18e/prefer-date-now": "off",
+        "e18e/prefer-includes": "off",
+        "e18e/prefer-nullish-coalescing": "off",
+        "e18e/prefer-regex-test": "off",
+        "import/no-named-as-default": "off",
+        "import/no-named-as-default-member": "off",
+        "import/no-unassigned-import": "off",
+        "no-await-in-loop": "off",
+        "no-eval": "off",
+        "no-new": "off",
+        "no-shadow": "off",
+        "no-underscore-dangle": "off",
+        "no-unneeded-ternary": "off",
+        "no-unused-expressions": "off",
+        "no-useless-concat": "off",
+        "no-useless-escape": "off",
+        "oxc/no-this-in-exported-function": "off",
+        "typescript/consistent-return": "off",
+        "typescript/no-extraneous-class": "off",
+        "typescript/no-floating-promises": "off",
+        "typescript/no-for-in-array": "off",
+        "typescript/no-unnecessary-boolean-literal-compare": "off",
+        "typescript/no-unnecessary-type-conversion": "off",
+        "typescript/no-unsafe-enum-assignment": "off",
+        "typescript/require-array-sort-compare": "off",
+        "typescript/unbound-method": "off",
+        "unicorn/consistent-function-scoping": "off",
+        "unicorn/no-array-reverse": "off",
+        "unicorn/no-array-sort": "off",
+        "unicorn/no-new-array": "off",
+        "unicorn/prefer-add-event-listener": "off"
+      }
+    },
+    {
+      // a component's script runs an interactive by importing it
+      "files": ["src/interactives/**/*.{astro,ts}", "src/layouts/InteractivePage.astro"],
+      "rules": {
+        "import/no-unassigned-import": "off"
+      }
+    }
+  ]
+}

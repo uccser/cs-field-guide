@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": [
+    "**/third-party/",
+    "backlog/**",
+    "csfieldguide/**",
+    "public/static/**",
+    "src/assets/**",
+    "src/content/**",
+    "src/locale/**",
+    "third-party-licences/**",
+    ".github/*.md"
+  ],
+  "astro": { "compressHTML": "html" },
+  "overrides": [
+    {
+      "files": ["**/*.md", "**/*.mdx"],
+      "options": { "printWidth": 80 }
+    }
+  ]
+}

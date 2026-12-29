@@ -1,0 +1,23 @@
+# Checks the links to other sites, on the built site: `pnpm run test:links`.
+# Links inside the site are checked by every build.
+scheme = ["http", "https"]
+# the site itself, and what isn't a page to visit
+exclude = [
+  "^https?://(www\\.)?csfieldguide\\.org\\.nz",
+  "^http://www\\.w3\\.org/",
+  # examples of errors, on purpose
+  "^https://google\\.com/nope\\.html$",
+  "^https://www\\.google\\.com/teapot$",
+  # these open in browsers, but turn checkers away
+  "^https?://(www\\.csee|portal\\.cs)\\.umbc\\.edu/",
+  "^https://mathinsight\\.org/",
+  "^https://www\\.usatoday\\.com/",
+  "^https://www\\.washingtonpost\\.com/",
+]
+exclude_all_private = true
+# sites that turn away anything but a browser aren't broken
+accept = ["200..=299", "401", "403", "405", "429", "999"]
+max_concurrency = 16
+timeout = 20
+max_retries = 0
+no_progress = true

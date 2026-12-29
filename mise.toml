@@ -1,0 +1,6 @@
+[tools]
+node = "26"
+# checks links to other sites, once a week
+lychee = "latest"
+pnpm = "latest"
+typos = "latest"
