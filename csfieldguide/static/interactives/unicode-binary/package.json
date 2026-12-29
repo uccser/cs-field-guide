@@ -1,9 +1,0 @@
-{
-    "name": "csfg-interactive-unicode-binary",
-    "version": "1.0.0",
-    "private": true,
-    "dependencies": {
-        "underscore.string": "3.3.6",
-        "string.fromcodepoint": "1.0.3"
-    }
-}

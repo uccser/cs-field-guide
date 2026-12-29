@@ -1,6 +1,0 @@
-# Local development dependencies go here
--r base.txt
--r test.txt
-
-# Debugging Tools
-django-debug-toolbar==6.3.0

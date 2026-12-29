@@ -1,8 +1,0 @@
-{
-    "name": "csfg-interactive-qr-code-generator",
-    "version": "1.0.0",
-    "private": true,
-    "dependencies": {
-        "qrcode-generator": "1.4.4"
-    }
-}

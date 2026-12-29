@@ -1,9 +1,0 @@
-{
-    "name": "csfg-interactive-data-bias",
-    "version": "1.0.0",
-    "private": true,
-    "dependencies": {
-        "nouislider": "15.8.1",
-        "wnumb": "1.2.0"
-    }
-}

@@ -1,9 +1,0 @@
-{
-    "name": "csfg-interactive-jpeg-compression",
-    "version": "1.0.0",
-    "private": true,
-    "dependencies": {
-        "interactjs": "1.10.27",
-        "dct": "0.1.0"
-    }
-}

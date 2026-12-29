@@ -1,3 +1,0 @@
-# English Heading
-
-English Content
