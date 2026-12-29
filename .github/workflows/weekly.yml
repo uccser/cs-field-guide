@@ -1,0 +1,79 @@
+name: weekly
+
+# What takes too long, or fails too often for reasons outside this repository,
+# to run on every pull request.
+on:
+  schedule:
+    - cron: "0 14 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      # the tools come from mise.toml, so CI and local machines agree
+      - uses: jdx/mise-action@v5.6.2
+      - uses: actions/cache@v6.1.0
+        with:
+          path: ~/.local/share/pnpm/store
+          key: ${{ runner.os }}-pnpm-${{ hashFiles('pnpm-lock.yaml', 'mise.lock') }}
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/cache@v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('pnpm-lock.yaml') }}
+      - run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - run: pnpm run build
+      - run: pnpm run test:browser --project=layout
+        env:
+          EVERY_PAGE: "1"
+      - uses: actions/upload-artifact@v7.0.2
+        if: failure()
+        with:
+          name: every-page
+          path: node_modules/.cache/playwright
+          include-hidden-files: true
+          retention-days: 7
+
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@v5.6.2
+      - uses: actions/cache@v6.1.0
+        with:
+          path: ~/.local/share/pnpm/store
+          key: ${{ runner.os }}-pnpm-${{ hashFiles('pnpm-lock.yaml', 'mise.lock') }}
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
+      - id: links
+        run: pnpm run test:links --format markdown --output links.md
+        continue-on-error: true
+      # one issue, rewritten each week
+      - if: steps.links.outcome == 'failure'
+        run: |
+          title="Links to other sites that don't work"
+          number=$(gh issue list --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file links.md
+          else
+            gh issue create --title "$title" --body-file links.md
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
