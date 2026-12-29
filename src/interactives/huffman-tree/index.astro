@@ -1,0 +1,36 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-10">
+      <Heading class="h3">{_("Huffman Tree Generator")}</Heading>
+      <p>
+        {_(
+          "Enter text below to create a Huffman Tree. The following characters will be used to create the tree: letters, numbers, full stop, comma, single quote. All other characters are ignored.",
+        )}
+      </p>
+
+      <textarea
+        placeholder="Enter some text to create Huffman Tree"
+        id="text-input"
+        class="form-control mb-2"
+      ></textarea>
+      <button id="generate-tree" class="btn btn-primary btn-lg disabled">
+        {_("Loading generator...")}
+      </button>
+      <div id="output"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./huffman-tree.js";
+</script>

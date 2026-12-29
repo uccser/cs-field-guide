@@ -1,0 +1,14 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="d-flex justify-content-center uninteractive">
+  <button class="btn btn-primary m-1">{_("Clear form")}</button>
+  <button class="btn btn-primary m-1">{_("Submit now")}</button>
+</div>

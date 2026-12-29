@@ -1,0 +1,235 @@
+// Bootstrap 4, which the interactives' markup is written for, as the Django
+// site compiled it. It applies only inside an interactive. `:where()` adds no
+// weight, so an interactive's own styles win over it as they always did.
+//
+// The imports are in the Django site's order. Most of the values in
+// _site-variables.scss come too late to change anything Bootstrap derives from
+// its own, and the interactives have always looked that way.
+
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins";
+@import "site-variables";
+
+// Inside an interactive, only the browser's own styles apply, not the site's.
+// Drawings and pictures are left out, since this would also undo the sizes and
+// colours in their attributes.
+:where(.interactive *:not(svg, svg *, img, canvas, video, iframe, td, th)) {
+  all: revert;
+}
+
+:where(.interactive) :where(img, canvas, video) {
+  display: inline;
+  max-width: none;
+  margin: 0;
+}
+
+:where(.interactive) :where(svg) {
+  display: inline;
+  max-width: none;
+}
+
+:where(.interactive) {
+  @import "bootstrap/scss/reboot";
+  @import "bootstrap/scss/type";
+  @import "bootstrap/scss/images";
+  @import "bootstrap/scss/code";
+  @import "bootstrap/scss/grid";
+  @import "bootstrap/scss/tables";
+  @import "bootstrap/scss/forms";
+  @import "bootstrap/scss/buttons";
+  @import "bootstrap/scss/transitions";
+  @import "bootstrap/scss/dropdown";
+  @import "bootstrap/scss/button-group";
+  @import "bootstrap/scss/input-group";
+  @import "bootstrap/scss/custom-forms";
+  @import "bootstrap/scss/nav";
+  @import "bootstrap/scss/card";
+  @import "bootstrap/scss/badge";
+  @import "bootstrap/scss/jumbotron";
+  @import "bootstrap/scss/alert";
+  @import "bootstrap/scss/progress";
+  @import "bootstrap/scss/media";
+  @import "bootstrap/scss/list-group";
+  @import "bootstrap/scss/close";
+  @import "bootstrap/scss/modal";
+  @import "bootstrap/scss/tooltip";
+  @import "bootstrap/scss/popover";
+  @import "bootstrap/scss/carousel";
+  @import "bootstrap/scss/utilities";
+
+  // On paper an interactive is laid out as if on a page 992px wide (site.css),
+  // but the browser goes by the paper's width. So use the columns for that size.
+  $screen-breakpoints: $grid-breakpoints;
+  $grid-breakpoints: (
+    xs: 0,
+    sm: 1px,
+    md: 1px,
+    lg: 1px,
+    xl: 1200px,
+  ) !global;
+
+  @media print {
+    @include make-grid-columns;
+
+    @import "bootstrap/scss/utilities/display";
+    @import "bootstrap/scss/utilities/flex";
+  }
+
+  $grid-breakpoints: $screen-breakpoints !global;
+
+  // from the Django site's own style sheet
+  .btn {
+    cursor: pointer;
+  }
+
+  // the only weight of its heading font the Django site loaded
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .h1,
+  .h2,
+  .h3,
+  .h4,
+  .h5,
+  .h6 {
+    font-weight: 400;
+  }
+
+  @each $size in (1, 2, 3, 4, 5, 6) {
+    .icon-#{$size} {
+      width: $size * 1rem;
+    }
+  }
+
+  details {
+    overflow: hidden;
+    margin-bottom: $spacer;
+    border: 1px solid $gray-light;
+    background-color: $gray-lighter;
+    box-shadow: $box-shadow;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    padding: ($spacer * 0.5) $spacer;
+    background-color: #dde0e2;
+    color: $gray-dark;
+    font-size: 1.1em;
+    cursor: pointer;
+
+    &::before {
+      margin-right: 0.5rem;
+      padding-bottom: 0.15rem;
+      content: "⊕";
+      opacity: 0.6;
+    }
+
+    &:hover {
+      background-color: darken(#dde0e2, 10%);
+    }
+  }
+
+  details[open] > summary::before {
+    content: "⊖";
+  }
+
+  // which the reset above leaves out, to keep the widths in their attributes
+  td,
+  th {
+    padding: 1px;
+  }
+
+  th {
+    font-weight: bold;
+  }
+
+  .table td,
+  .table th {
+    padding: $table-cell-padding;
+  }
+
+  .table-sm td,
+  .table-sm th {
+    padding: $table-cell-padding-sm;
+  }
+
+  a:not([class]) {
+    color: #0034b4;
+  }
+
+  ol,
+  ul {
+    margin-bottom: 1rem !important;
+  }
+}
+
+// A row's margins are cancelled by what it should be inside. Where an interactive
+// has one on its own, they'd make the page scroll sideways.
+:where(.interactive)
+  .row:where(
+    :not([class*="container"] *, [class*="col-"] *, [class~="col"] *, [class~="modal-body"] *)
+  ) {
+  margin-right: 0;
+  margin-left: 0;
+}
+
+:where(.interactive) .row.container-fluid {
+  width: auto;
+}
+
+// Bootstrap puts what's behind a dialog at the end of the page, and marks the
+// page itself while a dialog is open.
+.modal-backdrop {
+  position: fixed;
+  z-index: $zindex-modal-backdrop;
+  inset: 0;
+  background-color: $modal-backdrop-bg;
+
+  &.fade {
+    opacity: 0;
+    transition: $transition-fade;
+  }
+
+  &.show {
+    opacity: $modal-backdrop-opacity;
+  }
+}
+
+.modal-open {
+  overflow: hidden;
+
+  :where(.interactive) .modal {
+    overflow: hidden auto;
+  }
+}
+
+// what Bootstrap gives the page's body
+:where(.interactive) {
+  color: $body-color;
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  font-weight: $font-weight-base;
+  line-height: $line-height-base;
+  text-align: start;
+}
+
+:where(.interactive--in-page) {
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+:where(.interactive--centered) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+:where(.interactive--centered) > * {
+  min-width: 0;
+}

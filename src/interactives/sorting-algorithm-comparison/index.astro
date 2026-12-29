@@ -1,0 +1,57 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container">
+  <div class="row text-center" id="interactive-sorting-algorithm-comparison">
+    <div class="col-12">
+      <p>{_("Click an image to play sorting animations")}</p>
+    </div>
+    <div class="col-6">
+      <img
+        alt={_("Selection sort")}
+        id="sorting-algorithm-comparison-selection-sort"
+        src="/static/interactives/sorting-algorithm-comparison/img/initial-sort.gif"
+      />
+      <p class="sorting-algorithm-comparison-subtitle">{_("Selection sort")}</p>
+    </div>
+    <div class="col-6">
+      <img
+        alt={_("Quick sort")}
+        id="sorting-algorithm-comparison-quick-sort"
+        src="/static/interactives/sorting-algorithm-comparison/img/initial-sort.gif"
+      />
+      <p class="sorting-algorithm-comparison-subtitle">{_("Quick sort")}</p>
+    </div>
+    <div class="col-12">
+      <p id="sorting-algorithm-comparison-credit">
+        <em
+          set:html={`${_('Animations provided by David Martin from <a href="http://www.sorting-algorithms.com/">www.sorting-algorithms.com')}</a>`}
+        />
+      </p>
+    </div>
+    <!-- Preload the images so they start at the same time -->
+    <img
+      alt=""
+      id="sorting-algorithm-comparison-selection-sort-animation"
+      class="sorting-algorithm-comparison-preload"
+      src="/static/interactives/sorting-algorithm-comparison/img/selection-sort.gif"
+    />
+    <img
+      alt=""
+      id="sorting-algorithm-comparison-quick-sort-animation"
+      class="sorting-algorithm-comparison-preload"
+      src="/static/interactives/sorting-algorithm-comparison/img/quick-sort.gif"
+    />
+  </div>
+</div>
+
+<script>
+  import "./sorting-algorithm-comparison.js";
+</script>

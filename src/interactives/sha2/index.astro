@@ -1,0 +1,39 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container-fluid">
+  <Heading class="h4 text-center">{_("SHA2 Hashing")}</Heading>
+  <div class="row text-center mb-3">
+    <div class="col-sm-12 col-md-4 py-2">
+      <input
+        aria-label={_("Text to convert")}
+        type="text"
+        id="interactive-sha2-plaintext"
+        class="interactive-sha2-plaintext form-control"
+        placeholder={_("Text to convert")}
+        title="Text to convert"
+      />
+    </div>
+    <div class="col-sm-12 col-md-4 py-2">
+      <button id="interactive-sha2-button" class="btn btn-primary">{_("Hash")}</button>
+    </div>
+    <div class="col-sm-12 col-md-4 py-2">
+      <textarea
+        id="interactive-sha2-hash"
+        placeholder={_("Hashed message will be shown here")}
+        class="form-control"
+      ></textarea>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./sha2.js";
+</script>

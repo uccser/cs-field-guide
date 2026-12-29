@@ -1,0 +1,68 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container">
+  <!-- Modal -->
+  <div
+    aria-label={_("Set Item Sizes (Advanced)")}
+    class="modal fade"
+    id="modal1"
+    tabindex="-1"
+    role="dialog"
+  >
+    <div class="modal-dialog modal-dialog-centered" id="modal-label" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <p>{_("Enter the comma separated item sizes. The sizes should be between 1 and 100.")}</p>
+        </div>
+        <div class="modal-body">
+          <input id="sizes" type="text" />
+          <label for="sizes">{_("e.g 12,57,100,10,1,23")}</label>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary" id="done" data-dismiss="modal">{_("Done")}</button>
+          <button class="btn btn-secondary" data-dismiss="modal">{_("Cancel")}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Headings Row -->
+  <div class="row interactive center-align">
+    <div class="col s12 m8">
+      <Heading class="h2">{_("Let's pack some bins!")}</Heading>
+      <p>
+        {_("The goal is to pack the items on the left into the smallest number of bins possible.")}
+      </p>
+    </div>
+    <div class="col s12 m4 buttons left-align">
+      <button class="btn btn-primary" id="new">{_("New Game")}</button>
+      <button class="btn btn-secondary" id="advanced" data-toggle="modal" data-target="#modal1">
+        {_("Set Item Sizes (Advanced)")}
+      </button>
+    </div>
+  </div>
+
+  <!-- Game Row -->
+  <div class="row interactive center-align">
+    <div class="col s12 m12 l6" id="items_area"></div>
+    <div class="col s12 m12 l6" id="bins_area">
+      <button class="btn btn-primary" id="add-bin">{_("Add Bin")}</button>
+      <button class="btn btn-primary" id="reset">{_("Unpack All")}</button>
+    </div>
+  </div>
+
+  <div class="h5" id="winning-message"></div>
+</div>
+
+<script>
+  import "../support/bootstrap.js";
+  import "./bin-packing.js";
+</script>

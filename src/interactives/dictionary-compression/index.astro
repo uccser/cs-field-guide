@@ -1,0 +1,101 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading, Subheading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container">
+  <div id="dictionary-compression">
+    <Heading class="h3">{_("Compression using a Dictionary")}</Heading>
+    <p>
+      {_("This interactive demonstrates the concept of using a dictionary to compress text.")}
+    </p>
+    <p>
+      {_(
+        "Using the input box below, enter a message. Then try and build a dictionary that compresses every character in the message.",
+      )}
+    </p>
+    <p>
+      {_(
+        "How efficient is your dictionary? Are you compressing one character per dictionary entry, or many? What happens if you add additional text to your message, does your dictionary still compress all of the text?",
+      )}
+    </p>
+
+    <div id="dictionary-compression-activity">
+      <div id="dictionary-compression-left">
+        <Subheading class="h2 dictionary-compression-heading"
+          >{_("Enter a message to compress")}:</Subheading
+        >
+        <textarea
+          aria-label={_("Enter a message to compress")}
+          class="form-control"
+          rows="5"
+          id="dictionary-compression-input"
+        ></textarea>
+        <button
+          id="dictionary-compression-compress-button"
+          class="btn btn-primary btn-block"
+          type="button"
+        >
+          {_("Compress")} &rarr;
+        </button>
+        <Subheading class="h2 dictionary-compression-heading"
+          >{_("Compressed Message")}:</Subheading
+        >
+        <p>
+          {_(
+            "The highlighted characters represent the characters that are coded in your dictionary.",
+          )}
+        </p>
+        <div id="dictionary-compression-stats"></div>
+        <div id="dictionary-compression-output"></div>
+      </div>
+
+      <div id="dictionary-compression-right">
+        <Subheading class="h2 dictionary-compression-heading">{_("Dictionary")}:</Subheading>
+        <div id="dictionary-compression-user-dictionary-entry-input">
+          <p>{_("New dictionary entry")}:</p>
+          <div id="compression-user-dictionary-entry-input-row">
+            <input
+              id="dictionary-compression-user-dictionary-value-input"
+              class="form-control"
+              placeholder="enter text here"
+            />
+            <button
+              id="dictionary-compression-add-entry-button"
+              class="btn btn-primary"
+              type="button"
+            >
+              {_("Add")} &rarr;
+            </button>
+          </div>
+          <div id="error-message" class="hide">
+            <p class="error-message">&#9888;</p>
+            <p id="dictionary-compression-error-text" class="error-message"></p>
+          </div>
+          <button
+            id="dictionary-compression-reset-button"
+            class="btn btn-danger btn-block"
+            type="button"
+          >
+            {_("Reset Dictionary")} &rarr;
+          </button>
+        </div>
+        <div id="dictionary-compression-user-dictionary">
+          <div
+            id="dictionary-compression-user-dictionary-column-1"
+            class="dictionary-compression-user-dictionary-column"
+          ></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./dictionary-compression.js";
+</script>

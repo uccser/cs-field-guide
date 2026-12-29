@@ -1,0 +1,20 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div id="interactive-base-calculator">
+  <Heading class="h3 text-center mt-2"
+    ><Fragment set:html={_('Base <span id="base-value"></span> Calculator')}
+  /></Heading>
+  <div id="interactive-base-calculator-container"></div>
+</div>
+
+<script>
+  import "./base-calculator.js";
+</script>

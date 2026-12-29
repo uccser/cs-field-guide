@@ -1,0 +1,21 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container-fluid my-2">
+  <div class="row justify-content-center">
+    <button class="btn btn-success btn-lg" id="interactive-no-help">
+      {_("Click me for help")}
+    </button>
+  </div>
+</div>
+
+<script>
+  import "./no-help.js";
+</script>

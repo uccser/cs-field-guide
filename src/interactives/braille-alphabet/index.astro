@@ -1,0 +1,43 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="text-center">
+  <Heading class="h4">{_("Braille Alphabet")}</Heading>
+
+  <!-- Braille Dots -->
+  <div>
+    <div id="braille-dot-1" class="braille-dot"></div>
+    <div id="braille-dot-4" class="braille-dot"></div>
+  </div>
+
+  <div>
+    <div id="braille-dot-2" class="braille-dot"></div>
+    <div id="braille-dot-5" class="braille-dot"></div>
+  </div>
+
+  <div>
+    <div id="braille-dot-3" class="braille-dot"></div>
+    <div id="braille-dot-6" class="braille-dot"></div>
+  </div>
+
+  <div id="braille-character" class="h5"></div>
+  <p id="braille-character-note"></p>
+
+  <button type="button" class="btn btn-primary mr-3" id="braille-prev">
+    {_("Previous")}
+  </button>
+  <button type="button" class="btn btn-primary" id="braille-next">
+    {_("Next")}
+  </button>
+</div>
+
+<script>
+  import "./braille-alphabet.js";
+</script>

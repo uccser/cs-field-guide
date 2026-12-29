@@ -1,0 +1,249 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading, Subheading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="my-3 container-fluid text-center">
+  <div id="ai-warning" class="row">
+    {_(
+      "Sorry, this interactive is only available on screens wider than 490px, and optimised for those wider than 610px.",
+    )}
+  </div>
+  <div id="interactive-training-ground" class="container start-screen">
+    <Heading class="h1">{_("trAIning ground")}</Heading>
+    <br />
+    <Subheading class="h5"
+      ><Fragment
+        set:html={_(
+          "In this game, take turns with the AI (Nathaniel) picking 1, 2, or 3 sticks.\n        Whoever picks the last stick wins!<br>\n        Watch how Nathaniel's picks change as it plays more games.",
+        )}
+      />
+    </Subheading>
+    <div class="col-12 my-3">
+      <div class="row black-background">
+        <div id="game-area" class="col-7">
+          <div class="row">
+            <div class="col-4">{_("Sticks remaining:")} <span id="remaining-sticks"></span></div>
+            <div class="col-4">{_("AI wins:")} <span id="ai-wins"></span></div>
+            <div class="col-4">{_("Games played:")} <span id="games-played"></span></div>
+          </div>
+          <div id="sticks-area" class="row text-left"></div>
+          <div id="status-text" class="col-12 text-center"></div>
+          <button id="button_start" type="button" class="btn btn-success m-2">{_("Start")}</button>
+          <div id="game-buttons" class="col-12 text-center d-none">
+            <button id="button_1" type="button" class="btn btn-success m-2">
+              &nbsp;&nbsp;&nbsp;I&nbsp;&nbsp;&nbsp;
+            </button>
+            <button id="button_2" type="button" class="btn btn-success m-2">
+              &nbsp;&nbsp;I I&nbsp;&nbsp;
+            </button>
+            <button id="button_3" type="button" class="btn btn-success m-2">
+              &nbsp;I I I&nbsp;
+            </button>
+          </div>
+          <div id="end-buttons" class="col-12 text-center d-none">
+            <button id="button_simulate" type="button" class="btn btn-primary m-2">
+              {_("Simulate")}
+            </button>
+            <button id="button_rematch" type="button" class="btn btn-primary m-2">
+              {_("Rematch")}
+            </button>
+          </div>
+          <div id="quit-buttons" class="col-12 text-right d-none">
+            <button id="button_quit" type="button" class="btn btn-danger m-2">{_("Quit")}</button>
+          </div>
+          <div id="splash-text-container">
+            <div id="splash-text" class="col-12 d-none"></div>
+            <button id="button_cancel" type="button" class="btn btn-danger btn-lg d-none">
+              {_("STOP")}
+            </button>
+          </div>
+        </div>
+        <table id="data-table" class="col-5 text-center"></table>
+      </div>
+    </div>
+
+    <!-- Button to trigger the upcoming modal -->
+    <button
+      type="button"
+      class="btn btn-primary"
+      data-toggle="modal"
+      data-target="#game-parameters-modal"
+    >
+      {_("Show game parameters")}
+    </button>
+
+    <!-- Avoid overcrowding by using a modal for game parameters -->
+    <!-- Based on https://getbootstrap.com/docs/4.1/components/modal/ -->
+    <div
+      id="game-parameters-modal"
+      class="modal fade"
+      tabindex="-1"
+      role="dialog"
+      aria-labelledby="game-parameters-title"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <Subheading id="game-parameters-title" class="h3 modal-title">{
+              _("Game parameters:")
+            }</Subheading>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div id="game-parameters" class="row modal-body">
+            <div class="col-12 col-lg-6 col-xl-4 form-group text-center">
+              <label for="who-starts-select">{_("Nathaniel starts (%):")}</label>
+              <small id="who-starts-help" class="form-text text-muted">{
+                _("How likely is the AI to start each game?")
+              }</small>
+              <div id="who-starts-select" class="m-2"></div>
+            </div>
+            <div class="col-12 col-lg-6 col-xl-4 form-group text-center">
+              <label for="num-sticks-select">{_("Number of sticks:")}</label>
+              <small id="num-sticks-help" class="form-text text-muted">{
+                _("How many sticks in the pile?")
+              }</small>
+              <div id="num-sticks-select" class="m-2"></div>
+            </div>
+            <div class="col-12 col-lg-6 col-xl-4 form-group text-center">
+              <label for="sensitivity-select">{_("AI sensitivity (%):")}</label>
+              <small id="sensitivity-help" class="form-text text-muted">{
+                _("How much to change after each game.")
+              }</small>
+              <div id="sensitivity-select" class="m-2"></div>
+            </div>
+            <div class="col-12 col-lg-6 col-xl-4 form-group text-center">
+              <label for="num-simulations-select">{_("Number of simulations:")}</label>
+              <small id="num-sims-help" class="form-text text-muted">{
+                _("Nathaniel can practice before we start.")
+              }</small>
+              <div id="num-simulations-select" class="m-2"></div>
+            </div>
+            <div class="col-12 col-lg-6 col-xl-4 form-group text-center">
+              <label for="practice-opponent-select">{_("Practice opponent:")}</label>
+              <small id="practice-opponent-help" class="form-text text-muted"
+                ><Fragment set:html={_("What is Nathaniel&#39;s opponent during simulations?")}
+              /></small>
+              <div
+                id="practice-opponent-select"
+                class="btn-group btn-group-toggle mt-3"
+                data-toggle="buttons"
+              >
+                <label class="btn btn-secondary active">
+                  <input
+                    type="radio"
+                    name="options"
+                    id="radio_smartbot"
+                    autocomplete="off"
+                    value="smart"
+                    checked
+                  />{_("Smartbot")}
+                </label>
+                <label class="btn btn-secondary">
+                  <input
+                    type="radio"
+                    name="options"
+                    id="radio_randobot"
+                    autocomplete="off"
+                    value="random"
+                  />{_("Randobot")}
+                </label>
+                <label class="btn btn-secondary">
+                  <input
+                    type="radio"
+                    name="options"
+                    id="radio_nathaniel"
+                    autocomplete="off"
+                    value="itself"
+                  />{_("Nathaniel")}
+                </label>
+              </div>
+              <div class="bot-description my-2">
+                <ul>
+                  <li id="smartbot_description">
+                    {_(
+                      'The smartbot has a probability table that favours "correct" choices.\n                      The fewer sticks that remain, the more likely it is to choose a number that prevents its opponent from winning.',
+                    )}
+                  </li>
+                  <li id="randobot_description" class="d-none">
+                    {_(
+                      "The randobot has an equal probability of choosing any valid number of sticks.\n                      It cannot choose more sticks than there are remaining.",
+                    )}
+                  </li>
+                  <li id="nathaniel_description" class="d-none">
+                    {_(
+                      "Both AI will use the same probability table to face eachother.\n                      Whether they win or lose, both will contribute to Nathaniel's neural network.",
+                    )}
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-12 col-lg-6 col-xl-4 form-group text-center">
+              <label for="quick-simulations-select">{_("Quick simulations:")}</label>
+              <small id="quick-sims-help" class="form-text text-muted">{
+                _("Simulations will be hidden but much faster.")
+              }</small>
+              <div
+                id="quick-simulations-select"
+                class="btn-group btn-group-toggle mt-3"
+                data-toggle="buttons"
+              >
+                <label class="btn btn-secondary active">
+                  <input
+                    type="radio"
+                    name="quick-sim-options"
+                    id="radio_false"
+                    autocomplete="off"
+                    value="false"
+                    checked
+                  />{_("False")}
+                </label>
+                <label class="btn btn-secondary">
+                  <input
+                    type="radio"
+                    name="quick-sim-options"
+                    id="radio_true"
+                    autocomplete="off"
+                    value="true"
+                  />{_("True")}
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button id="button_modal_cancel" type="button" class="btn btn-danger d-none">
+              {_("Stop simulating")}
+            </button>
+            <button id="button_modal_quit" type="button" class="btn btn-danger d-none">
+              {_("Quit current game to make changes")}
+            </button>
+            <button
+              id="button_modal_start"
+              type="button"
+              class="btn btn-success"
+              data-dismiss="modal"
+            >
+              {_("Start")}
+            </button>
+            <button type="button" class="btn btn-primary" data-dismiss="modal">
+              {_("Hide game parameters")}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "../support/bootstrap.js";
+  import "./training-ground.js";
+</script>

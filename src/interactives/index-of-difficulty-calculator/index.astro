@@ -1,0 +1,56 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div id="fitts-law-calculator" class="container text-center d-none">
+  <Heading class="h3 mb-2">{_("Index of Difficulty Calculator")}</Heading>
+
+  <p class="text-muted">
+    {_(
+      "This is a common formula for calculating the Index of Difficulty (\\(ID\\)), but other formulas exist.",
+    )}
+  </p>
+
+  <div id="original-formula"></div>
+
+  <div class="d-flex justify-content-center">
+    <div id="form-container" class="text-left">
+      <div id="grid-label-distance">
+        <label for="input-distance"> $$D\text{"{"} ({_("distance to target")}){"}"}$$ </label>
+      </div>
+      <div id="grid-label-width">
+        <label for="input-width"> $$W\text{"{"} ({_("width of target")}){"}"}$$ </label>
+      </div>
+      <div id="grid-equals-distance">$$=$$</div>
+      <div id="grid-equals-width">$$=$$</div>
+      <div id="grid-input-distance">
+        <input type="number" value="1" min="1" class="form-control" id="input-distance" />
+      </div>
+      <div id="grid-input-width">
+        <input type="number" value="1" min="1" class="form-control" id="input-width" />
+      </div>
+    </div>
+  </div>
+
+  <button id="calculate-button" class="btn btn-primary">
+    {_("Calculate")}
+  </button>
+
+  <div id="result-container" class="invisible">
+    <div id="result"></div>
+
+    <div id="rounding-disclaimer">
+      {_("Value rounded to 1 decimal place.")}
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./index-of-difficulty-calculator.js";
+</script>

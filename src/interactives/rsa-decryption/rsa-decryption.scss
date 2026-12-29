@@ -1,0 +1,6 @@
+:where(.interactive[data-interactive="rsa-decryption"]) {
+  #rsa-decryption textarea,
+  input {
+    font-family: monospace;
+  }
+}

@@ -1,0 +1,13 @@
+:where(.interactive[data-interactive="huffman-tree"]) {
+  textarea {
+    min-height: 10em;
+  }
+
+  p {
+    text-align: left;
+  }
+
+  #output text {
+    font-family: "Noto Sans", sans-serif;
+  }
+}

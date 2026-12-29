@@ -1,0 +1,145 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading, Subheading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="row container-fluid mt-2">
+  <div class="col-12 col-xl-6">
+    <div id="pg-database" class="row mb-3 ml-3">
+      <div class="col-12">
+        <Heading class="h4">{_("Database:")}</Heading>
+      </div>
+      <div class="overflow-table col-12 text-left">
+        <table id="password-table">
+          <tr>
+            <th>
+              {_("User")}
+            </th>
+            <th id="salt-header" class="d-none">
+              {_("Salt")}
+            </th>
+            <th>
+              {_("Password Hash")}
+            </th>
+          </tr>
+        </table>
+      </div>
+    </div>
+    <div id="pg-checker" class="row ml-3">
+      <div class="col-12">
+        <Subheading class="h4">{_("Guesser:")}</Subheading>
+      </div>
+      <div id="pg-guesser" class="col-12">
+        <form>
+          <div class="form-row">
+            <div class="form-group col-12 col-sm-6">
+              <label for="pg-password-guess">{_("Password:")}</label>
+              <input id="pg-password-guess" type="text" class="form-control" />
+              <small class="form-text text-muted"
+                ><Fragment
+                  set:html={_(
+                    "<strong>Warning:</strong> Do not enter any real password into this interactive.",
+                  )}
+              /></small>
+            </div>
+            <div id="salt-input" class="form-group col-12 col-sm-6 d-none">
+              <label for="pg-password-salt">{_("Salt:")}</label>
+              <input id="pg-password-salt" type="text" class="form-control" />
+            </div>
+          </div>
+        </form>
+        <button id="pg-submit-button" class="btn btn-primary">{_("Calculate Hash")}</button>
+        <small class="form-text text-muted">{_("Whitespace is removed automatically")}</small>
+        <div class="form-row">
+          <div class="col-12 my-2">
+            <div id="pg-calculated-hash"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="pg-hints" class="col-12 col-xl-6 my-4">
+    <div id="pg-clues" class="col-12">
+      <details id="details" class="text-left">
+        <summary>{_("Clues")}</summary>
+        <br />
+        {_(
+          "The first few passwords are in your language (we hope the translations are accurate!):",
+        )}
+        <ul>
+          <li>
+            {_(
+              "Alice, Bob, Casey and Dave all chose their favourite school subjects as passwords.",
+            )}
+          </li>
+        </ul>
+        <Fragment
+          set:html={_(
+            'The remaining passwords are all in English, if applicable.\n          These next few are all simple words, some of which you might find in a dictionary or <a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/List_of_the_most_common_passwords">list of the most common passwords</a>:',
+          )}
+        />
+        <ul>
+          <li>
+            {_(
+              "Evelyn and Frank both chose really simple passwords.\n              Without realising, they both chose the same one!",
+            )}
+          </li>
+          <li>
+            {_("Grant looked down at his keyboard and picked the first thing he saw.")}
+          </li>
+          <li>
+            {_(
+              "Hannah and Isabelle set up the database and chose basic passwords based on their roles; user and administrator.",
+            )}
+          </li>
+        </ul>
+        {_(
+          "The next few passwords are quite a bit more difficult!\n          All are 8 characters, and have at least one lower case letter, upper case letter, and digit.\n          Some also have a number of symbols:",
+        )}
+        <ul>
+          <li>
+            <Fragment
+              set:html={_(
+                "Jack chose one of the most simple and popular passwords ever so he could remember it, but swapped a few characters to make it harder.\n              Jack chose three digits and/or symbols as replacements that look a lot like the original letters &ndash; you can still read his password as an English word.",
+              )}
+            />
+          </li>
+          <li>
+            {_(
+              "Kate chose her least favourite type of schoolwork but also made sure to use two upper case letters and two numbers.\n              Again, you can still read it as if it were a full word.",
+            )}
+          </li>
+          <li>
+            {_(
+              "Liam is a businessman who enjoys a strong drink to wake up in the morning and really likes hexadecimal.",
+            )}
+          </li>
+          <li>
+            {_(
+              'Michaela used her name, "Michaela", but replaced four letters with two symbols and two digits.\n              She chose the replacements logically but not necessarily for their appearance.',
+            )}
+          </li>
+          <li>
+            {_(
+              'Nat chose the three letters of her name, "NAT", then five random characters on her keyboard; two numbers, two letters and a symbol.\n              These additions were truly random, you\'ll have a tough time getting this one!',
+            )}
+          </li>
+        </ul>
+        <small class="text-muted">{
+          _(
+            "These passwords are all weak compared to what you should use in practice and can be guessed relatively quickly with the aid of a computer.",
+          )
+        }</small>
+      </details>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./password-guesser.js";
+</script>

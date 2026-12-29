@@ -1,0 +1,62 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div data-iframe-height class="row container-fluid m-1 justify-content-center">
+  <div class="col-12 interactive-unicode-binary-constrain-width">
+    <Heading class="h4 text-center"
+      ><Fragment
+        set:html={_('Unicode to Binary (UTF-<span id="interactive-unicode-binary-mode">8</span>)')}
+    /></Heading>
+    <form class="formValidate" id="formValidate" method="get">
+      <div class="row">
+        <div class="text-left col-sm-6 col-md-6 mb-2">
+          <label for="interactive-unicode-binary-char" class="active">{_("Character")}</label>
+          <input
+            class="form-control"
+            type="text"
+            id="interactive-unicode-binary-char"
+            placeholder="Unicode Character"
+            title="Character"
+            autocomplete="off"
+          />
+        </div>
+        <div class="text-left col-sm-6 col-md-6 mb-2">
+          <label for="interactive-unicode-binary-decimal" class="active">{_("Decimal")}</label>
+          <input
+            class="form-control"
+            type="text"
+            id="interactive-unicode-binary-decimal"
+            placeholder="Enter an integer"
+            title="Decimal"
+            class="validate"
+            pattern="\d+"
+            autocomplete="off"
+          />
+        </div>
+      </div>
+      <div class="row mb-2">
+        <div class="text-left col-sm-12 col-md-12">
+          <label for="interactive-unicode-binary-binary" class="active">{_("Binary")}</label>
+          <input
+            class="form-control"
+            type="text"
+            id="interactive-unicode-binary-binary"
+            placeholder="Binary"
+            readonly
+          />
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  import "./unicode-binary.js";
+</script>

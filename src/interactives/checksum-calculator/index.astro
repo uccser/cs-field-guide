@@ -1,0 +1,120 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div data-iframe-height>
+  <div class="row justify-content-center">
+    <Heading class="h4 col-md-6 mt-2">{_("Check Digit Calculator")}</Heading>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="form-group col-sm-12 col-md-6">
+      <label for="interactive-checksum-calculator-number-input">{_("Enter number here")}</label>
+      <input
+        type="text"
+        id="interactive-checksum-calculator-number-input"
+        class="interactive-checksum-calculator-number-type form-control"
+      />
+    </div>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="form-group col-sm-12 col-md-6">
+      <label for="interactive-checksum-calculator-multiplier-input">{
+        _("Enter multiplers here")
+      }</label>
+      <input
+        type="text"
+        id="interactive-checksum-calculator-multiplier-input"
+        class="interactive-checksum-calculator-number-type form-control"
+      />
+    </div>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <button id="interactive-checksum-calculator-multiply" class="btn btn-primary mb-2">
+        {_("Multiply")}
+      </button>
+    </div>
+  </div>
+
+  <p
+    id="interactive-checksum-calculator-multiply-feedback"
+    class="interactive-checksum-calculator-feedback text-center"
+  ></p>
+
+  <div id="interactive-checksum-calculator-calculation-controls">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-6 left-align mb-2">
+        <label for="interactive-checksum-calculator-sums">{_("Products")}</label>
+        <div id="interactive-checksum-calculator-sums"></div>
+      </div>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="form-group col-sm-12 col-md-6">
+        <label for="interactive-checksum-calculator-total-input">{_("Total for sums above")}</label>
+        <input
+          type="text"
+          id="interactive-checksum-calculator-total-input"
+          class="interactive-checksum-calculator-number-type form-control"
+        />
+      </div>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="form-group col-sm-12 col-md-6">
+        <label for="interactive-checksum-calculator-modulo-input">{
+          _("Remainder when divided by")
+        }</label>
+        <input
+          type="text"
+          id="interactive-checksum-calculator-modulo-input"
+          class="interactive-checksum-calculator-number-type form-control"
+        />
+      </div>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <button id="interactive-checksum-calculator-calculate" class="btn btn-primary mb-2">
+          {_("Calculate")}
+        </button>
+      </div>
+    </div>
+    <p
+      id="interactive-checksum-calculator-sum-feedback"
+      class="interactive-checksum-calculator-feedback text-center"
+    ></p>
+  </div>
+
+  <div class="row justify-content-center">
+    <div id="interactive-checksum-calculator-result" class="form-group col-sm-12 col-md-6">
+      <label for="interactive-checksum-calculator-remainder">{_("Remainder")}</label>
+      <input
+        type="text"
+        id="interactive-checksum-calculator-remainder"
+        class="interactive-checksum-calculator-number-type form-control"
+      />
+    </div>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <button id="interactive-checksum-calculator-reset" class="btn btn-danger btn-sm">
+        {_("Reset")}
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./checksum-calculator.js";
+</script>

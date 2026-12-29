@@ -1,0 +1,46 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div id="interactive-unicode-chars" class="mb-3 container-fluid">
+  <div class="row justify-content-center">
+    <div class="col-12">
+      <Heading class="h4 text-center">{_("Unicode Characters")}</Heading>
+    </div>
+    <div class="col-lg-3 col-sm-6 px-2">
+      <label for="interactive-unicode-chars-decimal" class="active">{_("Decimal")}</label>
+      <input
+        type="text"
+        id="interactive-unicode-chars-decimal"
+        placeholder={_("Enter an integer")}
+        title="Decimal"
+        class="validate form-control"
+        pattern="\d+"
+      />
+      <div id="interactive-unicode-chars-error" class="d-none">
+        {_("No corresponding character")}
+      </div>
+    </div>
+    <div class="col-lg-3 col-sm-6 px-2">
+      <label for="interactive-unicode-chars-char" class="active">{_("Character")}</label>
+      <input
+        type="text"
+        id="interactive-unicode-chars-char"
+        placeholder={_("Enter a character")}
+        title="Character"
+        class="validate form-control"
+        maxlength="1"
+      />
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./unicode-chars.js";
+</script>

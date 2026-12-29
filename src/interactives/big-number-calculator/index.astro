@@ -1,0 +1,82 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container">
+  <div class="row">
+    <div class="col s12 l6 offset-l3">
+      <div id="interactive-big-number-calculator">
+        <Heading class="h3">{_("Big Number Calculator")}</Heading>
+
+        <div class="row">
+          <div class="col s12 m6">
+            <strong>{_("X Value:")}</strong>
+            <textarea
+              aria-label={_("X Value:")}
+              id="interactive-big-number-calculator-x"
+              class="form-control"
+            ></textarea>
+          </div>
+          <div class="col s12 m6">
+            <strong>{_("Y Value:")}</strong>
+            <textarea
+              aria-label={_("Y Value:")}
+              id="interactive-big-number-calculator-y"
+              class="form-control"
+            ></textarea>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col s12">
+            <button
+              id="interactive-big-number-calculator-addition"
+              class="btn btn-primary btn-lg ml-0"
+            >
+              {_("X + Y")}
+            </button>
+            <button
+              id="interactive-big-number-calculator-subtraction"
+              class="btn btn-primary btn-lg"
+            >
+              {_("X - Y")}
+            </button>
+            <button id="interactive-big-number-calculator-multiply" class="btn btn-primary btn-lg">
+              <Fragment set:html={_("X &times; Y")} />
+            </button>
+            <button id="interactive-big-number-calculator-division" class="btn btn-primary btn-lg">
+              <Fragment set:html={_("X &divide; Y")} />
+            </button>
+            <button id="interactive-big-number-calculator-power" class="btn btn-primary btn-lg">
+              <Fragment set:html={_("X<sup>Y</sup>")} />
+            </button>
+            <button id="interactive-big-number-calculator-factorial" class="btn btn-primary btn-lg">
+              {_("X!")}
+            </button>
+            <button id="interactive-big-number-calculator-clear" class="btn btn-primary btn-lg">
+              {_("Clear")}
+            </button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col s12">
+            <small class="d-block text-muted font-italic mb-3">
+              {_("Difficult calculations may take up to 5 seconds to complete.")}
+            </small>
+            <strong>{_("Result:")}</strong>
+            <div id="interactive-big-number-calculator-result"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./big-number-calculator.js";
+</script>

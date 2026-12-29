@@ -1,0 +1,246 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading, Subheading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div
+  class="modal fade"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="modal-title"
+  aria-hidden="true"
+  id="grammar-builder"
+>
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <Subheading class="h5 modal-title">{_("Set your own productions")}</Subheading>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>
+          {_(
+            "Use this window to configure the interactive with your own set of grammar productions.",
+          )}
+        </p>
+        <div class="d-flex justify-content-between mb-2">
+          <button
+            class="btn btn-primary"
+            type="button"
+            data-toggle="collapse"
+            data-target="#instructions-collapse"
+            aria-expanded="false"
+            aria-controls="instructions-collapse"
+          >
+            {_("Toggle instructions")}
+          </button>
+          <button
+            class="btn btn-primary"
+            type="button"
+            data-toggle="collapse"
+            data-target="#example-collapse"
+            aria-expanded="false"
+            aria-controls="example-collapse"
+          >
+            {_("Toggle example")}
+          </button>
+        </div>
+        <div class="mb-2">
+          <div class="collapse" id="instructions-collapse">
+            <div class="card card-body">
+              <li>{_("The syntax is a simplified YACC syntax:")}</li>
+              <li>
+                {_(
+                  "Begin each line with a non-terminal and colon (:), and end it with a semicolon (;).",
+                )}
+              </li>
+              <li>
+                {_(
+                  "Between the colon and semicolon, list replacements for the non-terminal separated by vertical bars (|).",
+                )}
+              </li>
+              <li>{_("Enclose terminals with inverted commas (').")}</li>
+              <li>
+                {_(
+                  "Separate non-terminals from each other, and terminals from non-terminals, with spaces.",
+                )}
+              </li>
+              <li>
+                {_(
+                  "Spaces, colons, semicolons, vertical bars and inverted commas are all reserved for defining the productions and should not be used in the productions themselves.",
+                )}
+              </li>
+              <li>
+                <Fragment
+                  set:html={_(
+                    "Ampersands (&) and equals (=) are reserved for interpreting the url and should not be used either.",
+                  )}
+                />
+              </li>
+            </div>
+          </div>
+          <div class="collapse" id="example-collapse">
+            <div class="card card-body">
+              <p>{_("The default grammar productions can be obtained from:")}</p>
+              <div class="p-2" id="cfg-example-productions">
+                E:N|E '+' E|E '*' E|'-' E|'(' E ')'; N:'0'|'1'|'2'|'3'|'4'|'5'|'6'|'7'|'8'|'9';
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mb-2">
+          <textarea
+            class="form-control"
+            id="cfg-grammar-input"
+            placeholder={_("Enter your productions here.")}
+            rows="4"
+          ></textarea>
+        </div>
+        <div class="mb-2">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" value="" id="examples-checkbox" />
+            <label class="form-check-label" for="examples-checkbox">
+              {_("Custom examples")}
+            </label>
+          </div>
+          <small id="examples-checkbox-help" class="form-text text-muted">
+            {_("Provide your own examples that a user can try to match.")}
+          </small>
+        </div>
+        <div class="mb-2 d-none" id="cfg-example-input-parent">
+          <textarea
+            class="form-control"
+            id="cfg-example-input"
+            placeholder={_("Type each example on a new line.")}
+            rows="6"
+          ></textarea>
+        </div>
+        <div class="mb-2">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" value="" id="generator-checkbox" />
+            <label class="form-check-label" for="generator-checkbox">
+              {_("Random examples")}
+            </label>
+          </div>
+          <small id="generator-checkbox-help" class="form-text text-muted">
+            {_("Generate new examples by following your productions at random.")}
+          </small>
+        </div>
+        <div>
+          <button type="button" class="btn btn-primary" id="cfg-grammar-link-button">
+            {_("Get link")}
+          </button>
+          <button type="button" class="btn btn-secondary mx-2" id="cfg-default-link-button">
+            {_("Get link to default")}
+          </button>
+          <p class="pt-2" id="cfg-grammar-link"></p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">{_("Close")}</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <Heading class="h2 text-center mt-3">{_("Context-free Grammar Parsing Challenge")}</Heading>
+  <div class="row">
+    <div class="col-12 col-md-9 col-lg-9">
+      <div class="d-flex justify-content-center mt-3 text-center">
+        <Fragment
+          set:html={_(
+            "Use the available productions to build an equation.<br>Click the non-terminal below to replace it.",
+          )}
+        />
+      </div>
+      <div class="text-center mt-3" id="txt-try">
+        {_("Try to generate:")}
+      </div>
+      <div class="row justify-content-center">
+        <div class="flex-side-element"></div>
+        <input
+          aria-label={_("Try to generate:")}
+          type="text"
+          class="col-6 text-center m-2 form-control"
+          id="cfg-target"
+        />
+        <div class="flex-side-element">
+          <div class="btn-group m-2" id="generator-buttons">
+            <button type="button" class="btn btn-secondary" g-type="random" id="generate-button">
+              {_("Random")}
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary dropdown-toggle dropdown-toggle-split"
+              data-toggle="dropdown"
+              id="generate-dropdown"
+            >
+              <span class="sr-only">{_("Toggle Dropdown")}</span>
+            </button>
+            <div class="dropdown-menu">
+              <a class="dropdown-item" g-type="random" href="#" id="set-g-random">{_("Random")}</a>
+              <a class="dropdown-item" g-type="random-simple" href="#" id="set-g-random-simple">{
+                _("Simple")
+              }</a>
+              <a class="dropdown-item" g-type="from-preset" href="#" id="set-g-from-preset">{
+                _("Next")
+              }</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center" id="example-counter"></div>
+      <div class="row alert-danger" id="error-notice"></div>
+      <div class="d-flex justify-content-center my-2">
+        <div id="cfg-equation"></div>
+      </div>
+      <div class="d-flex justify-content-center mb-2">
+        <button type="button" class="btn btn-secondary btn-sm m-1 float-right" id="undo-button">
+          {_("Undo")}
+        </button>
+        <button type="button" class="btn btn-danger btn-sm m-1 float-right" id="reset-button">
+          {_("Reset")}
+        </button>
+      </div>
+    </div>
+    <div class="col-12 col-md-3">
+      <div class="pt-2">
+        <div class="mx-auto list-container">
+          <Subheading class="h3 h5">{_("Productions:")}</Subheading>
+          <div id="production-list"></div>
+        </div>
+      </div>
+      <div class="pt-2">
+        <div class="mx-auto list-container">
+          <Subheading class="h3 h5">{_("History:")}</Subheading>
+          <div id="history-list"></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 py-2">
+      <div class="text-right" id="grammar-builder-button">
+        <button
+          type="button"
+          class="btn btn-outline-secondary btn-sm"
+          data-toggle="modal"
+          data-target="#grammar-builder"
+        >
+          {_("Customise productions")}
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="selection-popup"></div>
+</div>
+
+<script>
+  import "../support/bootstrap.js";
+  import "./cfg-parsing-challenge.js";
+</script>

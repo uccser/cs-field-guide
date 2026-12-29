@@ -1,0 +1,71 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container mb-3 uninteractive fsa-terminology">
+  <div class="row">
+    <div class="col-lg-7 col-12 border-left">
+      <img
+        alt={_("Finite state automaton")}
+        class="base"
+        src="/static/interactives/fsa-terminology/img/finite-state-automata-terminology-base.png"
+      />
+    </div>
+    <div class="col-lg-5 col-12 border-left">
+      <div class="row">
+        <div class="col-8">
+          <img
+            alt=""
+            class="term"
+            src="/static/interactives/fsa-terminology/img/finite-state-automata-terminology-start.png"
+          />
+        </div>
+        <div class="col-4 align-self-center">
+          <div class="row label">{_("Start state")}</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-8">
+          <img
+            alt=""
+            class="term"
+            src="/static/interactives/fsa-terminology/img/finite-state-automata-terminology-transition.png"
+          />
+        </div>
+        <div class="col-4 align-self-center">
+          <div class="row label">{_("Transition")}</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-8">
+          <img
+            alt=""
+            class="term"
+            src="/static/interactives/fsa-terminology/img/finite-state-automata-terminology-accepting.png"
+          />
+        </div>
+        <div class="col-4 align-self-center">
+          <div class="row label">{_("Accepting state")}</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-8">
+          <img
+            alt=""
+            class="term"
+            src="/static/interactives/fsa-terminology/img/finite-state-automata-terminology-alphabet.png"
+          />
+        </div>
+        <div class="col-4 align-self-center">
+          <div class="row label">{_("Alphabet:")}<br />a, b, r</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

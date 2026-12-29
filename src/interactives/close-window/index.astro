@@ -1,0 +1,29 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div id="interactive-close-window" class="container-fluid text-center">
+  <div class="row justify-content-center mb-3">
+    <div class="col-12">
+      <Heading class="h3">{_("Do you wish to close this window?")}</Heading>
+    </div>
+    <div class="col-12">
+      <button type="button" id="close-window-yes-button" class="btn btn-success btn-lg">
+        {_("Yes")}
+      </button>
+      <button type="button" id="close-window-no-button" class="btn btn-secondary btn-lg" disabled>
+        {_("No")}
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./close-window.js";
+</script>

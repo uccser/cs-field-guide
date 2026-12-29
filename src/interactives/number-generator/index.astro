@@ -1,0 +1,62 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div id="interactive-checksum-generator" class="col-10 mb-3 shadow bg-white rounded">
+      <div class="row mt-3">
+        <div class="col-12">
+          <Heading class="h4">{_("Number Generator")}</Heading>
+        </div>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-8">
+          <select
+            aria-label={_("Number Generator")}
+            name="interactive-checksum-generator-type"
+            class="browser-default form-control"
+            id="interactive-checksum-generator-type"
+          >
+            <option selected="selected" value="ISBN-10">{_("ISBN-10")}</option>
+            <option value="GTIN-13">{_("GTIN-13 / ISBN-13")}</option>
+            <option value="credit-card">{_("Credit Card")}</option>
+            <option value="trains">{_("Trains")}</option>
+            <option value="tax-number">{_("Tax ID Number")}</option>
+            <option value="passport-dates">{_("Passport Dates")}</option>
+          </select>
+        </div>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-8">
+          <button id="interactive-checksum-generator-generate" class="btn btn-primary">
+            {_("Generate")}
+          </button>
+        </div>
+      </div>
+      <div class="row justify-content-center mb-3">
+        <div class="col-10">
+          <p>{_("The following codes are a combination of valid and invalid codes")}</p>
+          <textarea
+            id="interactive-checksum-generator-codes"
+            class="form-control"
+            rows="5"
+            readonly
+            placeholder="Codes will be displayed here"
+          ></textarea>
+          <p>{_("Codes are generated with no dashes/spaces/etc")}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./number-generator.js";
+</script>

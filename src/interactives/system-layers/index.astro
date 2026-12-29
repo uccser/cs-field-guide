@@ -1,0 +1,133 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale } = Astro.props;
+const _ = translator(locale);
+---
+
+<!--
+  Note that all images used (including logos) are labelled as public domain or
+  licenced under CC0 as of the time they were obtained.
+  Website of the source for each image is included in its filename.
+-->
+<div class="container uninteractive">
+  <div class="system-layers-title">
+    {_("Your computer as a layered system")}
+  </div>
+  <!-- User -->
+  <div class="row system-layer">
+    <div class="col-8">
+      <img
+        alt={_("User")}
+        class="system-image"
+        src="/static/interactives/system-layers/img/pc_user-pdclipart.png"
+      />
+    </div>
+    <div class="col-4 system-text">
+      {_("User")}
+    </div>
+  </div>
+  <!-- Programs -->
+  <div class="row system-layer border-top-0">
+    <div class="col-8">
+      <div class="row">
+        <div class="col-3">
+          <img
+            alt={_("Google Chrome")}
+            class="system-image"
+            src="/static/interactives/system-layers/img/gclogo-wikipedia.png"
+          />
+        </div>
+        <div class="col-3">
+          <img
+            alt={_("Microsoft Word")}
+            class="system-image"
+            src="/static/interactives/system-layers/img/mswordlogo-wikipedia.png"
+          />
+        </div>
+        <div class="col-3">
+          <img
+            alt={_("Safari")}
+            class="system-image"
+            src="/static/interactives/system-layers/img/safarilogo-wikipedia.png"
+          />
+        </div>
+        <div class="col-3">
+          <img
+            alt={_("Microsoft Edge")}
+            class="system-image"
+            src="/static/interactives/system-layers/img/msedgelogo-wikipedia.png"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="col-4 system-text">
+      {_("Programs")}
+    </div>
+  </div>
+  <!-- OS -->
+  <div class="row system-layer border-top-0">
+    <div class="col-6">
+      <div class="row">
+        <div class="col-4">
+          <img
+            alt={_("Windows 10")}
+            class="system-image"
+            src="/static/interactives/system-layers/img/win10logo-wikipedia.png"
+          />
+        </div>
+        <div class="col-4">
+          <img
+            alt={_("Apple")}
+            class="system-image"
+            src="/static/interactives/system-layers/img/applelogo-wikipedia.png"
+          />
+        </div>
+        <div class="col-4">
+          <img
+            alt={_("Linux")}
+            class="system-image"
+            src="/static/interactives/system-layers/img/linuxlogo-wikipedia.png"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="col-6 system-text">
+      {_("Operating System")}
+    </div>
+  </div>
+  <!-- Hardware -->
+  <div class="row system-layer border-top-0">
+    <div class="col-8">
+      <div class="row">
+        <div class="col-4">
+          <img
+            alt={_("CPU")}
+            class="system-image"
+            src="/static/interactives/system-layers/img/cpu-dreamstime.png"
+          />
+        </div>
+        <div class="col-4">
+          <img
+            alt={_("RAM")}
+            class="system-image"
+            src="/static/interactives/system-layers/img/ram-wpclipart.png"
+          />
+        </div>
+        <div class="col-4">
+          <img
+            alt={_("Hard drive")}
+            class="system-image"
+            src="/static/interactives/system-layers/img/hdd-publicdomainpictures.png"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="col-4 system-text">
+      {_("Hardware")}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,136 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading, Subheading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container my-3">
+  <div class="row" id="interactive-rsa-key-generator">
+    <div class="col s12">
+      <Heading class="h3">{_("RSA Key Generator")}</Heading>
+
+      <div class="row text-left">
+        <div class="col-5 col-sm-3">
+          <Subheading class="h5">{_("Key Size")}</Subheading>
+        </div>
+        <div class="col-7 col-sm-5">
+          <Subheading class="h5">{_("Format Scheme")}</Subheading>
+        </div>
+      </div>
+      <div class="row mb-2 text-left">
+        <div class="col-5 col-sm-3">
+          <select
+            aria-label={_("Key Size")}
+            id="interactive-rsa-key-generator-key-size"
+            class="browser-default form-control"
+          >
+            <option value="256">{_("256 bits")}</option>
+            <option value="512" selected>{_("512 bits")}</option>
+            <option value="1024">{_("1024 bits")}</option>
+            <option value="2048">{_("2048 bits")}</option>
+          </select>
+        </div>
+        <div class="col-7 col-sm-5">
+          <select
+            aria-label={_("Format Scheme")}
+            id="interactive-rsa-key-generator-key-format"
+            class="browser-default form-control"
+          >
+            <option value="pkcs1">{_("PKCS #1 (base64)")}</option>
+            <option value="pkcs8">{_("PKCS #8 (base64)")}</option>
+            <option value="components" selected>{_("Components (base16)")}</option>
+          </select>
+        </div>
+        <div class="col-12 col-sm-4">
+          <button id="interactive-rsa-key-generator-generate" class="btn btn-primary my-2 my-sm-0">
+            {_("Generate")}
+          </button>
+        </div>
+      </div>
+
+      <div class="row text-left">
+        <div class="col-12">
+          <p class="text-muted">
+            <em
+              ><Fragment
+                set:html={_(
+                  "<strong>Warning:</strong> Keys larger than 512 bits may take longer than a second to create.",
+                )}
+            /></em>
+          </p>
+        </div>
+      </div>
+
+      <div class="row text-left">
+        <div class="col-12 col-sm-6 col-lg-8">
+          <Subheading class="h5">{_("Public Key:")}</Subheading>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 pb-1">
+          <button
+            class="btn btn-primary interactive-rsa-key-generator-button disabled"
+            type="button"
+            data-toggle="tooltip"
+            data-placement="bottom"
+            id="interactive-rsa-key-generator-copy-public"
+            title={_("Copy to clipboard")}
+            disabled="true"
+            aria-disabled="true"
+          >
+            {_("Copy Public Key")}
+          </button>
+        </div>
+      </div>
+      <div class="row mb-2 text-left">
+        <div class="col-12">
+          <textarea
+            aria-label={_("Public Key:")}
+            id="interactive-rsa-key-generator-public-key"
+            class="form-control"
+            rows="8"
+            readonly
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="row text-left">
+        <div class="col-12 col-sm-6 col-lg-8">
+          <Subheading class="h5">{_("Private Key:")}</Subheading>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4 pb-1">
+          <button
+            class="btn btn-primary interactive-rsa-key-generator-button disabled"
+            type="button"
+            data-toggle="tooltip"
+            data-placement="bottom"
+            id="interactive-rsa-key-generator-copy-private"
+            title={_("Copy to clipboard")}
+            disabled="true"
+            aria-disabled="true"
+          >
+            {_("Copy Private Key")}
+          </button>
+        </div>
+      </div>
+      <div class="row mb-2 text-left">
+        <div class="col-12">
+          <textarea
+            aria-label={_("Private Key:")}
+            id="interactive-rsa-key-generator-private-key"
+            class="form-control"
+            rows="12"
+            readonly
+          ></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "../support/bootstrap.js";
+  import "./rsa-key-generator.js";
+</script>

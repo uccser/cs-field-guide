@@ -1,0 +1,173 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading, Subheading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container my-3">
+  <div class="row" id="rsa-decryption">
+    <div class="col s12">
+      <Heading class="h3">{_("RSA Decryption")}</Heading>
+
+      <div class="row mb-2 text-left">
+        <div class="col-12 col-md-6 mt-2">
+          <Subheading class="h5">{_("Mode:")}</Subheading>
+          <select
+            aria-label={_("Mode:")}
+            id="rsa-decryption-key-type"
+            class="browser-default form-control"
+          >
+            <option value="public">{_("Public key decryption")}</option>
+            <option value="private" selected>{_("Private key decryption")}</option>
+          </select>
+        </div>
+
+        <div class="col-12 col-md-6 mt-2">
+          <Subheading class="h5">{_("Key Format Scheme:")}</Subheading>
+          <select
+            aria-label={_("Key Format Scheme:")}
+            id="rsa-decryption-key-format"
+            class="browser-default form-control"
+          >
+            <option value="pkcs" selected>{_("PKCS")}</option>
+            <option value="components">{_("Components")}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row text-left">
+        <div class="col-12">
+          <p class="text-muted">
+            <em
+              ><Fragment
+                set:html={_(
+                  "<strong>Warning:</strong> Do not trust this interactive for any real decryption purposes.",
+                )}
+            /></em>
+          </p>
+          <p id="rsa-decryption-autoswitch-text" class="text-danger"></p>
+        </div>
+      </div>
+
+      <div class="row mb-2 text-left">
+        <div class="col-12">
+          <Subheading class="h5">{_("Key:")}</Subheading>
+          <textarea
+            aria-label={_("Key:")}
+            id="rsa-decryption-key"
+            class="form-control"
+            rows="8"
+          ></textarea>
+          <div id="rsa-decryption-key-components" class="col-12 d-none">
+            <div class="col-12">
+              <textarea
+                id="rsa-decryption-components-box"
+                class="form-control"
+                rows="3"
+                placeholder={_("Paste your key into this box or enter the components individually")}
+              ></textarea>
+            </div>
+
+            <div id="rsa-decryption-public-key-components" class="col-12">
+              <form>
+                <div class="form-group">
+                  <label for="rsa-decryption-key-e">e:</label>
+                  <input
+                    id="rsa-decryption-key-e"
+                    type="text"
+                    class="form-control"
+                    placeholder="01 00 01"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="rsa-decryption-key-n">n:</label>
+                  <textarea
+                    id="rsa-decryption-key-n"
+                    class="form-control"
+                    rows="1"
+                    placeholder="01 23 45 67 89 AB CD EF"
+                  ></textarea>
+                </div>
+              </form>
+            </div>
+
+            <div id="rsa-decryption-private-key-components" class="col-12 d-none">
+              <form>
+                <div class="form-group">
+                  <label for="rsa-decryption-key-p">p:</label>
+                  <textarea
+                    id="rsa-decryption-key-p"
+                    class="form-control"
+                    rows="1"
+                    placeholder="01 23 45 67 89 AB CD EF"
+                  ></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="rsa-decryption-key-q">q:</label>
+                  <textarea
+                    id="rsa-decryption-key-q"
+                    class="form-control"
+                    rows="1"
+                    placeholder="01 23 45 67 89 AB CD EF"
+                  ></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="rsa-decryption-key-d">d:</label>
+                  <textarea
+                    id="rsa-decryption-key-d"
+                    class="form-control"
+                    rows="1"
+                    placeholder="01 23 45 67 89 AB CD EF"
+                  ></textarea>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mb-2 text-left">
+        <div class="col-12">
+          <Subheading class="h5">{_("Encrypted Message:")}</Subheading>
+          <textarea
+            aria-label={_("Encrypted Message:")}
+            id="rsa-decryption-ciphertext"
+            class="form-control"
+            rows="4"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="row text-left">
+        <div class="col-12 my-2">
+          <button id="rsa-decryption-button" class="btn btn-primary">{_("Decrypt")}</button>
+          <p id="rsa-decryption-status-text"></p>
+        </div>
+      </div>
+
+      <div class="row mb-2 text-left">
+        <div class="col-12">
+          <Subheading class="h5">{_("Decrypted Message:")}</Subheading>
+          <textarea
+            aria-label={_("Decrypted Message:")}
+            id="rsa-decryption-plaintext"
+            class="form-control"
+            rows="4"
+            readonly
+          ></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./rsa-decryption.js";
+</script>

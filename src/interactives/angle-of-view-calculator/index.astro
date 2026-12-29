@@ -1,0 +1,88 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div id="angle-of-view-calculator">
+  <Heading class="h5">{_("Calculate the angle of view")}</Heading>
+
+  <div class="input-group mb-3">
+    <div class="input-group-prepend">
+      <span class="input-group-text" id="ruler-label">Ruler length visible (r)</span>
+    </div>
+    <input
+      id="ruler-length"
+      type="number"
+      step="0.01"
+      class="form-control"
+      autocomplete="off"
+      aria-label="ruler-length"
+      aria-describedby="ruler-label"
+    />
+    <div class="input-group-append">
+      <button
+        class="btn btn-outline-secondary dropdown-toggle"
+        type="button"
+        data-toggle="dropdown"
+        aria-haspopup="true"
+        aria-expanded="false"
+        id="ruler-unit"
+      >
+        Metres
+      </button>
+      <div class="dropdown-menu" id="ruler-unit-list">
+        <a class="dropdown-item" href="#">Metres</a>
+        <a class="dropdown-item" href="#">Inches</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="input-group mb-3">
+    <div class="input-group-prepend">
+      <span class="input-group-text" id="distance-label">Distance to ruler (d)</span>
+    </div>
+    <input
+      id="ruler-distance"
+      type="number"
+      step="0.01"
+      class="form-control"
+      autocomplete="off"
+      aria-label="ruler-length"
+      aria-describedby="distance-label"
+    />
+    <div class="input-group-append">
+      <button
+        class="btn btn-outline-secondary dropdown-toggle"
+        type="button"
+        data-toggle="dropdown"
+        aria-haspopup="true"
+        aria-expanded="false"
+        id="distance-unit"
+      >
+        Metres
+      </button>
+      <div class="dropdown-menu" id="distance-unit-list">
+        <a class="dropdown-item" href="#">Metres</a>
+        <a class="dropdown-item" href="#">Inches</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="result-div" class="container">
+    <button id="calculate-angle-button" class="btn btn-outline-primary">
+      Calculate angle of view
+    </button>
+    <p id="result-title" class="result-p">Calculated angle of view:</p>
+    <p class="result-p"><span id="result"></span></p>
+  </div>
+</div>
+
+<script>
+  import "../support/bootstrap.js";
+  import "./angle-of-view-calculator.js";
+</script>

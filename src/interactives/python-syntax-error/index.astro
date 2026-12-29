@@ -1,0 +1,18 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container mb-3 uninteractive">
+  <div class="text row justify-content-center">
+    <div class="col-md-6 col-sm-12">
+      >>> x = (a+b) * c+d<span class="highlight">)</span><br />
+      <span class="error">{_("SyntaxError: invalid syntax")}</span>
+    </div>
+  </div>
+</div>

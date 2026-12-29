@@ -1,0 +1,84 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div id="interactive-cmy-mixer" class="my-3 container-fluid">
+  <Heading class="h3">{_("CMY Colour Mixer - Used by Printers")}</Heading>
+  <div id="interactive-cmy-mixer-container" class="row">
+    <div
+      id="interactive-cmy-mixer-result"
+      class="d-flex col-sm-12 col-md-3 col-lg-4 align-items-center justify-content-center ml-2"
+    >
+      <p id="interactive-cmy-mixer-colour-code" class="m-0 py-5"></p>
+    </div>
+    <div id="interactive-cmy-mixer-sliders" class="col-sm-12 col-md-8 col-lg-7 pt-3">
+      <div>
+        <div>
+          <Fragment
+            set:html={_(
+              '<strong>Cyan</strong> - Currently set to <input id="interactive-cmy-mixer-cyan-value" value=127 class="form-control w-auto d-inline" size="3">',
+            ).replace("<input", `<input aria-label="${_("Cyan")}"`)}
+          />
+        </div>
+        <div class="interactive-cmy-mixer-slider"></div>
+      </div>
+      <div>
+        <div>
+          <Fragment
+            set:html={_(
+              '<strong>Magenta</strong> - Currently set to <input id="interactive-cmy-mixer-magenta-value" value=127 class="form-control w-auto d-inline" size="3">',
+            ).replace("<input", `<input aria-label="${_("Magenta")}"`)}
+          />
+        </div>
+        <div class="interactive-cmy-mixer-slider"></div>
+      </div>
+      <div>
+        <div>
+          <Fragment
+            set:html={_(
+              '<strong>Yellow</strong> - Currently set to <input id="interactive-cmy-mixer-yellow-value" value=127 class="form-control w-auto d-inline" size="3">',
+            ).replace("<input", `<input aria-label="${_("Yellow")}"`)}
+          />
+        </div>
+        <div class="interactive-cmy-mixer-slider"></div>
+      </div>
+    </div>
+  </div>
+  <div id="numeral-system" class="m-1">
+    <div class="form-check form-check-inline">
+      <input
+        class="form-check-input"
+        type="radio"
+        name="interactive-cmy-mixer-colourCode"
+        value="dec"
+        id="interactive-cmy-mixer-dec-colour-code"
+        checked
+      />
+      <label class="form-check-label" for="interactive-cmy-mixer-dec-colour-code">{
+        _("Decimal")
+      }</label>
+    </div>
+    <div class="form-check form-check-inline">
+      <input
+        class="form-check-input"
+        type="radio"
+        name="interactive-cmy-mixer-colourCode"
+        value="hex"
+        id="interactive-cmy-mixer-hex-colour-code"
+      />
+      <label class="form-check-label" for="interactive-cmy-mixer-hex-colour-code">{
+        _("Hexadecimal")
+      }</label>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./cmy-mixer.js";
+</script>

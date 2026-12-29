@@ -1,0 +1,66 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading, Subheading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container">
+  <div id="lzss-compression">
+    <Heading class="h2">{_("LZSS Compression")}</Heading>
+    <div id="lzss-compression-wrapper">
+      <div id="lzss-compression-left-box">
+        <Subheading class="h5">{_("Enter the message you want to encode here")}:</Subheading>
+        <p class="subtext">
+          <Fragment set:html={_("Note: spaces are replaced with the &#9251; character.")} />
+        </p>
+        <div id="lzss-compression-input-text">
+          <textarea
+            aria-label={_("Enter the message you want to encode here")}
+            class="form-control"
+            rows="5"
+            id="message-to-encode"
+          ></textarea>
+        </div>
+        <div>
+          <button
+            id="lzss-compression-compress-button"
+            class="btn btn-primary btn-block"
+            type="button"
+          >
+            {_("Compress")} &rarr;
+          </button>
+        </div>
+      </div>
+      <div id="lzss-compression-right-box">
+        <Subheading class="h5">{_("Encoded Message (Text)")}:</Subheading>
+        <p class="subtext">{_("Each reference is shown in parentheses: (start, length).")}</p>
+        <div id="lzss-compression-output-text">
+          <textarea
+            aria-label={_("Encoded Message (Text)")}
+            class="form-control"
+            rows="5"
+            id="message-to-decode"
+            readonly
+          ></textarea>
+        </div>
+        <div id="result-note">
+          <div id="base-size"></div>
+          <div id="encoded-size"></div>
+        </div>
+      </div>
+    </div>
+    <div id="lzss-compression-bottom-box">
+      <Subheading class="h5">{_("Encoded Message (Visual)")}:</Subheading>
+      <p class="subtext">{_("Hover over the encoded portions to see what they reference.")}</p>
+      <div id="lzss-compression-compressed-text"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./lzss-compression.js";
+</script>

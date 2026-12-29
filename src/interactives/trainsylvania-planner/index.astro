@@ -1,0 +1,24 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div id="interactive-trainsylvania-planner" class="text-center">
+  <Heading class="h3">{_("Trainsylvania Planner")}</Heading>
+  <p class="my-3">{_("If you take the trains:")}</p>
+  <input
+    type="text"
+    id="interactive-trainsylvania-planner-input"
+    placeholder={_("Enter sequence of A's and B's here")}
+  />
+  <p id="interactive-trainsylvania-planner-result" class="my-3"></p>
+</div>
+
+<script>
+  import "./trainsylvania-planner.js";
+</script>

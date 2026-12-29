@@ -1,0 +1,170 @@
+---
+import { translator } from "../../lib/i18n";
+import { interactiveUrl } from "../../lib/urls";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale } = Astro.props;
+const _ = translator(locale);
+---
+
+<div
+  data-packet-attack-address={interactiveUrl(locale, "packet-attack")}
+  class="row my-3 container-fluid justify-content-center"
+>
+  <div class="row interactive packet-attack-creator">
+    <!-- Message row -->
+    <div class="col-12 col-md-6 col-lg-3 value form-group">
+      <label for="message-input">{_("Message:")}</label>
+      <input
+        class="form-control"
+        aria-describedby="message-help"
+        id="message-input"
+        placeholder="LONDON"
+      />
+      <small id="message-help" class="form-text text-muted">{_("The message to be sent")}</small>
+    </div>
+
+    <!-- Number of Delays -->
+    <div class="col-12 col-md-6 col-lg-3 value form-group">
+      <label for="delays-input">{_("Delays:")}</label>
+      <input
+        type="number"
+        class="form-control"
+        aria-describedby="delays-help"
+        id="delays-input"
+        value="1"
+      />
+      <small id="delays-help" class="form-text text-muted">{_("The number of delay uses")}</small>
+    </div>
+    <!-- Number of Corrupts -->
+    <div class="col-12 col-md-6 col-lg-3 value form-group">
+      <label for="corrupts-input">{_("Corrupts:")}</label>
+      <input
+        type="number"
+        class="form-control"
+        aria-describedby="corrupts-help"
+        id="corrupts-input"
+        value="1"
+      />
+      <small id="corrupts-help" class="form-text text-muted">{
+        _("The number of corrupt uses")
+      }</small>
+    </div>
+    <!-- Number of kills -->
+    <div class="col-12 col-md-6 col-lg-3 value form-group">
+      <label for="kills-input">{_("Kills:")}</label>
+      <input
+        type="number"
+        class="form-control"
+        aria-describedby="kills-help"
+        id="kills-input"
+        value="1"
+      />
+      <small id="kills-help" class="form-text text-muted">{_("The number of kill uses")}</small>
+    </div>
+
+    <!-- Shields -->
+    <div class="col-12 col-md-6 col-lg-3 form-group">
+      <label class="button-label">{_("Shields:")}</label>
+      <button
+        type="button"
+        class="btn btn-success d-none"
+        aria-describedby="shields-help"
+        id="shields-true"
+      >
+        {_("TRUE")}
+      </button>
+      <button
+        type="button"
+        class="btn btn-danger"
+        aria-describedby="shields-help"
+        id="shields-false"
+      >
+        {_("FALSE")}
+      </button>
+      <small id="shields-help" class="form-text text-muted">{
+        _("Shields protect packets from corruption")
+      }</small>
+    </div>
+    <!-- Ordering -->
+    <div class="col-12 col-md-6 col-lg-3 form-group">
+      <label class="button-label">{_("Numbers:")}</label>
+      <button
+        type="button"
+        class="btn btn-success d-none"
+        aria-describedby="numbers-help"
+        id="numbers-true"
+      >
+        {_("TRUE")}
+      </button>
+      <button
+        type="button"
+        class="btn btn-danger"
+        aria-describedby="numbers-help"
+        id="numbers-false"
+      >
+        {_("FALSE")}
+      </button>
+      <small id="numbers-help" class="form-text text-muted">{
+        _("Numbers protect packet order")
+      }</small>
+    </div>
+    <!-- ACKS & NACKS -->
+    <div class="col-12 col-md-6 col-lg-3 form-group">
+      <label class="button-label">{_("Replies:")}</label>
+      <button
+        type="button"
+        class="btn btn-success d-none"
+        aria-describedby="message-help"
+        id="replies-true"
+      >
+        {_("TRUE")}
+      </button>
+      <button
+        type="button"
+        class="btn btn-danger"
+        aria-describedby="message-help"
+        id="replies-false"
+      >
+        {_("FALSE")}
+      </button>
+      <small id="delays-help" class="form-text text-muted">{
+        _("Replies tell the sender about packet status'")
+      }</small>
+    </div>
+    <!-- Timeouts -->
+    <div class="col-12 col-md-6 col-lg-3 form-group">
+      <label class="button-label">{_("Timeouts:")}</label>
+      <button
+        type="button"
+        class="btn btn-success d-none"
+        aria-describedby="timeouts-help"
+        id="timeouts-true"
+      >
+        {_("TRUE")}
+      </button>
+      <button
+        type="button"
+        class="btn btn-danger"
+        aria-describedby="timeouts-help"
+        id="timeouts-false"
+      >
+        {_("FALSE")}
+      </button>
+      <small id="timeouts-help" class="form-text text-muted">{
+        _("A packet will be resent if it doesn't get a reply in time")
+      }</small>
+    </div>
+
+    <!-- Submit -->
+    <div class="col-12 justify-content-center">
+      <button type="button" class="btn btn-primary" id="submit">{_("CREATE LEVEL")}</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./packet-attack-level-creator.js";
+</script>

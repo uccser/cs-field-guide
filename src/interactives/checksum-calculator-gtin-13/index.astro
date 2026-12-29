@@ -1,0 +1,41 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container my-3">
+  <div id="interactive-checksum-calculator-gtin-13">
+    <div class="row justify-content-center">
+      <Heading class="h4">{_("GTIN-13 Number Checker")}</Heading>
+    </div>
+    <div class="row justify-content-center">
+      <div class="form-group col-lg-6 col-sm-12 mb-2">
+        <label for="interactive-checksum-calculator-gtin-13-input">
+          {_("Enter number here (without checksum digit)")}
+        </label>
+        <input
+          type="text"
+          id="interactive-checksum-calculator-gtin-13-input"
+          class="form-control"
+        />
+      </div>
+    </div>
+    <div class="row justify-content-center">
+      <div class="form-group col-lg-6 col-sm-10 mb-2">
+        <button id="interactive-checksum-calculator-gtin-13-check" class="btn btn-primary">
+          {_("Calculate checksum digit")}
+        </button>
+        <p id="interactive-checksum-calculator-gtin-13-feedback"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./checksum-calculator-gtin-13.js";
+</script>
