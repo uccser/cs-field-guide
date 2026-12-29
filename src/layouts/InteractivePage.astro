@@ -1,0 +1,56 @@
+---
+// A page with nothing but an interactive: in a frame, on this site or another,
+// or alone in the middle of a window.
+import { Font } from "astro:assets";
+import InteractiveBody from "../components/InteractiveBody.astro";
+import type { Interactive } from "../lib/content";
+import type { Locale } from "../lib/locales";
+import { interactiveUrl } from "../lib/urls";
+
+interface Props {
+  locale: Locale;
+  interactive: Interactive;
+  mode: "iframe" | "centered";
+}
+
+const { locale, interactive, mode } = Astro.props;
+const wholePage = new URL(interactiveUrl(locale, interactive.slug), Astro.site).href;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{interactive.name}</title>
+    <link rel="canonical" href={wholePage} />
+    <Font cssVariable="--font-noto-sans" preload />
+    <Font cssVariable="--font-roboto" preload />
+    <style>
+      body {
+        margin: 0;
+        font-family: var(--font-noto-sans), "Noto Sans", sans-serif;
+      }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 class="visually-hidden">{interactive.name}</h1>
+      <InteractiveBody {locale} {interactive} {mode} />
+    </main>
+    {mode === "iframe" && (
+      <script>
+        // tells the page around the frame how tall it needs to be
+        import "iframe-resizer/js/iframeResizer.contentWindow";
+      </script>
+    )}
+  </body>
+</html>

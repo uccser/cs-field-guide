@@ -1,0 +1,10 @@
+---
+import TeacherMode from "../../../components/TeacherMode.astro";
+import { LOCALES } from "../../../lib/locales";
+
+export const getStaticPaths = () => LOCALES.map((locale) => ({ params: { locale } }));
+
+const { locale } = Astro.params;
+---
+
+<TeacherMode {locale} on={false} />

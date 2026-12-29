@@ -1,0 +1,186 @@
+---
+import BaseLayout from "astro-theme-university/layouts/BaseLayout.astro";
+import GlossaryDialog from "../components/GlossaryDialog.astro";
+import LanguageMenu from "../components/LanguageMenu.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { translator } from "../lib/i18n";
+import { image } from "../lib/images";
+import { DEFAULT_LOCALE, type Locale, LOCALES } from "../lib/locales";
+import type { SearchKind } from "../lib/search";
+import { url } from "../lib/urls";
+import "../styles/site.css";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  /** What the page belongs to, shown above its title. */
+  parent?: { text: string; href?: string };
+  /** The number before the title, such as "2.1". */
+  number?: string;
+  /** Kind of page, for the search's filter. Pages without one aren't searched. */
+  kind?: SearchKind;
+  /** The languages the page's text is translated into, when that isn't all. */
+  languages?: readonly Locale[];
+  /** Address of a picture to show beside the page in search results. */
+  searchPicture?: string;
+  /** No header band: the content has a heading of its own. */
+  bare?: boolean;
+  /** The home page has a heading of its own. */
+  home?: boolean;
+  /** A "page not found" page: it has no address, and search engines skip it. */
+  notFound?: boolean;
+}
+
+const {
+  locale,
+  title,
+  parent,
+  number,
+  kind,
+  languages = LOCALES,
+  searchPicture,
+  bare = false,
+  home = false,
+  notFound = false,
+} = Astro.props;
+const _ = translator(locale);
+const siteName = _("Computer Science Field Guide");
+const path = notFound ? "" : Astro.url.pathname.slice(`/${locale}/`.length);
+const description = _(
+  "An online interactive resource for high school students learning about computer science",
+);
+const absolute = (other: Locale) => new URL(`/${other}/${path}`, Astro.site).href;
+const translated = languages.includes(locale);
+const pageTitle = home
+  ? siteName
+  : [title, parent?.href && parent.text, siteName].filter(Boolean).join(" - ");
+// An untranslated page is a copy of the English one. The theme would name every
+// page as its own original, so its tags are off (seoMeta) and written here.
+const canonical = absolute(translated ? locale : DEFAULT_LOCALE);
+---
+
+<BaseLayout
+  title={pageTitle}
+  seoMeta={false}
+  name="CSFG"
+  lang={locale}
+  homeHref={`/${locale}/`}
+  colorScheme="light"
+  search={true}
+  links={[
+    { text: _("Chapters"), href: url(locale, "chapters") },
+    { text: _("Curriculum Guides"), href: url(locale, "curriculum-guides") },
+    { text: _("Appendices"), href: url(locale, "appendices") },
+  ]}
+  unlisted={notFound}
+  mainAttrs={
+    kind && translated ? { "data-pagefind-body": "", "data-pagefind-filter": `type:${kind}` } : {}
+  }
+>
+  <Fragment slot="head">
+    {locale === DEFAULT_LOCALE && (
+      <script is:inline define:vars={{ locales: LOCALES, locale }}>
+        // sent here from an address with no language (public/_redirects): use
+        // the reader's own, if the site has it
+        if (location.hash === "#lang=auto") {
+          const wanted = navigator.languages
+            .map((language) => language.toLowerCase().split("-")[0])
+            .find((language) => locales.includes(language));
+          const { pathname, search } = location;
+          if (wanted && wanted !== locale) {
+            location.replace(pathname.replace(`/${locale}/`, `/${wanted}/`) + search);
+          } else {
+            history.replaceState(null, "", pathname + search);
+          }
+        }
+      </script>
+    )}
+    <script is:inline>
+      // before the page is drawn, so teacher notes don't flash in or out
+      try {
+        if (localStorage.getItem("teacher-mode") === "true") {
+          document.documentElement.dataset.teacherMode = "";
+        }
+      } catch {}
+    </script>
+    <script is:inline>
+      // visitor statistics, on the real site only: not on previews
+      if (/(^|\.)csfieldguide\.org\.nz$/.test(location.hostname)) {
+        const script = document.createElement("script");
+        script.defer = true;
+        script.dataset.domain = "csfieldguide.org.nz";
+        script.src = "https://plausible.io/js/plausible.js";
+        document.head.append(script);
+      }
+    </script>
+    <link
+      rel="icon"
+      href={image("img/guide-favicon.png").src}
+      media="(prefers-color-scheme: light)"
+    />
+    <link
+      rel="icon"
+      href={image("img/guide-favicon-white.png").src}
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta name="description" content={description} />
+    {!notFound && (
+      <>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:site_name" content={siteName} />
+        <meta name="twitter:card" content="summary" />
+        {languages.map((other) => (
+          <link rel="alternate" hreflang={other} href={absolute(other)} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={absolute(DEFAULT_LOCALE)} />
+      </>
+    )}
+  </Fragment>
+  {bare && (
+    <h1
+      class="visually-hidden"
+      data-pagefind-meta={["title", searchPicture && `image:${searchPicture}`]
+        .filter(Boolean)
+        .join(", ")}
+    >
+      {title}
+    </h1>
+  )}
+  {!home && !bare && (
+    <header class:list={["page-header", notFound && "page-header--plain"]}>
+      {parent && (
+        <p
+          class="page-header__parent"
+          data-pagefind-ignore
+          data-pagefind-meta={parent.href && "parent"}
+        >
+          {parent.href ? <a href={parent.href}>{parent.text}</a> : parent.text}
+        </p>
+      )}
+      <h1>
+        {number && <span class="page-header__number">{number}.</span>}
+        <span data-pagefind-meta="title">{title}</span>
+      </h1>
+    </header>
+  )}
+  <slot />
+  <LanguageMenu slot="hero" {locale} {path} />
+  <GlossaryDialog slot="body-end" {locale} />
+  <SiteFooter slot="footer-legal" {locale} {path} />
+</BaseLayout>
+
+<script>
+  import { openPanelsToPrint } from "../scripts/printing";
+  import { returnHereAfterSwitch } from "../scripts/teacher-mode";
+  import { highlightHeadingBeingRead } from "../scripts/scrollspy";
+  import { zoomPictures } from "../scripts/zoom";
+
+  highlightHeadingBeingRead();
+  openPanelsToPrint();
+  returnHereAfterSwitch();
+  zoomPictures();
+</script>

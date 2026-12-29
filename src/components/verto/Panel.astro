@@ -1,0 +1,43 @@
+---
+import { t } from "../../lib/i18n";
+import { localeOf } from "../../lib/locales";
+import { PANEL_LABELS } from "../../lib/panels";
+
+interface Props {
+  type: string;
+  title: string;
+  /** "true" starts open; "always" can't be closed. */
+  expanded?: "true" | "always";
+}
+
+const { type, title, expanded } = Astro.props;
+const locale = localeOf(Astro.url);
+const label = Object.entries(PANEL_LABELS).find(([known]) => known === type)?.[1];
+// teacher notes are for teacher mode, so they stay out of the search
+const attributes = {
+  class: `panel panel--${type}`,
+  ...(type === "teacher-note" ? { "data-teacher": "", "data-pagefind-ignore": "" } : {}),
+};
+---
+
+{expanded === "always" ? (
+  <section {...attributes}>
+    <div class="panel__summary">
+      <strong>{title}</strong>
+      {label && <span class="panel__type">{t(locale, label)}</span>}
+    </div>
+    <div class="panel__body">
+      <slot />
+    </div>
+  </section>
+) : (
+  <details {...attributes} open={expanded === "true"}>
+    <summary class="panel__summary">
+      <strong>{title}</strong>
+      {label && <span class="panel__type">{t(locale, label)}</span>}
+    </summary>
+    <div class="panel__body">
+      <slot />
+    </div>
+  </details>
+)}

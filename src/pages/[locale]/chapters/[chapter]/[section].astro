@@ -1,0 +1,81 @@
+---
+import { getEntry, render } from "astro:content";
+import Doc from "../../../../components/Doc.astro";
+import NotAvailable from "../../../../components/NotAvailable.astro";
+import NotAvailableBadge from "../../../../components/NotAvailableBadge.astro";
+import StepLinks from "../../../../components/StepLinks.astro";
+import Page from "../../../../layouts/Page.astro";
+import type { Section } from "../../../../lib/content";
+import { sectionPaths } from "../../../../lib/paths";
+import { chapterUrl } from "../../../../lib/urls";
+
+export const getStaticPaths = sectionPaths;
+
+const { locale } = Astro.params;
+const { chapter, section, previous, next, nextChapter } = Astro.props;
+const translated = section.languages.includes(locale);
+const entry = translated ? await getEntry("docs", `${locale}/${section.file}`) : undefined;
+const headings = entry ? (await render(entry)).headings.filter(({ depth }) => depth === 2) : [];
+
+const step = (to?: Section) =>
+  to && {
+    href: chapterUrl(locale, chapter.slug, to.slug),
+    title: to.title,
+    available: to.languages.includes(locale),
+  };
+const chapterStep = nextChapter && {
+  href: chapterUrl(locale, nextChapter.slug),
+  title: nextChapter.title,
+  available: nextChapter.languages.includes(locale),
+};
+---
+
+<Page
+  {locale}
+  title={section.title}
+  parent={{ text: chapter.title, href: chapterUrl(locale, chapter.slug) }}
+  number={`${chapter.number}.${section.number}`}
+  kind="chapter section"
+  languages={section.languages}
+>
+  <div class="columns">
+    <div class="columns__main numbered" style={`--number: "${chapter.number}.${section.number}."`}>
+      {translated ? (
+        <Doc {locale} file={section.file} />
+      ) : (
+        <NotAvailable {locale} languages={section.languages} />
+      )}
+      <StepLinks {locale} previous={step(previous)} next={step(next) ?? chapterStep} />
+    </div>
+    {translated && (
+      <nav class="columns__side" aria-label={chapter.title} data-pagefind-ignore>
+        <p class="side-nav__title">
+          <a href={chapterUrl(locale, chapter.slug)}>{chapter.title}</a>
+        </p>
+        <ul class="side-nav">
+          {chapter.sections.map((other) => (
+            <li>
+              <a
+                href={chapterUrl(locale, chapter.slug, other.slug)}
+                aria-current={other.slug === section.slug ? "page" : undefined}
+              >
+                <span class="number"> {chapter.number}.{other.number}. </span>
+                {other.title}
+              </a>
+              {!other.languages.includes(locale) && <NotAvailableBadge {locale} />}
+              {other.slug === section.slug && headings.length > 0 && (
+                <ul class="side-nav__headings">
+                  {headings.map(({ slug, text }) => (
+                    <li>
+                      <a href={`#${slug}`}>{text.replace(/#$/, "")}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+  </div>
+</Page>

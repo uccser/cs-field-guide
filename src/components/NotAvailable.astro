@@ -1,0 +1,41 @@
+---
+// Shown in place of a page's text in a language it isn't translated into.
+import { t } from "../lib/i18n";
+import { LANGUAGE_NAMES, type Locale } from "../lib/locales";
+import { url } from "../lib/urls";
+
+interface Props {
+  locale: Locale;
+  languages: Locale[];
+}
+
+const { locale, languages } = Astro.props;
+const [, , ...path] = Astro.url.pathname.split("/");
+// the translators' heading and sentence, with the heading as a paragraph: a
+// notice shouldn't be in the page's outline
+const message = t(
+  locale,
+  "<h4>Sorry! This item is not yet available in %(language)s.</h4> <p>This item is available in the following languages:</p>",
+  { language: LANGUAGE_NAMES[locale] },
+)
+  .replace("<h4>", '<p class="notice__title">')
+  .replace("</h4>", "</p>");
+---
+
+<div class="notice">
+  <Fragment set:html={message} />
+  <ul>
+    {languages.map((other) => (
+      <li>
+        <a href={`/${other}/${path.join("/")}`} lang={other} hreflang={other}>
+          {LANGUAGE_NAMES[other]}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p>
+    <a class="button" href={url(locale).replace(/\/\/$/, "/")}>
+      {t(locale, "Return to homepage ")}
+    </a>
+  </p>
+</div>

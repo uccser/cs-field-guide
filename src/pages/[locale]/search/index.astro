@@ -1,0 +1,45 @@
+---
+import Page from "../../../layouts/Page.astro";
+import { translator } from "../../../lib/i18n";
+import { LOCALES } from "../../../lib/locales";
+import { SEARCH_KINDS } from "../../../lib/search";
+
+export const getStaticPaths = () => LOCALES.map((locale) => ({ params: { locale } }));
+
+const { locale } = Astro.params;
+const _ = translator(locale);
+---
+
+<Page {locale} title={_("Search")}>
+  <form class="search" action="." id="search-form">
+    <input
+      type="search"
+      name="q"
+      class="search__text"
+      placeholder="What are you searching for?"
+      aria-label={_("Search")}
+      aria-describedby="search-help"
+    />
+    <p class="search__help" id="search-help">Leave blank to search all items.</p>
+    <fieldset class="search__kinds">
+      <legend>Filter by type</legend>
+      {Object.entries(SEARCH_KINDS).map(([kind, { value, name }]) => (
+        <label> <input type="checkbox" name="models" {value} data-kind={kind} /> {name} </label>
+      ))}
+    </fieldset>
+    <div class="search__buttons">
+      <button type="button" class="button button--plain" id="clear-form">Clear form</button>
+      <button type="submit" class="button">{_("Search")}</button>
+    </div>
+  </form>
+  <noscript><p>Searching needs JavaScript.</p></noscript>
+  <p id="search-status" role="status"></p>
+  <ol id="search-results" class="search-results"></ol>
+  <button type="button" class="button search__more" id="search-more" hidden>Show more</button>
+</Page>
+
+<script>
+  import { startSearchPage } from "../../../scripts/search-page";
+
+  startSearchPage();
+</script>

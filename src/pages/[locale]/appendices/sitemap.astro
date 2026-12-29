@@ -1,0 +1,72 @@
+---
+import Page from "../../../layouts/Page.astro";
+import { chapters, curriculumGuides } from "../../../lib/content";
+import { translator } from "../../../lib/i18n";
+import { LOCALES } from "../../../lib/locales";
+import { CHANGELOG } from "../../../lib/site";
+import { chapterUrl, glossaryUrl, guideUrl, url } from "../../../lib/urls";
+
+export const getStaticPaths = () => LOCALES.map((locale) => ({ params: { locale } }));
+
+const { locale } = Astro.params;
+const _ = translator(locale);
+const groups = [
+  {
+    text: _("Chapters"),
+    href: url(locale, "chapters"),
+    items: chapters(locale),
+    to: chapterUrl,
+  },
+  {
+    text: _("Curriculum Guides"),
+    href: url(locale, "curriculum-guides"),
+    items: curriculumGuides(locale),
+    to: guideUrl,
+  },
+];
+const appendices = [
+  { text: _("About"), href: url(locale, "appendices", "about") },
+  { text: _("Changelog"), href: CHANGELOG },
+  { text: _("Contributors"), href: url(locale, "appendices", "contributors") },
+  { text: _("Glossary"), href: glossaryUrl(locale) },
+  { text: _("Interactives"), href: url(locale, "interactives") },
+];
+---
+
+<Page {locale} title={_("Sitemap")} parent={{ text: _("Appendix") }} kind="appendix">
+  <p>{_("All pages within the Computer Science Field Guide are listed here:")}</p>
+  <ul>
+    <li><a href={`/${locale}/`}>{_("Computer Science Field Guide")}</a></li>
+    {groups.map(({ text, href, items, to }) => (
+      <li>
+        <a {href}>{text}</a>
+        <ul>
+          {items.map(({ slug, title, sections }) => (
+            <li>
+              <a href={to(locale, slug)}>{title}</a>
+              {sections.length > 0 && (
+                <ul>
+                  {sections.map((section) => (
+                    <li>
+                      <a href={to(locale, slug, section.slug)}>{section.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+    <li>
+      <a href={url(locale, "appendices")}>{_("Appendices")}</a>
+      <ul>
+        {appendices.map(({ text, href }) => (
+          <li>
+            <a {href}>{text}</a>
+          </li>
+        ))}
+      </ul>
+    </li>
+  </ul>
+</Page>

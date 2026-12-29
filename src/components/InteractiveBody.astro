@@ -1,0 +1,64 @@
+---
+// An interactive itself, with its styles, script and translated strings, for
+// any of the ways one is shown. Each is a folder in src/interactives/; see the
+// README there.
+import type { AstroComponentFactory } from "astro/runtime/server/index.js";
+import bootstrap from "../interactives/support/bootstrap.scss?url";
+import type { Interactive } from "../lib/content";
+import { interactiveStrings } from "../lib/i18n";
+import { DEFAULT_LOCALE, type Locale } from "../lib/locales";
+import NotAvailable from "./NotAvailable.astro";
+
+interface Props {
+  locale: Locale;
+  interactive: Interactive;
+  mode: "whole-page" | "in-page" | "iframe" | "centered";
+}
+
+const { locale, interactive, mode } = Astro.props;
+const { slug, languages } = interactive;
+const inPage = mode === "in-page";
+const folder = `../interactives/${slug}`;
+
+const bodies = import.meta.glob<AstroComponentFactory>("../interactives/*/index.astro", {
+  import: "default",
+  eager: true,
+});
+// by address, so that a page loads only the styles of those it shows
+const styles = import.meta.glob<string>(["../interactives/*/*.scss", "!**/support/*"], {
+  query: "?url",
+  import: "default",
+  eager: true,
+});
+
+const Body = bodies[`${folder}/index.astro`];
+const style = styles[`${folder}/${slug}.scss`];
+// "<" could end the script element
+const strings = JSON.stringify(interactiveStrings(locale)).replaceAll("<", String.raw`\u003c`);
+---
+
+{!languages.includes(locale) ? (
+  <div data-interactive={slug} data-pagefind-ignore>
+    <NotAvailable {locale} {languages} />
+  </div>
+) : Body ? (
+  <>
+    <link rel="stylesheet" href={bootstrap} />
+    {style && <link rel="stylesheet" href={style} />}
+    {locale !== DEFAULT_LOCALE && (
+      <script is:inline type="application/json" data-interactive-strings set:html={strings} />
+    )}
+    <div
+      class:list={["interactive", `interactive--${mode}`]}
+      data-interactive={slug}
+      data-pagefind-ignore
+      {...(inPage && { role: "group", "aria-label": interactive.name })}
+    >
+      <Body {locale} Heading={inPage ? "div" : "h2"} Subheading={inPage ? "div" : "h3"} />
+    </div>
+  </>
+) : (
+  <p data-interactive={slug} data-pagefind-ignore>
+    This interactive hasn't been moved to the new site yet.
+  </p>
+)}

@@ -1,0 +1,21 @@
+---
+import Doc from "../../../../components/Doc.astro";
+import NotAvailable from "../../../../components/NotAvailable.astro";
+import Page from "../../../../layouts/Page.astro";
+import { guidePaths } from "../../../../lib/paths";
+
+export const getStaticPaths = guidePaths;
+
+const { locale } = Astro.params;
+const { guide } = Astro.props;
+---
+
+<Page {locale} title={guide.title} kind="curriculum guide" languages={guide.languages}>
+  {guide.languages.includes(locale) ? (
+    <div class="columns__main numbered--guide">
+      <Doc {locale} file={guide.file} />
+    </div>
+  ) : (
+    <NotAvailable {locale} languages={guide.languages} />
+  )}
+</Page>

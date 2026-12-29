@@ -1,0 +1,56 @@
+# Redirects, applied by Cloudflare before any page is served, first match first.
+# Every address the Django site answered still works: test/browser/addresses.spec.ts
+# tries one of each kind.
+
+# An address with no language goes to the English page. The "#lang=auto" asks
+# that page to pick the reader's own language (src/layouts/Page.astro). It's in
+# the fragment so that a query, such as an interactive's settings, is kept.
+/ /en/#lang=auto 302
+/index.html /en/#lang=auto 302
+/appendices /en/appendices/#lang=auto 302
+/appendices/* /en/appendices/:splat#lang=auto 302
+/chapters /en/chapters/#lang=auto 302
+/chapters/* /en/chapters/:splat#lang=auto 302
+/curriculum-guides /en/curriculum-guides/#lang=auto 302
+/curriculum-guides/* /en/curriculum-guides/:splat#lang=auto 302
+/further-information/* /en/further-information/:splat#lang=auto 302
+/interactives /en/interactives/#lang=auto 302
+/interactives/* /en/interactives/:splat#lang=auto 302
+/pixelmania-1 /en/pixelmania-1#lang=auto 302
+/pixelmania-2 /en/pixelmania-2#lang=auto 302
+/pixelmania-3 /en/pixelmania-3#lang=auto 302
+/search /en/search/#lang=auto 302
+/search/* /en/search/:splat#lang=auto 302
+/teacher/* /en/teacher/:splat#lang=auto 302
+
+# Addresses from the first version of the guide
+/:lang/chapters/index.html /:lang/chapters/ 301
+/:lang/chapters/:chapter.html /:lang/chapters/:chapter/ 301
+/:lang/further-information/glossary.html /:lang/chapters/glossary/ 301
+/:lang/further-information/interactives.html /:lang/interactives/ 301
+/:lang/further-information/contributors.html /:lang/appendices/contributors/ 301
+/:lang/further-information/releases.html https://github.com/uccser/cs-field-guide/blob/develop/CHANGELOG.md 301
+/:lang/interactives/:interactive/index.html /:lang/interactives/:interactive/ 301
+/:lang/interactives/:interactive/index.html/ /:lang/interactives/:interactive/ 301
+/:lang/interactives/:interactive/index.php /:lang/interactives/:interactive/ 301
+/:lang/interactives/:interactive/index.php/ /:lang/interactives/:interactive/ 301
+
+# Pages that moved
+/:lang/appendices/curriculum-guides/* /:lang/curriculum-guides/:splat 301
+/:lang/interactives/cfg-equation-builder/ /:lang/interactives/cfg-parsing-challenge/ 301
+/:lang/interactives/trainsylvania-blank/ /:lang/interactives/trainsylvania-map/ 301
+/:lang/interactives/trainsylvania-complete/ /:lang/interactives/trainsylvania-map/?complete 301
+
+# "Mātāpono Māori", as its file is named: each long vowel is doubled
+/:lang/chapters/human-computer-interaction/maataapono-maaori /:lang/chapters/human-computer-interaction/m%C4%81t%C4%81pono-m%C4%81ori/ 301
+/:lang/chapters/human-computer-interaction/maataapono-maaori/ /:lang/chapters/human-computer-interaction/m%C4%81t%C4%81pono-m%C4%81ori/ 301
+
+# Short addresses for the Pixelmania activity
+/:lang/pixelmania-1 /:lang/interactives/pixel-viewer/?colour-code=hex&hide-colour-code-picker&hide-config-selector&pixelmania&image=lake.png 301
+/:lang/pixelmania-2 /:lang/interactives/centered/rgb-mixer/?hex=true&hide-selector=true&pixelmania 301
+/:lang/pixelmania-3 /:lang/interactives/pixel-viewer/?mode=brightness&colour-code=brightness&hide-colour-code-picker&hide-config-selector&pixelmania&image=duck.jpg 301
+
+# Data the Django site made on request. Definitions are now a file for each
+# term, and one list of thumbnails covers every language.
+/:lang/chapters/glossary/json/ /:lang/chapters/glossary/ 302
+/:lang/interactives/thumbnail-json/ /interactives/thumbnails.json 200

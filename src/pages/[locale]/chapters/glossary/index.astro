@@ -1,0 +1,28 @@
+---
+import Doc from "../../../../components/Doc.astro";
+import Page from "../../../../layouts/Page.astro";
+import { glossary } from "../../../../lib/content";
+import { translator } from "../../../../lib/i18n";
+import { LOCALES } from "../../../../lib/locales";
+
+export const getStaticPaths = () => LOCALES.map((locale) => ({ params: { locale } }));
+
+const { locale } = Astro.params;
+const _ = translator(locale);
+const terms = glossary(locale).filter(({ languages }) => languages.includes(locale));
+---
+
+<Page {locale} title={_("Glossary")} parent={{ text: _("Appendix") }} kind="glossary">
+  <div class="glossary">
+    {terms.map(({ slug, title, file }) => (
+      <>
+        <h2 id={slug}>
+          <a class="glossary__term" href={`#${slug}`}>
+            {title}
+          </a>
+        </h2>
+        <Doc {locale} {file} />
+      </>
+    ))}
+  </div>
+</Page>

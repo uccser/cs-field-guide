@@ -1,0 +1,44 @@
+---
+import InteractiveCard from "../../../components/InteractiveCard.astro";
+import Page from "../../../layouts/Page.astro";
+import { chapters, interactives } from "../../../lib/content";
+import { translator } from "../../../lib/i18n";
+import { LOCALES } from "../../../lib/locales";
+
+export const getStaticPaths = () => LOCALES.map((locale) => ({ params: { locale } }));
+
+const { locale } = Astro.params;
+const _ = translator(locale);
+const listed = interactives(locale).filter((interactive) => interactive.listed);
+---
+
+<Page {locale} title={_("Interactives")} parent={{ text: _("Appendix") }}>
+  <h2>List of interactives by chapter</h2>
+  {chapters(locale).map(({ title, interactives: used }) => (
+    <>
+      <h3>{title}</h3>
+      {used.length > 0 ? (
+        <ul class="card-grid">
+          {listed
+            .filter(({ slug }) => used.includes(slug))
+            .map((interactive) => (
+              <li>
+                <InteractiveCard {locale} {interactive} />
+              </li>
+            ))}
+        </ul>
+      ) : (
+        <p>{_("No interactives are available for this chapter.")}</p>
+      )}
+    </>
+  ))}
+
+  <h2>List of interactives alphabetically</h2>
+  <ul class="card-grid">
+    {listed.map((interactive) => (
+      <li>
+        <InteractiveCard {locale} {interactive} />
+      </li>
+    ))}
+  </ul>
+</Page>

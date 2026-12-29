@@ -1,0 +1,33 @@
+---
+import NotAvailableBadge from "../../../components/NotAvailableBadge.astro";
+import Page from "../../../layouts/Page.astro";
+import { curriculumGuides } from "../../../lib/content";
+import { translator } from "../../../lib/i18n";
+import { LOCALES } from "../../../lib/locales";
+import { guideUrl } from "../../../lib/urls";
+
+export const getStaticPaths = () => LOCALES.map((locale) => ({ params: { locale } }));
+
+const { locale } = Astro.params;
+const _ = translator(locale);
+---
+
+<Page {locale} title={_("Curriculum Guides")}>
+  <p>
+    {_(`We currently provide guides for using the Computer Science Field Guide in the following curricula.
+    We aim to provide guides for curricula all over the world, to aid educators and students on how to teach and learn Computer Science using the Computer Science Field Guide.`)}
+  </p>
+  <ul class="card-grid">
+    {curriculumGuides(locale).map(({ slug, title, languages }) => (
+      <li>
+        <a
+          class:list={["link-item", !languages.includes(locale) && "unavailable"]}
+          href={guideUrl(locale, slug)}
+        >
+          <h2>{title}</h2>
+          {!languages.includes(locale) && <NotAvailableBadge {locale} />}
+        </a>
+      </li>
+    ))}
+  </ul>
+</Page>

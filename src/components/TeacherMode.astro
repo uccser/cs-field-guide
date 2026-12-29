@@ -1,0 +1,31 @@
+---
+// Turns teacher mode on or off, then returns to the page in `?next=`.
+import Page from "../layouts/Page.astro";
+import { t } from "../lib/i18n";
+import type { Locale } from "../lib/locales";
+
+interface Props {
+  locale: Locale;
+  on: boolean;
+}
+
+const { locale, on } = Astro.props;
+const title = on ? t(locale, "Switch to teacher mode") : t(locale, "Switch to student mode");
+---
+
+<Page {locale} {title} notFound>
+  <p id="teacher-mode" data-on={String(on)}>
+    <a href={`/${locale}/`}>{t(locale, "Return to homepage ")}</a>
+  </p>
+</Page>
+
+<script>
+  import { localPath, setTeacherMode } from "../scripts/teacher-mode";
+
+  const { on } = document.querySelector<HTMLElement>("#teacher-mode")!.dataset;
+  setTeacherMode(on === "true");
+  const next = new URLSearchParams(location.search).get("next");
+  location.replace(
+    localPath(next) ?? document.querySelector<HTMLAnchorElement>("#teacher-mode a")!.href,
+  );
+</script>

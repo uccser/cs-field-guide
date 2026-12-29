@@ -1,0 +1,67 @@
+/* The Field Guide's identity, from the Django site's Sass variables. Unlayered,
+   so it wins over the theme's own values. The site is light only, as it always
+   was: its diagrams and interactives are drawn for a light page. */
+
+:root {
+  --csfg-blue: #2a3da0;
+  --csfg-blue-light: #3f51b5;
+
+  /* teacher mode. #f44336, darkened from 3.7:1 to 4.5:1 under white text */
+  --csfg-teacher: #e91b0c;
+
+  /* #ff5f54, from 2.99:1 to 3:1 under large white text */
+  --csfg-teacher-light: #ff5e52;
+
+  /* University of Canterbury red */
+  --csfg-uc-red: #cc0423;
+
+  /* the grey of numbers and labels; Bootstrap's #6c757d, darkened from 4.45:1
+     to 4.86:1 on the page colour */
+  --csfg-muted: #666f76;
+
+  --at-primary: var(--csfg-blue-light);
+  --at-secondary: var(--csfg-blue);
+  --at-tertiary: var(--csfg-blue);
+  --at-bg: #f8f9fa;
+  --at-bg-alt: #e9ecef;
+  --at-bg-elevated: #fff;
+  --at-text: #212529;
+  --at-text-secondary: #212529;
+  --at-text-muted: var(--csfg-muted);
+  --at-heading: #212529;
+  --at-link: #0034b4;
+  --at-link-hover: #0034b4;
+  --at-divider: #dee2e6;
+  --at-border: #dee2e6;
+  --at-border-radius: 0.3rem;
+
+  --at-font-body: var(--font-noto-sans), "Noto Sans", sans-serif;
+  --csfg-font-headings: var(--font-roboto), roboto, sans-serif;
+  --at-font-size-base: 1rem;
+  --at-font-size-h1: 2.5rem;
+  --at-font-size-h2: 2rem;
+  --at-font-size-h3: 1.75rem;
+  --at-font-size-h4: 1.5rem;
+  --at-font-size-h5: 1.25rem;
+  --at-font-size-h6: 1rem;
+  --at-line-height: 1.5;
+  --at-line-height-heading: 1.2;
+
+  --at-content-width: 69.375rem;
+  --at-content-inset: 0px;
+  --at-nav-height: 3rem;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--csfg-font-headings);
+  /* the old style sheet asked for 500, but only ever loaded 400 */
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  margin-block: 1rem 0.5rem;
+}

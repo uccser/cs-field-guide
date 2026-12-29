@@ -1,0 +1,37 @@
+---
+import { interactive } from "../../lib/content";
+import { localeOf } from "../../lib/locales";
+import { interactiveUrl } from "../../lib/urls";
+import InteractiveBody from "../InteractiveBody.astro";
+import InteractiveCard from "../InteractiveCard.astro";
+
+interface Props {
+  slug: string;
+  /** How it is shown: a link to its own page, a frame, or part of this page. */
+  type: "whole-page" | "iframe" | "in-page";
+  text?: string;
+  parameters?: string;
+}
+
+const { slug, type, text, parameters } = Astro.props;
+const locale = localeOf(Astro.url);
+const found = interactive(locale, slug);
+---
+
+{type === "whole-page" ? (
+  <InteractiveCard {locale} interactive={found} {text} {parameters} />
+) : type === "in-page" ? (
+  <InteractiveBody {locale} interactive={found} mode="in-page" />
+) : (
+  <iframe
+    class="interactive-frame"
+    src={interactiveUrl(locale, slug, { mode: "iframe", parameters })}
+    title={found.name}
+  />
+)}
+
+<script>
+  import iframeResize from "iframe-resizer/js/iframeResizer";
+
+  iframeResize({}, ".interactive-frame");
+</script>

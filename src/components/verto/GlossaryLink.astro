@@ -1,0 +1,23 @@
+---
+// Opens the term's definition in a dialog (src/scripts/glossary.ts), or its
+// place in the glossary without JavaScript.
+import { localeOf } from "../../lib/locales";
+import { glossaryUrl } from "../../lib/urls";
+
+interface Props {
+  term: string;
+}
+
+const { term } = Astro.props;
+// some only marked a place for the glossary to link back to, and hold no text
+const text = (await Astro.slots.render("default"))?.trim();
+---
+
+{text && (
+  <a
+    class="glossary-term"
+    href={glossaryUrl(localeOf(Astro.url), term)}
+    data-glossary-term={term}
+    set:html={text}
+  />
+)}

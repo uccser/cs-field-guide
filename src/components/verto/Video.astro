@@ -1,0 +1,38 @@
+---
+import { t } from "../../lib/i18n";
+import { localeOf } from "../../lib/locales";
+import { videoEmbed } from "../../lib/video";
+
+interface Props {
+  url: string;
+}
+
+const { url } = Astro.props;
+---
+
+<iframe
+  class="video"
+  src={videoEmbed(url)}
+  title={t(localeOf(Astro.url), "Video")}
+  loading="lazy"
+  allowfullscreen
+></iframe>
+
+<script>
+  // Closing a panel pauses the videos in it. YouTube and Vimeo each take the
+  // command as a message, so neither's own script is needed.
+  const COMMANDS: Record<string, object> = {
+    "https://www.youtube-nocookie.com": { event: "command", func: "pauseVideo", args: [] },
+    "https://player.vimeo.com": { method: "pause" },
+  };
+
+  for (const panel of document.querySelectorAll<HTMLDetailsElement>("details:has(.video)")) {
+    panel.addEventListener("toggle", () => {
+      if (panel.open) return;
+      for (const video of panel.querySelectorAll<HTMLIFrameElement>(".video")) {
+        const { origin } = new URL(video.src);
+        video.contentWindow?.postMessage(JSON.stringify(COMMANDS[origin]), origin);
+      }
+    });
+  }
+</script>

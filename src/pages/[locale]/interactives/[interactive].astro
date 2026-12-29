@@ -1,0 +1,24 @@
+---
+import InteractiveBody from "../../../components/InteractiveBody.astro";
+import Page from "../../../layouts/Page.astro";
+import { findImage } from "../../../lib/images";
+import { interactivePaths } from "../../../lib/paths";
+
+export const getStaticPaths = interactivePaths;
+
+const { locale } = Astro.params;
+const { interactive } = Astro.props;
+const { slug, name, languages, listed } = interactive;
+const picture = findImage(`img/interactives/thumbnails/${locale}/${slug}.png`);
+---
+
+<Page
+  {locale}
+  title={name}
+  {languages}
+  kind={listed ? "interactive" : undefined}
+  searchPicture={picture?.src}
+  bare={languages.includes(locale)}
+>
+  <InteractiveBody {locale} {interactive} mode="whole-page" />
+</Page>

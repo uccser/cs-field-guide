@@ -1,0 +1,37 @@
+---
+// The pop-up that defines a glossary term where it's mentioned.
+import { t } from "../lib/i18n";
+import { LANGUAGE_NAMES, type Locale } from "../lib/locales";
+import { glossaryUrl } from "../lib/urls";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<dialog
+  id="glossary-dialog"
+  class="glossary-dialog"
+  aria-labelledby="glossary-dialog-term"
+  data-definitions={`${glossaryUrl(locale)}json/`}
+  data-pagefind-ignore
+>
+  <h2 id="glossary-dialog-term"></h2>
+  <p class="notice" data-untranslated hidden>
+    {t(locale, "This definition is not available in %(language)s, sorry!", {
+      language: LANGUAGE_NAMES[locale],
+    })}
+  </p>
+  <div data-definition></div>
+  <form method="dialog">
+    <button class="button">{t(locale, "Close")}</button>
+  </form>
+</dialog>
+
+<script>
+  import { openDefinitions } from "../scripts/glossary";
+
+  openDefinitions(document.querySelector<HTMLDialogElement>("#glossary-dialog")!);
+</script>

@@ -1,0 +1,22 @@
+---
+import Page from "../layouts/Page.astro";
+import { translator } from "../lib/i18n";
+import type { Locale } from "../lib/locales";
+import { url } from "../lib/urls";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const _ = translator(locale);
+---
+
+<Page {locale} title={_("Page not found")} notFound>
+  <p>{_("We are sorry but we could not find a page for the link you provided.")}</p>
+  <p>{_("You may find one of the links below useful:")}</p>
+  <ul>
+    <li><a href={`/${locale}/`}>{_("Home page")}</a></li>
+    <li><a href={url(locale, "search")}>{_("Search")}</a></li>
+  </ul>
+</Page>

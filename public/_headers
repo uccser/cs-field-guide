@@ -1,0 +1,20 @@
+# Response headers, applied by Cloudflare.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin
+  Access-Control-Allow-Origin: https://canterbury.ac.nz
+
+# other sites can put these in a frame
+/:language/interactives/iframe/*
+  ! X-Frame-Options
+
+# search engines should list the real site, not a copy for testing
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex
+
+# file names carry a content hash
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

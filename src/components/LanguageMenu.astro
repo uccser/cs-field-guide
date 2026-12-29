@@ -1,0 +1,39 @@
+---
+import { t } from "../lib/i18n";
+import { LANGUAGE_NAMES, type Locale, LOCALES } from "../lib/locales";
+import Svg from "./Svg.astro";
+
+interface Props {
+  locale: Locale;
+  /** The page's address after its language. */
+  path: string;
+}
+
+const { locale, path } = Astro.props;
+---
+
+<details class="language-menu">
+  <summary aria-label={t(locale, "Language")} title={t(locale, "Language")}>
+    <Svg name="language" />
+  </summary>
+  <ul>
+    {LOCALES.map((other) => (
+      <li>
+        <a
+          href={`/${other}/${path}`}
+          lang={other}
+          hreflang={other}
+          aria-current={other === locale ? "true" : undefined}
+        >
+          <span class="language-name">{LANGUAGE_NAMES[other]}</span>
+          {other !== "en" && <span class="badge badge--beta">{t(locale, "Beta")}</span>}
+        </a>
+      </li>
+    ))}
+    <li>
+      <a href="https://bezkomputera.wmi.amu.edu.pl/ppi/" lang="pl" hreflang="pl" target="_blank">
+        język polski (2.6.0)
+      </a>
+    </li>
+  </ul>
+</details>
