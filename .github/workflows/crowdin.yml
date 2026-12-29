@@ -1,0 +1,49 @@
+name: crowdin
+
+# Nightly sync with Crowdin (crowdin.yml): uploads the English source files,
+# then opens (or updates) one pull request with every language's approved
+# translations.
+#
+# Off until the repository variable CROWDIN_SYNC is set to "on". Before that,
+# follow "Switching the sync on" in docs/translations.md. It uses the secrets the
+# Django site's workflow used:
+#   CROWDIN_PROJECT_ID      the Crowdin project's numeric id
+#   CROWDIN_PERSONAL_TOKEN  a token with access to that project
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: crowdin
+
+jobs:
+  sync:
+    if: vars.CROWDIN_SYNC == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: crowdin/github-action@v3.6.1
+        with:
+          config: crowdin.yml
+          upload_sources: true
+          download_translations: true
+          skip_untranslated_files: true
+          export_only_approved: true
+          localization_branch_name: crowdin-translations
+          create_pull_request: true
+          pull_request_title: "Update translations from Crowdin"
+          pull_request_body: "Approved translations from Crowdin. Close and reopen this pull request to run the checks on it."
+          pull_request_labels: "internationalization"
+          pull_request_base_branch_name: develop
+          commit_message: "Update translations from Crowdin"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
+          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
