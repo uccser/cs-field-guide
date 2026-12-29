@@ -1,3 +1,0 @@
-# German Heading
-
-German Content

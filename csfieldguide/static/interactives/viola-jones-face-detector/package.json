@@ -1,9 +1,0 @@
-{
-    "name": "csfg-interactive-viola-jones-face-detector",
-    "version": "1.0.0",
-    "private": true,
-    "dependencies": {
-        "interactjs": "1.10.27",
-        "tracking": "1.1.3"
-    }
-}
