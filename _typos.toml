@@ -1,0 +1,23 @@
+[files]
+extend-exclude = [
+  "**/third-party/",
+  "LICENCE*",
+  "CHANGELOG.md",
+  "third-party-licences/",
+  # ported content: spelling fixes there go through the translators
+  "public/static/",
+  "src/assets/",
+  "src/interactives/*/",
+  "src/content/",
+  "src/locale/",
+  "subtitles/",
+  "pnpm-lock.yaml",
+  "mise.lock",
+]
+
+[default.extend-words]
+# contributors' names
+waas = "waas"
+cornel = "cornel"
+# in a sentence translations are keyed by, so it's fixed with the translators
+commerical = "commerical"

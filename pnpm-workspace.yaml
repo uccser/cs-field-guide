@@ -1,0 +1,23 @@
+allowBuilds:
+    "@parcel/watcher": false
+    iframe-resizer: false
+    esbuild: true
+    sharp: false
+    workerd: true
+
+# Name patterns, not name@version: the supply-chain verify gate matches by
+# package-name glob. Lets us adopt newly published Astro releases on day one.
+minimumReleaseAgeExclude:
+    - astro
+    - "@astrojs/*"
+
+overrides:
+    # svgo 4.1 (via astro) pins css-what ^7 directly and through css-select 6
+    # (GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff, GHSA-4x64-245j-54h4, fixed in
+    # 8.1.0). 8.x is 7.x made ESM-only. Drop once svgo allows >=8.1.0.
+    css-what: ^8.1.0
+    # css-select 5 and 6 (via svgo and others) pin domutils ^3, whose fixes are
+    # in 4.1.0. Drop once nothing installed needs 3.
+    domutils: ^4.1.0
+    # the tables' add-ons accept any later version, but were made for this one
+    datatables.net: 1.11.3

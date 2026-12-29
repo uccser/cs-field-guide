@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cs-field-guide",
+  "compatibility_date": "2026-10-01",
+  // The live site. Its domain is set in Cloudflare's dashboard, and a deploy
+  // leaves that alone, because no routes are listed here.
+  "workers_dev": false,
+  "preview_urls": false,
+  // a static site: no Worker script, only the built files
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+  "env": {
+    // the copy for testing, at a workers.dev address
+    "staging": {
+      "name": "cs-field-guide-staging",
+      "workers_dev": true,
+    },
+  },
+}
