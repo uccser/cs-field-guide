@@ -1,0 +1,12 @@
+---
+interface Props {
+  href: string;
+  text: string;
+}
+
+const { href, text } = Astro.props;
+---
+
+<p class="button-row">
+  <a class="button" {href} target="_blank">{text}</a>
+</p>

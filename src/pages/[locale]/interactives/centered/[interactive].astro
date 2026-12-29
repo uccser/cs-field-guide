@@ -1,0 +1,11 @@
+---
+import InteractivePage from "../../../../layouts/InteractivePage.astro";
+import { interactivePaths } from "../../../../lib/paths";
+
+export const getStaticPaths = interactivePaths;
+
+const { locale } = Astro.params;
+const { interactive } = Astro.props;
+---
+
+<InteractivePage {locale} {interactive} mode="centered" />

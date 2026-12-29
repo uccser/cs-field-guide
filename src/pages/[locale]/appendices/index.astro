@@ -1,0 +1,32 @@
+---
+import Page from "../../../layouts/Page.astro";
+import { translator } from "../../../lib/i18n";
+import { LOCALES } from "../../../lib/locales";
+import { CHANGELOG, DOCUMENTATION } from "../../../lib/site";
+import { glossaryUrl, url } from "../../../lib/urls";
+
+export const getStaticPaths = () => LOCALES.map((locale) => ({ params: { locale } }));
+
+const { locale } = Astro.params;
+const _ = translator(locale);
+const links = [
+  { text: _("About"), href: url(locale, "appendices", "about") },
+  { text: _("Documentation"), href: DOCUMENTATION },
+  { text: _("Changelog"), href: CHANGELOG },
+  { text: _("Contributors"), href: url(locale, "appendices", "contributors") },
+  { text: _("Curriculum Guides"), href: url(locale, "curriculum-guides") },
+  { text: _("Glossary"), href: glossaryUrl(locale) },
+  { text: _("Interactives"), href: url(locale, "interactives") },
+  { text: _("Sitemap"), href: url(locale, "appendices", "sitemap") },
+];
+---
+
+<Page {locale} title={_("Appendices")}>
+  <ul>
+    {links.map(({ text, href }) => (
+      <li>
+        <a {href}>{text}</a>
+      </li>
+    ))}
+  </ul>
+</Page>

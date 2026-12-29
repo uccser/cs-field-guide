@@ -1,0 +1,14 @@
+---
+import { t } from "../lib/i18n";
+import { LANGUAGE_NAMES, type Locale } from "../lib/locales";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<span class="badge badge--unavailable">
+  {t(locale, "Not available in %(language)s", { language: LANGUAGE_NAMES[locale] })}
+</span>

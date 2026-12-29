@@ -1,0 +1,33 @@
+---
+// A link to an interactive, with its picture.
+import { Image } from "astro:assets";
+import type { Interactive } from "../lib/content";
+import { findImage } from "../lib/images";
+import type { Locale } from "../lib/locales";
+import { interactiveUrl } from "../lib/urls";
+import NotAvailableBadge from "./NotAvailableBadge.astro";
+
+interface Props {
+  locale: Locale;
+  interactive: Interactive;
+  /** Shown in place of the interactive's name. May hold HTML entities. */
+  text?: string;
+  parameters?: string;
+}
+
+const { locale, interactive, text, parameters } = Astro.props;
+const { slug, name, languages } = interactive;
+const available = languages.includes(locale);
+const thumbnail = findImage(`img/interactives/thumbnails/${locale}/${slug}.png`);
+if (available && !thumbnail) throw new Error(`no ${locale} thumbnail for ${slug}`);
+---
+
+<a
+  class:list={["link-item", "interactive-card", !available && "unavailable"]}
+  href={interactiveUrl(locale, slug, { parameters })}
+  target="_blank"
+>
+  {available && thumbnail && <Image src={thumbnail} alt="" />}
+  <strong>{text ?? name}</strong>
+  {!available && <NotAvailableBadge {locale} />}
+</a>

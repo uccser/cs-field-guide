@@ -1,0 +1,20 @@
+---
+// An SVG from src/assets/svg/, drawn in the page so that styles can colour it.
+interface Props {
+  /** File name, with or without its folder and extension. */
+  name: string;
+  class?: string;
+}
+
+const files = import.meta.glob<string>("../assets/svg/*.svg", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+const { name, class: className } = Astro.props;
+const file = name.replace(/^svg\//, "").replace(/\.svg$/, "");
+const svg = files[`../assets/svg/${file}.svg`];
+if (!svg) throw new Error(`no SVG called ${name}`);
+---
+
+<span class={className} aria-hidden="true" set:html={svg.slice(svg.indexOf("<svg"))} />

@@ -1,0 +1,56 @@
+---
+import Doc from "../../../../components/Doc.astro";
+import NotAvailable from "../../../../components/NotAvailable.astro";
+import StepLinks from "../../../../components/StepLinks.astro";
+import Page from "../../../../layouts/Page.astro";
+import type { Section } from "../../../../lib/content";
+import { translator } from "../../../../lib/i18n";
+import { guideSectionPaths } from "../../../../lib/paths";
+import { guideUrl } from "../../../../lib/urls";
+
+export const getStaticPaths = guideSectionPaths;
+
+const { locale } = Astro.params;
+const { guide, section, previous, next } = Astro.props;
+const _ = translator(locale);
+const translated = section.languages.includes(locale);
+const step = (to?: Section) =>
+  to && { href: guideUrl(locale, guide.slug, to.slug), title: to.title, available: true };
+---
+
+<Page
+  {locale}
+  title={section.title}
+  parent={{ text: guide.title, href: guideUrl(locale, guide.slug) }}
+  number={String(section.number)}
+  kind="curriculum guide"
+  languages={section.languages}
+>
+  <div class="columns">
+    <div class="columns__main">
+      {translated ? (
+        <Doc {locale} file={section.file} />
+      ) : (
+        <NotAvailable {locale} languages={section.languages} />
+      )}
+      <StepLinks {locale} previous={step(previous)} next={step(next)} />
+    </div>
+    {translated && (
+      <nav class="columns__side" aria-labelledby="contents" data-pagefind-ignore>
+        <h2 id="contents">{_("Table of contents")}</h2>
+        <ul class="side-nav">
+          {guide.sections.map((other) => (
+            <li>
+              <a
+                href={guideUrl(locale, guide.slug, other.slug)}
+                aria-current={other.slug === section.slug ? "page" : undefined}
+              >
+                {other.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+  </div>
+</Page>

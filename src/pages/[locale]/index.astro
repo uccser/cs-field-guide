@@ -1,0 +1,107 @@
+---
+import Svg from "../../components/Svg.astro";
+import Page from "../../layouts/Page.astro";
+import { translator } from "../../lib/i18n";
+import { LOCALES } from "../../lib/locales";
+import { REPOSITORY } from "../../lib/site";
+import { url } from "../../lib/urls";
+
+export const getStaticPaths = () => LOCALES.map((locale) => ({ params: { locale } }));
+
+const { locale } = Astro.params;
+const _ = translator(locale);
+const cards = [
+  {
+    icon: "icons8-more-info",
+    title: _("About"),
+    text: _(
+      "You can find more information about the Computer Science Field Guide on the about page.",
+    ),
+    action: _("View about page"),
+    href: url(locale, "appendices", "about"),
+  },
+  {
+    icon: "icons8-book-shelf",
+    title: _("Chapters"),
+    text: _(
+      "The Computer Science Field Guide has many chapters to inform you of the various areas of Computer Science.",
+    ),
+    action: _("View chapters"),
+    href: url(locale, "chapters"),
+  },
+  {
+    icon: "icons8-books",
+    title: _("Curriculum Guides"),
+    text: _("We provide guides for using the Computer Science Field Guide in different curricula."),
+    action: _("View curriculum guides"),
+    href: url(locale, "curriculum-guides"),
+  },
+  {
+    icon: "icons8-natural-user-interface-2",
+    title: _("Interactives"),
+    text: _(
+      "We have many interactives throughout the website that teach many different computer science concepts.",
+    ),
+    action: _("View interactives"),
+    href: url(locale, "interactives"),
+  },
+  {
+    icon: "icons8-classroom-modified",
+    audience: "student",
+    title: _("Teacher's guide"),
+    text: _(
+      "If you are an educator, we recommend reading the teacher version for extra information on how to use this guide for teaching.",
+    ),
+    action: _("Switch to teacher mode"),
+    href: url(locale, "teacher", "login"),
+  },
+  {
+    icon: "icons8-classroom-modified",
+    audience: "teacher",
+    title: _("This is the teacher's guide!"),
+    text: _("The teacher version has extra information on how to use this guide for teaching."),
+    action: _("Switch to student mode"),
+    href: url(locale, "teacher", "logout"),
+  },
+  {
+    icon: "icons8-source-code",
+    title: _("Open source"),
+    text: _("This project is completely open source and available on GitHub."),
+    action: _("View on GitHub"),
+    href: REPOSITORY,
+  },
+];
+---
+
+<Page {locale} title={_("Computer Science Field Guide")} home>
+  <header class="home-banner">
+    <div class="home-banner__text">
+      <div>
+        <h1>{_("Computer Science Field Guide")}</h1>
+        <p>
+          {_(
+            "An online interactive resource for high school students learning about computer science.",
+          )}
+        </p>
+      </div>
+      <Svg name="csfg-icon" class="home-banner__logo" />
+    </div>
+  </header>
+  <ul class="home-cards">
+    {cards.map(({ icon, audience, title, text, action, href }) => (
+      <li
+        data-teacher={audience === "teacher" ? "" : undefined}
+        data-student={audience === "student" ? "" : undefined}
+      >
+        <Svg name={icon} class="home-cards__icon" />
+        <div>
+          <h2>{title}</h2>
+          <p>{text}</p>
+          <a class="button" {href} data-teacher-switch={audience && ""}>
+            {action}
+          </a>
+        </div>
+      </li>
+    ))}
+  </ul>
+</Page>

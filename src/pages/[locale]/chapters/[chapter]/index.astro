@@ -1,0 +1,67 @@
+---
+import Doc from "../../../../components/Doc.astro";
+import NotAvailable from "../../../../components/NotAvailable.astro";
+import NotAvailableBadge from "../../../../components/NotAvailableBadge.astro";
+import StepLinks from "../../../../components/StepLinks.astro";
+import Video from "../../../../components/verto/Video.astro";
+import Page from "../../../../layouts/Page.astro";
+import { translator } from "../../../../lib/i18n";
+import { chapterPaths } from "../../../../lib/paths";
+import { chapterUrl } from "../../../../lib/urls";
+
+export const getStaticPaths = chapterPaths;
+
+const { locale } = Astro.params;
+const { chapter } = Astro.props;
+const _ = translator(locale);
+const translated = chapter.languages.includes(locale);
+const first = chapter.sections.at(0);
+---
+
+<Page
+  {locale}
+  title={chapter.title}
+  number={String(chapter.number)}
+  kind="chapter"
+  languages={chapter.languages}
+>
+  <div class="columns columns--text-first">
+    <div class="columns__main">
+      {translated ? (
+        <>
+          {chapter.video && <Video url={chapter.video} />}
+          <h2>{_("Introduction")}</h2>
+          <Doc {locale} file={chapter.file} />
+        </>
+      ) : (
+        <NotAvailable {locale} languages={chapter.languages} />
+      )}
+      <StepLinks
+        {locale}
+        next={
+          first && {
+            href: chapterUrl(locale, chapter.slug, first.slug),
+            title: first.title,
+            available: first.languages.includes(locale),
+          }
+        }
+      />
+    </div>
+    {translated && (
+      <nav class="columns__side" aria-labelledby="chapter-sections" data-pagefind-ignore>
+        <h2 id="chapter-sections">{_("Chapter sections")}</h2>
+        <ul class="side-nav">
+          {chapter.sections.map((section) => (
+            <li>
+              <a href={chapterUrl(locale, chapter.slug, section.slug)}>
+                <span class="number"> {chapter.number}.{section.number}. </span>
+                {section.title}
+              </a>
+              {!section.languages.includes(locale) && <NotAvailableBadge {locale} />}
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+  </div>
+</Page>

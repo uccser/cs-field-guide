@@ -1,0 +1,19 @@
+---
+// The content links to English pages, as the Django site's did by name; on
+// another language's page they go to that language's copy, which every page
+// has. All open in a new tab, so a reader keeps their place.
+import type { HTMLAttributes } from "astro/types";
+import { DEFAULT_LOCALE, localeOf } from "../../lib/locales";
+
+type Props = HTMLAttributes<"a">;
+
+const { href, ...rest } = Astro.props;
+const english = `/${DEFAULT_LOCALE}/`;
+const to =
+  typeof href === "string" && href.startsWith(english)
+    ? `/${localeOf(Astro.url)}/${href.slice(english.length)}`
+    : href;
+const samePage = typeof href === "string" && href.startsWith("#");
+---
+
+<a href={to} target={samePage ? undefined : "_blank"} {...rest}><slot /></a>

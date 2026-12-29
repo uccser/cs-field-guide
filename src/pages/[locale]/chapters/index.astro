@@ -1,0 +1,34 @@
+---
+import NotAvailableBadge from "../../../components/NotAvailableBadge.astro";
+import Svg from "../../../components/Svg.astro";
+import Page from "../../../layouts/Page.astro";
+import { chapters } from "../../../lib/content";
+import { translator } from "../../../lib/i18n";
+import { LOCALES } from "../../../lib/locales";
+import { chapterUrl } from "../../../lib/urls";
+
+export const getStaticPaths = () => LOCALES.map((locale) => ({ params: { locale } }));
+
+const { locale } = Astro.params;
+const _ = translator(locale);
+---
+
+<Page {locale} title={_("Chapters")}>
+  <p>{_("The following chapters cover key topics within Computer Science.")}</p>
+  <ul class="chapter-list">
+    {chapters(locale).map(({ slug, number, title, icon, languages }) => (
+      <li>
+        <a
+          class:list={["link-item", !languages.includes(locale) && "unavailable"]}
+          href={chapterUrl(locale, slug)}
+        >
+          <Svg name={icon} class="chapter-icon" />
+          <h2>
+            <span class="number">{number}.</span> {title}
+            {!languages.includes(locale) && <NotAvailableBadge {locale} />}
+          </h2>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Page>

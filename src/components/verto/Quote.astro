@@ -1,0 +1,16 @@
+---
+import { t } from "../../lib/i18n";
+import { localeOf } from "../../lib/locales";
+
+interface Props {
+  source: string;
+}
+
+const { source } = Astro.props;
+const locale = localeOf(Astro.url);
+---
+
+<blockquote class="quote" cite={source}>
+  <slot />
+  <footer><slot name="footer" /> (<a href={source}>{t(locale, "Source")}</a>)</footer>
+</blockquote>

@@ -1,0 +1,36 @@
+---
+import { Image } from "astro:assets";
+import { t } from "../../lib/i18n";
+import { image, sizing } from "../../lib/images";
+import { localeOf } from "../../lib/locales";
+
+interface Props {
+  src: string;
+  alt?: string;
+  align?: "left" | "center" | "right";
+  /** Shown when the pointer is over the image. */
+  title?: string;
+  /** Where the image came from. */
+  source?: string;
+}
+
+const { src, alt = "", align, title, source } = Astro.props;
+const locale = localeOf(Astro.url);
+const picture = image(src);
+---
+
+<figure class:list={["figure", align && `figure--${align}`]}>
+  <a class="figure__zoom" href={picture.src} data-zoom>
+    <Image src={picture} {alt} {title} {...sizing(picture, align ? 320 : 720)} />
+  </a>
+  {Astro.slots.has("default") && (
+    <figcaption>
+      <slot />
+    </figcaption>
+  )}
+  {source && (
+    <figcaption>
+      <a href={source}>{t(locale, "Source")}</a>
+    </figcaption>
+  )}
+</figure>

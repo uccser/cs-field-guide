@@ -1,0 +1,132 @@
+---
+// The site's own footer, inside the theme's: sponsors, links, languages and
+// licence.
+import { Image } from "astro:assets";
+import packageJson from "../../package.json";
+import { translator } from "../lib/i18n";
+import { image } from "../lib/images";
+import { LANGUAGE_NAMES, type Locale, LOCALES } from "../lib/locales";
+import { url } from "../lib/urls";
+import { CHANGELOG, REPOSITORY, SPONSORS } from "../lib/site";
+
+interface Props {
+  locale: Locale;
+  /** The page's address after its language. */
+  path: string;
+}
+
+const { locale, path } = Astro.props;
+const _ = translator(locale);
+const external = { target: "_blank", rel: "noopener noreferrer" };
+const columns = [
+  {
+    title: _("Useful Links"),
+    links: [
+      { text: _("About"), href: url(locale, "appendices", "about") },
+      { text: _("Chapters"), href: url(locale, "chapters") },
+      { text: _("Interactives"), href: url(locale, "interactives") },
+      { text: _("Curriculum Guides"), href: url(locale, "curriculum-guides") },
+    ],
+  },
+  {
+    title: _("Community"),
+    links: [
+      { text: _("Twitter"), href: "https://twitter.com/UCCSEd" },
+      { text: _("YouTube"), href: "https://www.youtube.com/user/csunplugged" },
+      { text: _("GitHub"), href: REPOSITORY },
+    ],
+  },
+  {
+    title: _("Help"),
+    links: [
+      { text: _("Search"), href: url(locale, "search") },
+      { text: _("Glossary"), href: url(locale, "chapters", "glossary") },
+      {
+        text: _("Feedback"),
+        href: "https://docs.google.com/forms/d/e/1FAIpQLSfuXuIxHY2GglRsIFwgJw0pWnFmqfD7ZNC-EXarWqziYV79PA/viewform?formkey=dExMejRvei05OWFVbzJ2eENpdWRvcEE6MQ",
+      },
+    ],
+  },
+];
+---
+
+<div class="sponsors">
+  {SPONSORS.map(({ name, href, logo }) => (
+    <a {href} {...external}>
+      <Image src={image(logo)} alt={name} width={400} />
+    </a>
+  ))}
+</div>
+
+<p class="unplugged-band">
+  <Fragment
+    set:html={_(
+      'Looking for something for primary schools? Check out <a target="_blank" rel="noopener noreferrer" href="http://www.csunplugged.org/">CS Unplugged</a>.',
+    )}
+  />
+</p>
+
+<div class="site-footer">
+  <div class="site-footer__columns">
+    <p>
+      {_(
+        "The Computer Science Field Guide is an online interactive resource for high school students learning about computer science.",
+      )}
+    </p>
+    {columns.map(({ title, links }) => (
+      <div>
+        <p class="site-footer__title">{title}</p>
+        <ul>
+          {links.map(({ text, href }) => (
+            <li>
+              <a {href} {...(href.startsWith("/") ? {} : external)}>
+                {text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+
+  <p>
+    <a data-teacher href={url(locale, "teacher", "logout")} data-teacher-switch rel="nofollow">
+      {_("Switch to student mode")}
+    </a>
+    <a data-student href={url(locale, "teacher", "login")} data-teacher-switch rel="nofollow">
+      {_("Switch to teacher mode")}
+    </a>
+  </p>
+
+  <p class="site-footer__small">
+    {LOCALES.map((other) => (
+      <>
+        <a
+          href={`/${other}/${path}`}
+          lang={other}
+          hreflang={other}
+          aria-current={other === locale ? "true" : undefined}
+        >
+          {LANGUAGE_NAMES[other]}
+        </a>
+        <span aria-hidden="true">|</span>
+      </>
+    ))}
+    <a href="https://bezkomputera.wmi.amu.edu.pl/ppi/" lang="pl" hreflang="pl" {...external}>
+      język polski (2.6.0)
+    </a>
+  </p>
+
+  <p class="site-footer__small">
+    <Fragment
+      set:html={_(
+        'The Computer Science Field Guide material is open source on <a target="_blank" rel="noopener noreferrer" href="https://github.com/uccser/cs-field-guide">GitHub</a>, and this website\'s content is shared under a <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International license</a>. The Computer Science Field Guide is a project by the <a target="_blank" rel="noopener noreferrer" href="http://www.cosc.canterbury.ac.nz/research/RG/CSE/">Computer Science Education Research Group</a> at the <a target="_blank" rel="noopener noreferrer" href="http://www.canterbury.ac.nz/">University of Canterbury</a>, New Zealand. Icons provided generously by <a target="_blank" rel="noopener noreferrer" href="https://icons8.com/">icons8</a>.',
+      )}
+    />
+  </p>
+  <p class="site-footer__small">
+    <a href={CHANGELOG} {...external}>
+      {packageJson.version}
+    </a>
+  </p>
+</div>
