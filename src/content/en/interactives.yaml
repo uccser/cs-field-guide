@@ -1,0 +1,222 @@
+2d-shape-manipulations:
+  name: 2D Shape Manipulations
+action-menu:
+  name: Action Menu
+alarm-timer:
+  name: Alarm Timer
+algorithm-timer:
+  name: Algorithm Timer
+angle-of-view-calculator:
+  name: Angle Of View Calculator
+available-menu-items:
+  name: Available Menu Items
+awful-calculator:
+  name: Awful Calculator
+base-calculator:
+  name: Base Calculator
+big-number-calculator:
+  name: Big Number Calculator
+bin-packing:
+  name: Bin Packing
+binary-cards:
+  name: Binary Cards
+binary-mode-calculator:
+  name: Binary Mode Calculator
+box-rotation:
+  name: Box Rotation
+box-translation:
+  name: Box Translation
+braille-alphabet:
+  name: Braille Alphabet
+caesar-cipher:
+  name: Caesar Cipher
+cfg-parsing-challenge:
+  name: CFG Parsing Challenge
+checksum-calculator:
+  name: Checksum Calculator
+checksum-calculator-gtin-13:
+  name: Checksum Calculator GTIN-13
+city-trip:
+  name: City Trip
+clicking-with-shaking:
+  name: Clicking with Shaking
+close-window:
+  name: Close Window
+cmy-mixer:
+  name: CMY Mixer
+colour-matcher:
+  name: Colour Matcher
+compression-comparer:
+  name: Compression Comparer
+confused-buttons:
+  name: Confused Buttons
+confusing-error:
+  name: Confusing Error
+data-bias:
+  name: Data Bias
+data-visualisation:
+  name: Data Visualisation
+date-picker:
+  name: Date Picker
+deceiver:
+  name: Deceiver
+delay-analyser:
+  name: Delay Analyser
+delayed-checkbox:
+  name: Delayed Checkbox
+dictionary-compression:
+  name: Dictionary Compression
+distance-from-stereo-images:
+  name: Distance From Stereo Images
+dot-combinations:
+  name: Dot Combinations
+firewall-sorting:
+  name: Firewall Sorting
+fitts-law:
+  name: Fitts' Law Experiment
+flowcharts-interpreter-compiler:
+  name: Flowcharts - Interpreter and Compiler
+frequency-analysis:
+  name: Frequency Analysis
+fsa-box:
+  name: FSA Box
+fsa-light:
+  name: FSA Light
+fsa-terminology:
+  name: FSA Terminology
+fsa-washing-machine:
+  name: FSA Washing Machine
+hex-background-colour:
+  name: Hex Background Colour
+high-score-boxes:
+  name: High Score Boxes
+huffman-tree:
+  name: Huffman Tree
+image-bit-comparer:
+  name: Image Bit Comparer
+index-of-difficulty-calculator:
+  name: Index of Difficulty Calculator
+iterative-software-development:
+  name: Iterative Software Development
+udp-layers:
+  name: UDP Layers
+jpeg-compression:
+  name: JPEG Compression
+lzw-compression:
+  name: LZW Compression
+lzss-compression:
+  name: LZSS Compression
+matrix-simplifier:
+  name: Matrix Simplifier
+menu-keystrokes:
+  name: Menu Keystrokes
+mips-assembler:
+  name: MIPS Assembler
+mips-simulator:
+  name: MIPS Simulator
+nfa-guesser:
+  name: NFA Guesser
+no-help:
+  name: No Help
+number-generator:
+  name: Number Generator
+number-memory:
+  name: Number Memory
+off-by-one:
+  name: Off By One
+packet-attack:
+  name: Packet Attack
+packet-attack-level-creator:
+  name: Packet Attack Level Creator
+parity:
+  name: Parity
+password-guesser:
+  name: Password Guesser
+password-strength-brute:
+  name: Password Strength - Brute Force
+password-strength-dict:
+  name: Password Strength - Dictionary
+payment-interface:
+  name: Payment Interface
+persona-carousel:
+  name: Persona Slideshow
+picture-memory:
+ name: Picture Memory
+pixel-grid:
+  name: Pixel Grid
+pixel-viewer:
+  name: Pixel Viewer
+plane-turbulence:
+    name: Plane Turbulence
+product-code-check-digit-calculation:
+  name: Product Code Check Digit Calculation
+python-interpreter:
+  name: Python Interpreter
+python-syntax-error:
+  name: Python Syntax Error
+qr-code-generator:
+  name: QR Code Generator
+regular-expression-filter:
+  name: Regular Expression Filter
+regular-expression-search:
+  name: Regular Expression Search
+remote-complicated:
+  name: Complicated Remote
+remote-modified:
+  name: Modified Remote
+remote-simple:
+  name: Simple Remote
+rgb-mixer:
+  name: RGB Mixer
+rsa-decryption:
+  name: RSA Decryption
+rsa-encryption:
+  name: RSA Encryption
+rsa-key-generator:
+  name: RSA Key Generator
+run-length-encoding:
+  name: Run Length Encoding
+scene-editor:
+  name: Scene Editor
+searching-algorithms:
+  name: Searching Algorithms
+sha2:
+  name: SHA2
+shannon-experiment:
+  name: Shannon's prediction and entropy of printed text experiment
+sorting-algorithm-comparison:
+  name: Sorting Algorithm Comparison
+sorting-algorithms:
+  name: Sorting Algorithms
+sorting-algorithms-configurator:
+  name: Sorting Algorithms Configurator
+system-layers:
+  name: System Layers
+tcp-segment:
+  name: TCP Segment
+three-tier-website:
+  name: Three-tier Website
+training-ground:
+  name: trAIning ground
+trainsylvania:
+  name: Trainsylvania
+trainsylvania-planner:
+  name: Trainsylvania Planner
+trainsylvania-map:
+  name: Trainsylvania Map
+tree-diagram:
+  name: Tree Diagram
+trig-function-calculator:
+  name: Trig Function Calculator
+unexpected-error:
+  name: Unexpected Error
+unicode-binary:
+  name: Unicode Binary
+unicode-chars:
+  name: Unicode Characters
+unicode-length:
+  name: Unicode Length
+viola-jones-face-detector:
+  name: Viola-Jones Face Detector
+waterfall-process:
+  name: Waterfall Process

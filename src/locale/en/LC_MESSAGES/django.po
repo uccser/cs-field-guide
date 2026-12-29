@@ -1,0 +1,4236 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: cs-field-guide\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/components/GlossaryDialog.astro
+#, python-format
+msgid "This definition is not available in %(language)s, sorry!"
+msgstr ""
+
+#: src/components/GlossaryDialog.astro
+#: src/interactives/cfg-parsing-challenge/index.astro
+#: src/interactives/matrix-simplifier/index.astro
+msgid "Close"
+msgstr ""
+
+#: src/components/LanguageMenu.astro
+msgid "Language"
+msgstr ""
+
+#: src/components/LanguageMenu.astro
+msgid "Beta"
+msgstr ""
+
+#: src/components/NotAvailable.astro
+#, python-format
+msgid "<h4>Sorry! This item is not yet available in %(language)s.</h4> <p>This item is available in the following languages:</p>"
+msgstr ""
+
+#: src/components/NotAvailable.astro
+#: src/components/TeacherMode.astro
+msgid "Return to homepage "
+msgstr ""
+
+#: src/components/NotAvailableBadge.astro
+#, python-format
+msgid "Not available in %(language)s"
+msgstr ""
+
+#: src/components/NotFound.astro
+msgid "Page not found"
+msgstr ""
+
+#: src/components/NotFound.astro
+msgid "We are sorry but we could not find a page for the link you provided."
+msgstr ""
+
+#: src/components/NotFound.astro
+msgid "You may find one of the links below useful:"
+msgstr ""
+
+#: src/components/NotFound.astro
+msgid "Home page"
+msgstr ""
+
+#: src/components/NotFound.astro
+#: src/components/SiteFooter.astro
+#: src/pages/[locale]/search/index.astro
+msgid "Search"
+msgstr ""
+
+#: src/components/SiteFooter.astro
+msgid "Useful Links"
+msgstr ""
+
+#: src/components/SiteFooter.astro
+#: src/pages/[locale]/appendices/about.astro
+#: src/pages/[locale]/appendices/index.astro
+#: src/pages/[locale]/appendices/sitemap.astro
+#: src/pages/[locale]/index.astro
+msgid "About"
+msgstr ""
+
+#: src/components/SiteFooter.astro
+#: src/layouts/Page.astro
+#: src/pages/[locale]/appendices/sitemap.astro
+#: src/pages/[locale]/chapters/index.astro
+#: src/pages/[locale]/index.astro
+msgid "Chapters"
+msgstr ""
+
+#: src/components/SiteFooter.astro
+#: src/pages/[locale]/appendices/index.astro
+#: src/pages/[locale]/appendices/sitemap.astro
+#: src/pages/[locale]/index.astro
+#: src/pages/[locale]/interactives/index.astro
+msgid "Interactives"
+msgstr ""
+
+#: src/components/SiteFooter.astro
+#: src/layouts/Page.astro
+#: src/pages/[locale]/appendices/index.astro
+#: src/pages/[locale]/appendices/sitemap.astro
+#: src/pages/[locale]/curriculum-guides/index.astro
+#: src/pages/[locale]/index.astro
+msgid "Curriculum Guides"
+msgstr ""
+
+#: src/components/SiteFooter.astro
+msgid "Community"
+msgstr ""
+
+#: src/components/SiteFooter.astro
+msgid "Twitter"
+msgstr ""
+
+#: src/components/SiteFooter.astro
+msgid "YouTube"
+msgstr ""
+
+#: src/components/SiteFooter.astro
+msgid "GitHub"
+msgstr ""
+
+#: src/components/SiteFooter.astro
+msgid "Help"
+msgstr ""
+
+#: src/components/SiteFooter.astro
+#: src/pages/[locale]/appendices/index.astro
+#: src/pages/[locale]/appendices/sitemap.astro
+#: src/pages/[locale]/chapters/glossary/index.astro
+msgid "Glossary"
+msgstr ""
+
+#: src/components/SiteFooter.astro
+msgid "Feedback"
+msgstr ""
+
+#: src/components/SiteFooter.astro
+msgid "Looking for something for primary schools? Check out <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://www.csunplugged.org/\">CS Unplugged</a>."
+msgstr ""
+
+#: src/components/SiteFooter.astro
+msgid "The Computer Science Field Guide is an online interactive resource for high school students learning about computer science."
+msgstr ""
+
+#: src/components/SiteFooter.astro
+#: src/components/TeacherMode.astro
+#: src/pages/[locale]/index.astro
+msgid "Switch to student mode"
+msgstr ""
+
+#: src/components/SiteFooter.astro
+#: src/components/TeacherMode.astro
+#: src/pages/[locale]/index.astro
+msgid "Switch to teacher mode"
+msgstr ""
+
+#: src/components/SiteFooter.astro
+msgid "The Computer Science Field Guide material is open source on <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/uccser/cs-field-guide\">GitHub</a>, and this website's content is shared under a <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">Creative Commons Attribution-ShareAlike 4.0 International license</a>. The Computer Science Field Guide is a project by the <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://www.cosc.canterbury.ac.nz/research/RG/CSE/\">Computer Science Education Research Group</a> at the <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://www.canterbury.ac.nz/\">University of Canterbury</a>, New Zealand. Icons provided generously by <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://icons8.com/\">icons8</a>."
+msgstr ""
+
+#: src/components/StepLinks.astro
+msgid "Previous:"
+msgstr ""
+
+#: src/components/StepLinks.astro
+msgid "Next:"
+msgstr ""
+
+#: src/components/verto/Figure.astro
+#: src/components/verto/Quote.astro
+msgid "Source"
+msgstr ""
+
+#: src/components/verto/Video.astro
+msgid "Video"
+msgstr ""
+
+#: src/interactives/2d-shape-manipulations/index.astro
+msgid "2D Shape Manipulations"
+msgstr ""
+
+#: src/interactives/2d-shape-manipulations/index.astro
+msgid "This interactive is designed for screens larger than 600x600px."
+msgstr ""
+
+#: src/interactives/2d-shape-manipulations/index.astro
+msgid "Select a configuration"
+msgstr ""
+
+#: src/interactives/2d-shape-manipulations/index.astro
+msgid "Coordinates: Translation"
+msgstr ""
+
+#: src/interactives/2d-shape-manipulations/index.astro
+msgid "Coordinates: Scaling"
+msgstr ""
+
+#: src/interactives/2d-shape-manipulations/index.astro
+msgid "Coordinates: Scaling and Translation"
+msgstr ""
+
+#: src/interactives/2d-shape-manipulations/index.astro
+msgid "Coordinates: Swapping Coordinates"
+msgstr ""
+
+#: src/interactives/2d-shape-manipulations/index.astro
+msgid "Matrix: Scaling"
+msgstr ""
+
+#: src/interactives/2d-shape-manipulations/index.astro
+msgid "Matrix: Rotation"
+msgstr ""
+
+#: src/interactives/2d-shape-manipulations/index.astro
+msgid "Matrix: Translation"
+msgstr ""
+
+#: src/interactives/2d-shape-manipulations/index.astro
+msgid "Matrix: Scaling and Translation I"
+msgstr ""
+
+#: src/interactives/2d-shape-manipulations/index.astro
+msgid "Matrix: Scaling and Translation II"
+msgstr ""
+
+#: src/interactives/2d-shape-manipulations/index.astro
+msgid "Matrix: Scaling and Translation III"
+msgstr ""
+
+#: src/interactives/2d-shape-manipulations/index.astro
+msgid "Matrix: Rotation and Translation"
+msgstr ""
+
+#: src/interactives/2d-shape-manipulations/index.astro
+msgid "Matrix: Multiple Transformation Challenge I"
+msgstr ""
+
+#: src/interactives/2d-shape-manipulations/index.astro
+msgid "Matrix: Multiple Transformation Challenge II"
+msgstr ""
+
+#: src/interactives/2d-shape-manipulations/index.astro
+msgid "Matrix: Single Matrix Challenge"
+msgstr ""
+
+#: src/interactives/2d-shape-manipulations/index.astro
+msgid "Point"
+msgstr ""
+
+#: src/interactives/2d-shape-manipulations/index.astro
+msgid "Multiplication Matrix"
+msgstr ""
+
+#: src/interactives/2d-shape-manipulations/index.astro
+msgid "Translation Matrix"
+msgstr ""
+
+#: src/interactives/2d-shape-manipulations/index.astro
+msgid "Addition Matrix"
+msgstr ""
+
+#: src/interactives/2d-shape-manipulations/index.astro
+msgid "Update"
+msgstr ""
+
+#: src/interactives/2d-shape-manipulations/index.astro
+#: src/interactives/cfg-parsing-challenge/index.astro
+#: src/interactives/checksum-calculator/index.astro
+#: src/interactives/city-trip/index.astro
+#: src/interactives/hex-background-colour/index.astro
+#: src/interactives/sorting-algorithms/index.astro
+msgid "Reset"
+msgstr ""
+
+#: src/interactives/2d-shape-manipulations/index.astro
+msgid "Instant Update"
+msgstr ""
+
+#: src/interactives/action-menu/index.astro
+msgid "Menu"
+msgstr ""
+
+#: src/interactives/action-menu/index.astro
+msgid "Pizza ordered!"
+msgstr ""
+
+#: src/interactives/action-menu/index.astro
+msgid "Order a pizza"
+msgstr ""
+
+#: src/interactives/action-menu/index.astro
+msgid "TV turned on!"
+msgstr ""
+
+#: src/interactives/action-menu/index.astro
+msgid "Turn on TV"
+msgstr ""
+
+#: src/interactives/action-menu/index.astro
+msgid "Nuclear attack launched... why did you do that?"
+msgstr ""
+
+#: src/interactives/action-menu/index.astro
+msgid "Launch nuclear attack"
+msgstr ""
+
+#: src/interactives/action-menu/index.astro
+msgid "Water boiled!"
+msgstr ""
+
+#: src/interactives/action-menu/index.astro
+msgid "Boil Water"
+msgstr ""
+
+#: src/interactives/alarm-timer/index.astro
+msgid "Alarm set for 12 hours and 57 minutes from now."
+msgstr ""
+
+#: src/interactives/alarm-timer/index.astro
+msgid "Alarm already set for 09:00."
+msgstr ""
+
+#: src/interactives/algorithm-timer/index.astro
+msgid "Algorithm Timer"
+msgstr ""
+
+#: src/interactives/algorithm-timer/index.astro
+msgid "Algorithm complexity:"
+msgstr ""
+
+#: src/interactives/algorithm-timer/index.astro
+msgid "Results:"
+msgstr ""
+
+#: src/interactives/algorithm-timer/index.astro
+msgid "Long form"
+msgstr ""
+
+#: src/interactives/algorithm-timer/index.astro
+msgid "Scientific"
+msgstr ""
+
+#: src/interactives/algorithm-timer/index.astro
+msgid "Number of items (n):"
+msgstr ""
+
+#: src/interactives/algorithm-timer/index.astro
+msgid "Please enter a positive integer."
+msgstr ""
+
+#: src/interactives/algorithm-timer/index.astro
+msgid "This number is too big for the chosen complexity!"
+msgstr ""
+
+#: src/interactives/algorithm-timer/index.astro
+msgid "Operations per second:"
+msgstr ""
+
+#: src/interactives/algorithm-timer/index.astro
+msgid "Please enter a positive number."
+msgstr ""
+
+#: src/interactives/algorithm-timer/index.astro
+msgid "This number is too big!"
+msgstr ""
+
+#: src/interactives/algorithm-timer/index.astro
+msgid "Processors:"
+msgstr ""
+
+#: src/interactives/algorithm-timer/index.astro
+msgid "\n        <span id='complexity-chosen'>n&sup2;</span> operations would take:\n        "
+msgstr ""
+
+#: src/interactives/algorithm-timer/index.astro
+#: src/interactives/flowcharts-interpreter-compiler/index.astro
+#: src/interactives/matrix-simplifier/index.astro
+msgid "Result"
+msgstr ""
+
+#: src/interactives/algorithm-timer/index.astro
+msgid "Nanoseconds"
+msgstr ""
+
+#: src/interactives/algorithm-timer/index.astro
+msgid "Microseconds"
+msgstr ""
+
+#: src/interactives/algorithm-timer/index.astro
+msgid "Milliseconds"
+msgstr ""
+
+#: src/interactives/algorithm-timer/index.astro
+msgid "Seconds"
+msgstr ""
+
+#: src/interactives/algorithm-timer/index.astro
+msgid "Minutes"
+msgstr ""
+
+#: src/interactives/algorithm-timer/index.astro
+msgid "Hours"
+msgstr ""
+
+#: src/interactives/algorithm-timer/index.astro
+msgid "Days"
+msgstr ""
+
+#: src/interactives/algorithm-timer/index.astro
+msgid "Years"
+msgstr ""
+
+#: src/interactives/algorithm-timer/index.astro
+msgid "Centuries"
+msgstr ""
+
+#: src/interactives/angle-of-view-calculator/index.astro
+msgid "Calculate the angle of view"
+msgstr ""
+
+#: src/interactives/available-menu-items/index.astro
+msgid "Available Menu Items"
+msgstr ""
+
+#: src/interactives/available-menu-items/index.astro
+msgid "Error: Answers unavailable!"
+msgstr ""
+
+#: src/interactives/available-menu-items/index.astro
+msgid "Download answers"
+msgstr ""
+
+#: src/interactives/available-menu-items/index.astro
+msgid "Error: YouTube unavailable!"
+msgstr ""
+
+#: src/interactives/available-menu-items/index.astro
+msgid "Watch YouTube videos"
+msgstr ""
+
+#: src/interactives/available-menu-items/index.astro
+msgid "Error: Facebook unavailable!"
+msgstr ""
+
+#: src/interactives/available-menu-items/index.astro
+msgid "Open Facebook"
+msgstr ""
+
+#: src/interactives/available-menu-items/index.astro
+msgid "Error: Games unavailable!"
+msgstr ""
+
+#: src/interactives/available-menu-items/index.astro
+msgid "Play games"
+msgstr ""
+
+#: src/interactives/base-calculator/index.astro
+msgid "Base <span id=\"base-value\"></span> Calculator"
+msgstr ""
+
+#: src/interactives/big-number-calculator/index.astro
+msgid "Big Number Calculator"
+msgstr ""
+
+#: src/interactives/big-number-calculator/index.astro
+msgid "X Value:"
+msgstr ""
+
+#: src/interactives/big-number-calculator/index.astro
+msgid "Y Value:"
+msgstr ""
+
+#: src/interactives/big-number-calculator/index.astro
+msgid "X + Y"
+msgstr ""
+
+#: src/interactives/big-number-calculator/index.astro
+msgid "X - Y"
+msgstr ""
+
+#: src/interactives/big-number-calculator/index.astro
+msgid "X &times; Y"
+msgstr ""
+
+#: src/interactives/big-number-calculator/index.astro
+msgid "X &divide; Y"
+msgstr ""
+
+#: src/interactives/big-number-calculator/index.astro
+msgid "X<sup>Y</sup>"
+msgstr ""
+
+#: src/interactives/big-number-calculator/index.astro
+msgid "X!"
+msgstr ""
+
+#: src/interactives/big-number-calculator/index.astro
+msgid "Clear"
+msgstr ""
+
+#: src/interactives/big-number-calculator/index.astro
+msgid "Difficult calculations may take up to 5 seconds to complete."
+msgstr ""
+
+#: src/interactives/big-number-calculator/index.astro
+#: src/interactives/trig-function-calculator/index.astro
+msgid "Result:"
+msgstr ""
+
+#: src/interactives/bin-packing/index.astro
+msgid "Set Item Sizes (Advanced)"
+msgstr ""
+
+#: src/interactives/bin-packing/index.astro
+msgid "Enter the comma separated item sizes. The sizes should be between 1 and 100."
+msgstr ""
+
+#: src/interactives/bin-packing/index.astro
+msgid "e.g 12,57,100,10,1,23"
+msgstr ""
+
+#: src/interactives/bin-packing/index.astro
+msgid "Done"
+msgstr ""
+
+#: src/interactives/bin-packing/index.astro
+#: src/interactives/confused-buttons/index.astro
+#: src/interactives/confusing-error/index.astro
+msgid "Cancel"
+msgstr ""
+
+#: src/interactives/bin-packing/index.astro
+msgid "Let's pack some bins!"
+msgstr ""
+
+#: src/interactives/bin-packing/index.astro
+msgid "The goal is to pack the items on the left into the smallest number of bins possible."
+msgstr ""
+
+#: src/interactives/bin-packing/index.astro
+msgid "New Game"
+msgstr ""
+
+#: src/interactives/bin-packing/index.astro
+msgid "Add Bin"
+msgstr ""
+
+#: src/interactives/bin-packing/index.astro
+msgid "Unpack All"
+msgstr ""
+
+#: src/interactives/binary-cards/index.astro
+msgid "Binary Cards"
+msgstr ""
+
+#: src/interactives/binary-cards/index.astro
+msgid "Flip all card sides to:"
+msgstr ""
+
+#: src/interactives/binary-cards/index.astro
+msgid "Black"
+msgstr ""
+
+#: src/interactives/binary-cards/index.astro
+msgid "White"
+msgstr ""
+
+#: src/interactives/binary-cards/index.astro
+msgid "Cards to show:"
+msgstr ""
+
+#: src/interactives/binary-cards/index.astro
+msgid "Show total number of dots:"
+msgstr ""
+
+#: src/interactives/binary-mode-calculator/index.astro
+#: src/interactives/picture-memory/index.astro
+msgid "Calculator"
+msgstr ""
+
+#: src/interactives/binary-mode-calculator/index.astro
+msgid "Malformed expression"
+msgstr ""
+
+#: src/interactives/binary-mode-calculator/index.astro
+msgid "Mode: "
+msgstr ""
+
+#: src/interactives/binary-mode-calculator/index.astro
+msgid "Mode"
+msgstr ""
+
+#: src/interactives/binary-mode-calculator/index.astro
+#: src/interactives/unicode-binary/index.astro
+msgid "Binary"
+msgstr ""
+
+#: src/interactives/box-rotation/index.astro
+#: src/interactives/box-translation/index.astro
+#: src/interactives/high-score-boxes/index.astro
+#: src/interactives/picture-memory/index.astro
+#: src/interactives/product-code-check-digit-calculation/index.astro
+msgid "Restart"
+msgstr ""
+
+#: src/interactives/box-rotation/index.astro
+msgid "The key to unlocking this box is in three coloured symbols. Find out which by rotating the box about its axes."
+msgstr ""
+
+#: src/interactives/box-rotation/index.astro
+#: src/interactives/box-translation/index.astro
+msgid "Which of the symbols is coloured on the box?"
+msgstr ""
+
+#: src/interactives/box-rotation/index.astro
+#: src/interactives/box-translation/index.astro
+msgid "Symbol"
+msgstr ""
+
+#: src/interactives/box-rotation/index.astro
+#: src/interactives/box-translation/index.astro
+#: src/interactives/data-visualisation/index.astro
+#: src/interactives/high-score-boxes/index.astro
+#: src/interactives/number-memory/index.astro
+#: src/interactives/picture-memory/index.astro
+msgid "Submit"
+msgstr ""
+
+#: src/interactives/box-rotation/index.astro
+#: src/interactives/box-translation/index.astro
+msgid "First symbol"
+msgstr ""
+
+#: src/interactives/box-rotation/index.astro
+#: src/interactives/box-translation/index.astro
+msgid "Second symbol"
+msgstr ""
+
+#: src/interactives/box-rotation/index.astro
+#: src/interactives/box-translation/index.astro
+msgid "Third symbol"
+msgstr ""
+
+#: src/interactives/box-rotation/index.astro
+#: src/interactives/box-translation/index.astro
+msgid "Check Key"
+msgstr ""
+
+#: src/interactives/box-translation/index.astro
+msgid "The key to unlocking this box is in three coloured symbols. Find out which by moving the box around."
+msgstr ""
+
+#: src/interactives/braille-alphabet/index.astro
+msgid "Braille Alphabet"
+msgstr ""
+
+#: src/interactives/braille-alphabet/index.astro
+#: src/interactives/persona-carousel/index.astro
+msgid "Previous"
+msgstr ""
+
+#: src/interactives/braille-alphabet/index.astro
+#: src/interactives/cfg-parsing-challenge/index.astro
+#: src/interactives/persona-carousel/index.astro
+msgid "Next"
+msgstr ""
+
+#: src/interactives/caesar-cipher/index.astro
+msgid "Plaintext"
+msgstr ""
+
+#: src/interactives/caesar-cipher/index.astro
+#: src/interactives/rsa-encryption/index.astro
+msgid "Encrypt"
+msgstr ""
+
+#: src/interactives/caesar-cipher/index.astro
+msgid "Rotation Amount"
+msgstr ""
+
+#: src/interactives/caesar-cipher/index.astro
+msgid "Ciphertext"
+msgstr ""
+
+#: src/interactives/caesar-cipher/index.astro
+#: src/interactives/rsa-decryption/index.astro
+msgid "Decrypt"
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "Set your own productions"
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "Use this window to configure the interactive with your own set of grammar productions."
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "Toggle instructions"
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "Toggle example"
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "The syntax is a simplified YACC syntax:"
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "Begin each line with a non-terminal and colon (:), and end it with a semicolon (;)."
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "Between the colon and semicolon, list replacements for the non-terminal separated by vertical bars (|)."
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "Enclose terminals with inverted commas (')."
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "Separate non-terminals from each other, and terminals from non-terminals, with spaces."
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "Spaces, colons, semicolons, vertical bars and inverted commas are all reserved for defining the productions and should not be used in the productions themselves."
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "Ampersands (&) and equals (=) are reserved for interpreting the url and should not be used either."
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "The default grammar productions can be obtained from:"
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "Enter your productions here."
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "Custom examples"
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "Provide your own examples that a user can try to match."
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "Type each example on a new line."
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "Random examples"
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "Generate new examples by following your productions at random."
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "Get link"
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "Get link to default"
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "Context-free Grammar Parsing Challenge"
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "Use the available productions to build an equation.<br>Click the non-terminal below to replace it."
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "Try to generate:"
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+#: src/interactives/sorting-algorithms-configurator/index.astro
+msgid "Random"
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "Toggle Dropdown"
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "Simple"
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "Undo"
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "Productions:"
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "History:"
+msgstr ""
+
+#: src/interactives/cfg-parsing-challenge/index.astro
+msgid "Customise productions"
+msgstr ""
+
+#: src/interactives/checksum-calculator-gtin-13/index.astro
+msgid "GTIN-13 Number Checker"
+msgstr ""
+
+#: src/interactives/checksum-calculator-gtin-13/index.astro
+msgid "Enter number here (without checksum digit)"
+msgstr ""
+
+#: src/interactives/checksum-calculator-gtin-13/index.astro
+msgid "Calculate checksum digit"
+msgstr ""
+
+#: src/interactives/checksum-calculator/index.astro
+msgid "Check Digit Calculator"
+msgstr ""
+
+#: src/interactives/checksum-calculator/index.astro
+msgid "Enter number here"
+msgstr ""
+
+#: src/interactives/checksum-calculator/index.astro
+msgid "Enter multiplers here"
+msgstr ""
+
+#: src/interactives/checksum-calculator/index.astro
+msgid "Multiply"
+msgstr ""
+
+#: src/interactives/checksum-calculator/index.astro
+msgid "Products"
+msgstr ""
+
+#: src/interactives/checksum-calculator/index.astro
+msgid "Total for sums above"
+msgstr ""
+
+#: src/interactives/checksum-calculator/index.astro
+msgid "Remainder when divided by"
+msgstr ""
+
+#: src/interactives/checksum-calculator/index.astro
+#: src/interactives/index-of-difficulty-calculator/index.astro
+#: src/interactives/trig-function-calculator/index.astro
+msgid "Calculate"
+msgstr ""
+
+#: src/interactives/checksum-calculator/index.astro
+msgid "Remainder"
+msgstr ""
+
+#: src/interactives/city-trip/index.astro
+msgid "City Trip"
+msgstr ""
+
+#: src/interactives/city-trip/index.astro
+msgid "This interactive is designed for screens larger than 800x800px."
+msgstr ""
+
+#: src/interactives/city-trip/index.astro
+msgid "Number of cities:"
+msgstr ""
+
+#: src/interactives/city-trip/index.astro
+msgid "Add city"
+msgstr ""
+
+#: src/interactives/city-trip/index.astro
+msgid "Remove city"
+msgstr ""
+
+#: src/interactives/city-trip/index.astro
+msgid "Generate map"
+msgstr ""
+
+#: src/interactives/city-trip/index.astro
+#: src/interactives/data-visualisation/index.astro
+#: src/interactives/deceiver/index.astro
+#: src/interactives/number-memory/index.astro
+#: src/interactives/training-ground/index.astro
+msgid "Start"
+msgstr ""
+
+#: src/interactives/city-trip/index.astro
+msgid "Stop"
+msgstr ""
+
+#: src/interactives/city-trip/index.astro
+msgid "Status: <span id='status'>ready to go!</span>"
+msgstr ""
+
+#: src/interactives/city-trip/index.astro
+msgid "Trial route:"
+msgstr ""
+
+#: src/interactives/city-trip/index.astro
+msgid "Distance: <span id='trial-distance'>0</span> km"
+msgstr ""
+
+#: src/interactives/city-trip/index.astro
+msgid "Best route so far:"
+msgstr ""
+
+#: src/interactives/city-trip/index.astro
+msgid "Distance: <span id='best-route-distance'>0</span> km"
+msgstr ""
+
+#: src/interactives/city-trip/index.astro
+msgid "Estimated time left to run: "
+msgstr ""
+
+#: src/interactives/clicking-with-shaking/index.astro
+msgid "Clicking With Shaking"
+msgstr ""
+
+#: src/interactives/clicking-with-shaking/index.astro
+msgid "WARNING: DO NOT PRESS PLAY IF YOU GET MOTION SICKNESS!"
+msgstr ""
+
+#: src/interactives/clicking-with-shaking/index.astro
+msgid "Before proceeding, note that this interactive has sound."
+msgstr ""
+
+#: src/interactives/clicking-with-shaking/index.astro
+msgid "If you do not want sound, click the Mute button in the top-right of the interactive below."
+msgstr ""
+
+#: src/interactives/clicking-with-shaking/index.astro
+msgid "In this interactive, a green button will appear, which you must click."
+msgstr ""
+
+#: src/interactives/clicking-with-shaking/index.astro
+msgid "However, the button also vibrates vertically and horizontally to simulate using an interface in a rocky environment, such as on a plane with high turbulence. "
+msgstr ""
+
+#: src/interactives/clicking-with-shaking/index.astro
+msgid "Clicking the button awards you one point, while missing it deducts a point."
+msgstr ""
+
+#: src/interactives/clicking-with-shaking/index.astro
+msgid "Your goal is to reach five points."
+msgstr ""
+
+#: src/interactives/clicking-with-shaking/index.astro
+msgid "Afterwards, you will proceed to the next set where the button will be smaller."
+msgstr ""
+
+#: src/interactives/clicking-with-shaking/index.astro
+msgid "There are four sets in total."
+msgstr ""
+
+#: src/interactives/clicking-with-shaking/index.astro
+msgid "In the fourth set, the button will move to different parts of the game area as well."
+msgstr ""
+
+#: src/interactives/clicking-with-shaking/index.astro
+msgid "Try to complete all sets as fast as you can."
+msgstr ""
+
+#: src/interactives/clicking-with-shaking/index.astro
+msgid "Once you are done, a table will appear below showing your results."
+msgstr ""
+
+#: src/interactives/clicking-with-shaking/index.astro
+msgid "Clicking the 'Give Up' button at the bottom right will skip the remaining sets."
+msgstr ""
+
+#: src/interactives/clicking-with-shaking/index.astro
+msgid "What aspects of Fitts' Law are relevant here?"
+msgstr ""
+
+#: src/interactives/clicking-with-shaking/index.astro
+msgid "How could this interface be redesigned to be easier to use in an environment that shakes?"
+msgstr ""
+
+#: src/interactives/clicking-with-shaking/index.astro
+msgid "Progress"
+msgstr ""
+
+#: src/interactives/clicking-with-shaking/index.astro
+#: src/interactives/fitts-law/index.astro
+msgid "Download table as CSV"
+msgstr ""
+
+#: src/interactives/close-window/index.astro
+msgid "Do you wish to close this window?"
+msgstr ""
+
+#: src/interactives/close-window/index.astro
+msgid "Yes"
+msgstr ""
+
+#: src/interactives/close-window/index.astro
+msgid "No"
+msgstr ""
+
+#: src/interactives/cmy-mixer/index.astro
+msgid "CMY Colour Mixer - Used by Printers"
+msgstr ""
+
+#: src/interactives/cmy-mixer/index.astro
+msgid "<strong>Cyan</strong> - Currently set to <input id=\"interactive-cmy-mixer-cyan-value\" value=127 class=\"form-control w-auto d-inline\" size=\"3\">"
+msgstr ""
+
+#: src/interactives/cmy-mixer/index.astro
+msgid "Cyan"
+msgstr ""
+
+#: src/interactives/cmy-mixer/index.astro
+msgid "<strong>Magenta</strong> - Currently set to <input id=\"interactive-cmy-mixer-magenta-value\" value=127 class=\"form-control w-auto d-inline\" size=\"3\">"
+msgstr ""
+
+#: src/interactives/cmy-mixer/index.astro
+msgid "Magenta"
+msgstr ""
+
+#: src/interactives/cmy-mixer/index.astro
+msgid "<strong>Yellow</strong> - Currently set to <input id=\"interactive-cmy-mixer-yellow-value\" value=127 class=\"form-control w-auto d-inline\" size=\"3\">"
+msgstr ""
+
+#: src/interactives/cmy-mixer/index.astro
+msgid "Yellow"
+msgstr ""
+
+#: src/interactives/cmy-mixer/index.astro
+#: src/interactives/rgb-mixer/index.astro
+#: src/interactives/unicode-binary/index.astro
+#: src/interactives/unicode-chars/index.astro
+msgid "Decimal"
+msgstr ""
+
+#: src/interactives/cmy-mixer/index.astro
+#: src/interactives/rgb-mixer/index.astro
+msgid "Hexadecimal"
+msgstr ""
+
+#: src/interactives/colour-matcher/index.astro
+msgid "Colour Matcher"
+msgstr ""
+
+#: src/interactives/colour-matcher/index.astro
+msgid "Firstly try matching the colour in the goal panel with the 24 bit sliders."
+msgstr ""
+
+#: src/interactives/colour-matcher/index.astro
+msgid "24 bit"
+msgstr ""
+
+#: src/interactives/colour-matcher/index.astro
+#: src/interactives/rgb-mixer/index.astro
+msgid "Red"
+msgstr ""
+
+#: src/interactives/colour-matcher/index.astro
+msgid "8 bits for red set to"
+msgstr ""
+
+#: src/interactives/colour-matcher/index.astro
+#: src/interactives/rgb-mixer/index.astro
+msgid "Green"
+msgstr ""
+
+#: src/interactives/colour-matcher/index.astro
+msgid "8 bits for green set to"
+msgstr ""
+
+#: src/interactives/colour-matcher/index.astro
+#: src/interactives/rgb-mixer/index.astro
+msgid "Blue"
+msgstr ""
+
+#: src/interactives/colour-matcher/index.astro
+msgid "8 bits for blue set to"
+msgstr ""
+
+#: src/interactives/colour-matcher/index.astro
+msgid "24 bit colour"
+msgstr ""
+
+#: src/interactives/colour-matcher/index.astro
+msgid "Goal colour"
+msgstr ""
+
+#: src/interactives/colour-matcher/index.astro
+msgid "Bit representation"
+msgstr ""
+
+#: src/interactives/colour-matcher/index.astro
+msgid "Click a bit to toggle its value"
+msgstr ""
+
+#: src/interactives/colour-matcher/index.astro
+msgid "Hexadecimal representation"
+msgstr ""
+
+#: src/interactives/colour-matcher/index.astro
+msgid "Need help finding the correct values?"
+msgstr ""
+
+#: src/interactives/colour-matcher/index.astro
+msgid "Help me set red"
+msgstr ""
+
+#: src/interactives/colour-matcher/index.astro
+msgid "Now try matching the same goal colour with the 8 bit sliders."
+msgstr ""
+
+#: src/interactives/colour-matcher/index.astro
+msgid "8 bit"
+msgstr ""
+
+#: src/interactives/colour-matcher/index.astro
+msgid "3 bits for red set to"
+msgstr ""
+
+#: src/interactives/colour-matcher/index.astro
+msgid "3 bits for green set to"
+msgstr ""
+
+#: src/interactives/colour-matcher/index.astro
+msgid "2 bits for blue set to"
+msgstr ""
+
+#: src/interactives/colour-matcher/index.astro
+msgid "8 bit colour"
+msgstr ""
+
+#: src/interactives/colour-matcher/index.astro
+msgid "Try another colour"
+msgstr ""
+
+#: src/interactives/compression-comparer/index.astro
+msgid "Move the slider to compare the two images"
+msgstr ""
+
+#: src/interactives/compression-comparer/index.astro
+msgid "55 Kb JPEG"
+msgstr ""
+
+#: src/interactives/compression-comparer/index.astro
+msgid "139 Kb JPEG"
+msgstr ""
+
+#: src/interactives/confused-buttons/index.astro
+msgid "Confirm"
+msgstr ""
+
+#: src/interactives/confusing-error/index.astro
+msgid "This configuration will cause your backup device's status light to blink amber. Are you sure you want to continue?"
+msgstr ""
+
+#: src/interactives/confusing-error/index.astro
+msgid "Click Ignore to prevent your backup device's status light from blinking amber for this problem."
+msgstr ""
+
+#: src/interactives/confusing-error/index.astro
+msgid "Skip"
+msgstr ""
+
+#: src/interactives/confusing-error/index.astro
+msgid "Ignore"
+msgstr ""
+
+#: src/interactives/data-bias/index.astro
+msgid "Data Bias"
+msgstr ""
+
+#: src/interactives/data-bias/index.astro
+msgid "Click each dot that you see on the screen, then click 'Next stage' to reveal the answer!"
+msgstr ""
+
+#: src/interactives/data-bias/index.astro
+msgid "Next stage"
+msgstr ""
+
+#: src/interactives/data-bias/index.astro
+msgid "Start again"
+msgstr ""
+
+#: src/interactives/data-visualisation/index.astro
+msgid "Data Visualisation"
+msgstr ""
+
+#: src/interactives/data-visualisation/index.astro
+msgid "\n        Find the mode (most common number) of the data below.\n        You will have a limited amount of time to view the data.\n        "
+msgstr ""
+
+#: src/interactives/data-visualisation/index.astro
+msgid "What was the mode (most common number) of the data?"
+msgstr ""
+
+#: src/interactives/data-visualisation/index.astro
+#: src/interactives/number-memory/index.astro
+msgid "Continue"
+msgstr ""
+
+#: src/interactives/data-visualisation/index.astro
+msgid "End Game"
+msgstr ""
+
+#: src/interactives/data-visualisation/index.astro
+msgid "Restart Game"
+msgstr ""
+
+#: src/interactives/data-visualisation/index.astro
+msgid "Chart type"
+msgstr ""
+
+#: src/interactives/data-visualisation/index.astro
+msgid "Mode (most common value) of data"
+msgstr ""
+
+#: src/interactives/data-visualisation/index.astro
+msgid "Your answer"
+msgstr ""
+
+#: src/interactives/date-picker/index.astro
+msgid "Pick a date"
+msgstr ""
+
+#: src/interactives/date-picker/index.astro
+msgid "Day"
+msgstr ""
+
+#: src/interactives/date-picker/index.astro
+msgid "Month"
+msgstr ""
+
+#: src/interactives/date-picker/index.astro
+msgid "January"
+msgstr ""
+
+#: src/interactives/date-picker/index.astro
+msgid "February"
+msgstr ""
+
+#: src/interactives/date-picker/index.astro
+msgid "March"
+msgstr ""
+
+#: src/interactives/date-picker/index.astro
+msgid "April"
+msgstr ""
+
+#: src/interactives/date-picker/index.astro
+msgid "May"
+msgstr ""
+
+#: src/interactives/date-picker/index.astro
+msgid "June"
+msgstr ""
+
+#: src/interactives/date-picker/index.astro
+msgid "July"
+msgstr ""
+
+#: src/interactives/date-picker/index.astro
+msgid "August"
+msgstr ""
+
+#: src/interactives/date-picker/index.astro
+msgid "September"
+msgstr ""
+
+#: src/interactives/date-picker/index.astro
+msgid "October"
+msgstr ""
+
+#: src/interactives/date-picker/index.astro
+msgid "November"
+msgstr ""
+
+#: src/interactives/date-picker/index.astro
+msgid "December"
+msgstr ""
+
+#: src/interactives/date-picker/index.astro
+msgid "Year"
+msgstr ""
+
+#: src/interactives/date-picker/index.astro
+msgid "Do you realise that's not a real date?"
+msgstr ""
+
+#: src/interactives/deceiver/index.astro
+msgid "Even"
+msgstr ""
+
+#: src/interactives/deceiver/index.astro
+msgid "Odd"
+msgstr ""
+
+#: src/interactives/deceiver/index.astro
+msgid "<span id=\"interactive-deceiver-seconds\">15</span> seconds left"
+msgstr ""
+
+#: src/interactives/delay-analyser/index.astro
+msgid "Delay Analyser"
+msgstr ""
+
+#: src/interactives/delay-analyser/index.astro
+#: src/interactives/jpeg-compression/index.astro
+msgid "Instructions"
+msgstr ""
+
+#: src/interactives/delay-analyser/index.astro
+msgid "Click on any tile of the grid. This will reveal a small tile of a larger image."
+msgstr ""
+
+#: src/interactives/delay-analyser/index.astro
+msgid "If you perceived any delay in the tile being revealed, in other words 'it didn't feel like it appeared instantly' then click on this tile again. The tile will be coloured green, indicating that you have decided there was a perceivable delay."
+msgstr ""
+
+#: src/interactives/delay-analyser/index.astro
+msgid "If you made a mistake by clicking it, you can change your mind by clicking again."
+msgstr ""
+
+#: src/interactives/delay-analyser/index.astro
+msgid "Repeat this on all other cells to reveal the complete image."
+msgstr ""
+
+#: src/interactives/delay-analyser/index.astro
+msgid "View the statistics page to see experiment results."
+msgstr ""
+
+#: src/interactives/delay-analyser/index.astro
+msgid "View statistics"
+msgstr ""
+
+#: src/interactives/delay-analyser/index.astro
+msgid "Not Perceived"
+msgstr ""
+
+#: src/interactives/delay-analyser/index.astro
+msgid "Perceived"
+msgstr ""
+
+#: src/interactives/delay-analyser/index.astro
+msgid "Reset experiment"
+msgstr ""
+
+#: src/interactives/delay-analyser/index.astro
+msgid "Created by Rhem Munro - Adapted by Jack Morgan"
+msgstr ""
+
+#: src/interactives/delayed-checkbox/index.astro
+msgid "Tick the checkbox"
+msgstr ""
+
+#: src/interactives/delayed-checkbox/index.astro
+msgid "Clicked <span id=\"interactive-delayed-checkbox-counter\">0</span> times"
+msgstr ""
+
+#: src/interactives/dictionary-compression/index.astro
+msgid "Compression using a Dictionary"
+msgstr ""
+
+#: src/interactives/dictionary-compression/index.astro
+msgid "This interactive demonstrates the concept of using a dictionary to compress text."
+msgstr ""
+
+#: src/interactives/dictionary-compression/index.astro
+msgid "Using the input box below, enter a message. Then try and build a dictionary that compresses every character in the message."
+msgstr ""
+
+#: src/interactives/dictionary-compression/index.astro
+msgid "How efficient is your dictionary? Are you compressing one character per dictionary entry, or many? What happens if you add additional text to your message, does your dictionary still compress all of the text?"
+msgstr ""
+
+#: src/interactives/dictionary-compression/index.astro
+msgid "Enter a message to compress"
+msgstr ""
+
+#: src/interactives/dictionary-compression/index.astro
+#: src/interactives/lzss-compression/index.astro
+#: src/interactives/lzw-compression/index.astro
+msgid "Compress"
+msgstr ""
+
+#: src/interactives/dictionary-compression/index.astro
+msgid "Compressed Message"
+msgstr ""
+
+#: src/interactives/dictionary-compression/index.astro
+msgid "The highlighted characters represent the characters that are coded in your dictionary."
+msgstr ""
+
+#: src/interactives/dictionary-compression/index.astro
+msgid "Dictionary"
+msgstr ""
+
+#: src/interactives/dictionary-compression/index.astro
+msgid "New dictionary entry"
+msgstr ""
+
+#: src/interactives/dictionary-compression/index.astro
+msgid "Add"
+msgstr ""
+
+#: src/interactives/dictionary-compression/index.astro
+msgid "Reset Dictionary"
+msgstr ""
+
+#: src/interactives/distance-from-stereo-images/index.astro
+msgid "Getting Distance From Stereo Images"
+msgstr ""
+
+#: src/interactives/distance-from-stereo-images/index.astro
+msgid "Take two side-by-side pictures of an object."
+msgstr ""
+
+#: src/interactives/distance-from-stereo-images/index.astro
+msgid "Make sure the direction of the pictures are parallel, and that the object is between the two camera positions."
+msgstr ""
+
+#: src/interactives/distance-from-stereo-images/index.astro
+msgid "Note down the precise distance between the camera positions and the distance between the camera plane and the object plane."
+msgstr ""
+
+#: src/interactives/distance-from-stereo-images/index.astro
+msgid "Upload the two pictures and click on the common feature of the object in both pictures."
+msgstr ""
+
+#: src/interactives/distance-from-stereo-images/index.astro
+msgid "Enter your camera's angle-of-view and the distance between the two camera positions, and click 'Calculate distance'."
+msgstr ""
+
+#: src/interactives/distance-from-stereo-images/index.astro
+msgid "Note that resizing the window will reset the points as this can affect the size of the pictures."
+msgstr ""
+
+#: src/interactives/distance-from-stereo-images/index.astro
+msgid "The values are inputted into the equation below."
+msgstr ""
+
+#: src/interactives/distance-from-stereo-images/index.astro
+msgid "The orange in the supplied images was 1 metre away. How close is the calculation?"
+msgstr ""
+
+#: src/interactives/distance-from-stereo-images/index.astro
+msgid "Left Camera"
+msgstr ""
+
+#: src/interactives/distance-from-stereo-images/index.astro
+msgid "Left image"
+msgstr ""
+
+#: src/interactives/distance-from-stereo-images/index.astro
+msgid "Right Camera"
+msgstr ""
+
+#: src/interactives/distance-from-stereo-images/index.astro
+msgid "Right image"
+msgstr ""
+
+#: src/interactives/distance-from-stereo-images/index.astro
+msgid "Upload a custom left image:"
+msgstr ""
+
+#: src/interactives/distance-from-stereo-images/index.astro
+#: src/interactives/pixel-viewer/index.astro
+#: src/interactives/viola-jones-face-detector/index.astro
+msgid "Choose file"
+msgstr ""
+
+#: src/interactives/distance-from-stereo-images/index.astro
+msgid "Upload a custom right image:"
+msgstr ""
+
+#: src/interactives/dot-combinations/index.astro
+msgid "Dot Combinations"
+msgstr ""
+
+#: src/interactives/dot-combinations/index.astro
+msgid "Click on a dot to flip it. Try to find all the combinations."
+msgstr ""
+
+#: src/interactives/dot-combinations/index.astro
+msgid "Number of dots:"
+msgstr ""
+
+#: src/interactives/dot-combinations/index.astro
+msgid "Congratulations, you found them all!"
+msgstr ""
+
+#: src/interactives/firewall-sorting/index.astro
+msgid "Business Health"
+msgstr ""
+
+#: src/interactives/firewall-sorting/index.astro
+msgid "Package"
+msgstr ""
+
+#: src/interactives/firewall-sorting/index.astro
+msgid "\n\t\t\t\t\t<div id=\"packageSourceIP\"> Source IP: <span id=\"sourceIP\"></span> </div>\n\t\t\t\t\t<div id=\"packageDestinationIP\">Destination IP: <span id=\"destinationIP\"></span></div>\n\t\t\t\t\t<div id=\"packageSourcePort\">Source Port: <span id=\"sourcePort\"></span></div>\n\t\t\t\t\t<div id=\"packageDestinationPort\">Destination Port: <span id=\"destinationPort\"></span></div>\n\t\t\t\t\t<button id=\"restart\" class=\"firewall-button\">\n\t\t\t\t\t\tRestart\n\t\t\t\t\t</button>\n\t\t\t\t\t"
+msgstr ""
+
+#: src/interactives/firewall-sorting/index.astro
+msgid "Accept"
+msgstr ""
+
+#: src/interactives/firewall-sorting/index.astro
+msgid "Deny"
+msgstr ""
+
+#: src/interactives/firewall-sorting/index.astro
+msgid "Rules"
+msgstr ""
+
+#: src/interactives/firewall-sorting/index.astro
+msgid "Only allow packets meant for us"
+msgstr ""
+
+#: src/interactives/fitts-law/index.astro
+msgid "Fitts' Law Experiment"
+msgstr ""
+
+#: src/interactives/fitts-law/index.astro
+msgid "\n        You can use this interactive to conduct your own Fitts' Law experiment.\n        When you are ready, click the red column target. Once you have clicked it, the column will jump to the opposite side.\n        The column position will repeatedly swap until the trial is complete. Do this as quickly as you can until it has finished.\n        Every so often during the experiment the column width and the distance between them will change randomly.\n        There are nine trials, and each trial requires eleven successful clicks. However, the first click of each trial does not affect the results as the travel distance would be different from the rest of the trial.\n        The exercise should take around 30 seconds to one minute (but don't be worried if you need longer!)\n        "
+msgstr ""
+
+#: src/interactives/fitts-law/index.astro
+#, python-format
+msgid "\n        Once you have finished, a table below will show your results.\n        Save this data so you can analyse your experiment.\n        Instructions on what to do with the data are in the <a href=\"%(fitts_law_section)s\">Fitt's Law section</a>.\n        "
+msgstr ""
+
+#: src/interactives/fitts-law/index.astro
+msgid "Successful clicks remaining:"
+msgstr ""
+
+#: src/interactives/fitts-law/index.astro
+msgid "Please rotate your device into landscape mode to use this interactive."
+msgstr ""
+
+#: src/interactives/fitts-law/index.astro
+msgid "Experiment complete, data is available below."
+msgstr ""
+
+#: src/interactives/fitts-law/index.astro
+msgid "Restart experiment (data will be reset)"
+msgstr ""
+
+#: src/interactives/flowcharts-interpreter-compiler/index.astro
+msgid "Compiler"
+msgstr ""
+
+#: src/interactives/flowcharts-interpreter-compiler/index.astro
+msgid "Sorting program in C"
+msgstr ""
+
+#: src/interactives/flowcharts-interpreter-compiler/index.astro
+msgid "C compiler"
+msgstr ""
+
+#: src/interactives/flowcharts-interpreter-compiler/index.astro
+#: src/interactives/tcp-segment/index.astro
+#: src/interactives/udp-layers/index.astro
+msgid "Data"
+msgstr ""
+
+#: src/interactives/flowcharts-interpreter-compiler/index.astro
+msgid "Sorting program in assembly/machine code"
+msgstr ""
+
+#: src/interactives/flowcharts-interpreter-compiler/index.astro
+msgid "Interpreter"
+msgstr ""
+
+#: src/interactives/flowcharts-interpreter-compiler/index.astro
+msgid "Sorting program in Scratch"
+msgstr ""
+
+#: src/interactives/flowcharts-interpreter-compiler/index.astro
+msgid "Scratch interpreter"
+msgstr ""
+
+#: src/interactives/frequency-analysis/index.astro
+msgid "Frequency Analysis"
+msgstr ""
+
+#: src/interactives/frequency-analysis/index.astro
+msgid "Enter some text"
+msgstr ""
+
+#: src/interactives/frequency-analysis/index.astro
+msgid "Analyse!"
+msgstr ""
+
+#: src/interactives/frequency-analysis/index.astro
+msgid "Click a bar to see the exact number of occurences. All characters with 0 occurences are not shown."
+msgstr ""
+
+#: src/interactives/fsa-box/index.astro
+msgid "Current state: <span id=\"interactive-fsa-box-current-state-text\"></span>"
+msgstr ""
+
+#: src/interactives/fsa-box/index.astro
+#: src/interactives/fsa-light/index.astro
+#: src/interactives/fsa-washing-machine/index.astro
+msgid "Reset to start state"
+msgstr ""
+
+#: src/interactives/fsa-light/index.astro
+msgid "Current state: <span id=\"interactive-fsa-light-current-state-text\"></span>"
+msgstr ""
+
+#: src/interactives/fsa-light/index.astro
+msgid "Light off"
+msgstr ""
+
+#: src/interactives/fsa-light/index.astro
+msgid "Light on"
+msgstr ""
+
+#: src/interactives/fsa-terminology/index.astro
+msgid "Finite state automaton"
+msgstr ""
+
+#: src/interactives/fsa-terminology/index.astro
+msgid "Start state"
+msgstr ""
+
+#: src/interactives/fsa-terminology/index.astro
+msgid "Transition"
+msgstr ""
+
+#: src/interactives/fsa-terminology/index.astro
+msgid "Accepting state"
+msgstr ""
+
+#: src/interactives/fsa-terminology/index.astro
+msgid "Alphabet:"
+msgstr ""
+
+#: src/interactives/fsa-washing-machine/index.astro
+msgid "Current state: <span id=\"interactive-fsa-washing-machine-current-state-text\"></span>"
+msgstr ""
+
+#: src/interactives/fsa-washing-machine/index.astro
+msgid "Washing machine"
+msgstr ""
+
+#: src/interactives/fsa-washing-machine/index.astro
+msgid "Change spin speed"
+msgstr ""
+
+#: src/interactives/hex-background-colour/index.astro
+msgid "RGB Background Colour Changer"
+msgstr ""
+
+#: src/interactives/hex-background-colour/index.astro
+msgid "Change"
+msgstr ""
+
+#: src/interactives/high-score-boxes/index.astro
+msgid "High Score Boxes"
+msgstr ""
+
+#: src/interactives/high-score-boxes/index.astro
+msgid "Clicking a box will reveal its number; your task is to find the highest number and enter it below."
+msgstr ""
+
+#: src/interactives/high-score-boxes/index.astro
+msgid "Highest number:"
+msgstr ""
+
+#: src/interactives/huffman-tree/index.astro
+msgid "Huffman Tree Generator"
+msgstr ""
+
+#: src/interactives/huffman-tree/index.astro
+msgid "Enter text below to create a Huffman Tree. The following characters will be used to create the tree: letters, numbers, full stop, comma, single quote. All other characters are ignored."
+msgstr ""
+
+#: src/interactives/huffman-tree/index.astro
+msgid "Loading generator..."
+msgstr ""
+
+#: src/interactives/image-bit-comparer/index.astro
+msgid "Image Bit Comparer"
+msgstr ""
+
+#: src/interactives/image-bit-comparer/index.astro
+msgid "Select Image"
+msgstr ""
+
+#: src/interactives/image-bit-comparer/index.astro
+msgid "Upload Image"
+msgstr ""
+
+#: src/interactives/image-bit-comparer/index.astro
+msgid "Either drag and drop or click the button below to load your own landscape image into the interactive."
+msgstr ""
+
+#: src/interactives/image-bit-comparer/index.astro
+msgid "Image Preview Size"
+msgstr ""
+
+#: src/interactives/image-bit-comparer/index.astro
+msgid "Small"
+msgstr ""
+
+#: src/interactives/image-bit-comparer/index.astro
+msgid "Medium"
+msgstr ""
+
+#: src/interactives/image-bit-comparer/index.astro
+msgid "Large (may take longer to load)"
+msgstr ""
+
+#: src/interactives/index-of-difficulty-calculator/index.astro
+msgid "Index of Difficulty Calculator"
+msgstr ""
+
+#: src/interactives/index-of-difficulty-calculator/index.astro
+msgid "This is a common formula for calculating the Index of Difficulty (\\(ID\\)), but other formulas exist."
+msgstr ""
+
+#: src/interactives/index-of-difficulty-calculator/index.astro
+msgid "distance to target"
+msgstr ""
+
+#: src/interactives/index-of-difficulty-calculator/index.astro
+msgid "width of target"
+msgstr ""
+
+#: src/interactives/index-of-difficulty-calculator/index.astro
+msgid "Value rounded to 1 decimal place."
+msgstr ""
+
+#: src/interactives/iterative-software-development/index.astro
+msgid "Iterative Software Development"
+msgstr ""
+
+#: src/interactives/iterative-software-development/index.astro
+msgid "Feedback from showing the<br>prototype to the customer"
+msgstr ""
+
+#: src/interactives/iterative-software-development/index.astro
+msgid "Feedback from<br>customer"
+msgstr ""
+
+#: src/interactives/iterative-software-development/index.astro
+#: src/interactives/waterfall-process/index.astro
+msgid "Analysis"
+msgstr ""
+
+#: src/interactives/iterative-software-development/index.astro
+#: src/interactives/waterfall-process/index.astro
+msgid "Testing"
+msgstr ""
+
+#: src/interactives/iterative-software-development/index.astro
+#: src/interactives/waterfall-process/index.astro
+msgid "Design"
+msgstr ""
+
+#: src/interactives/iterative-software-development/index.astro
+#: src/interactives/waterfall-process/index.astro
+msgid "Implementation"
+msgstr ""
+
+#: src/interactives/jpeg-compression/index.astro
+msgid "Drag the square around the image:"
+msgstr ""
+
+#: src/interactives/jpeg-compression/index.astro
+msgid "Adjust the numbers below the basis functions to make the image on the right."
+msgstr ""
+
+#: src/interactives/jpeg-compression/index.astro
+msgid "The error value below shows how different the two images are. The goal is to make it equal zero."
+msgstr ""
+
+#: src/interactives/jpeg-compression/index.astro
+msgid "Error: <span id=\"mse\">0</span>"
+msgstr ""
+
+#: src/interactives/jpeg-compression/index.astro
+msgid "Level 1 - the image can be made using just 1 basis function."
+msgstr ""
+
+#: src/interactives/jpeg-compression/index.astro
+msgid "Press the help button to have 1 basis function set to the correct value for you."
+msgstr ""
+
+#: src/interactives/jpeg-compression/index.astro
+msgid "Help Me"
+msgstr ""
+
+#: src/interactives/jpeg-compression/index.astro
+msgid "Original Image Pixels"
+msgstr ""
+
+#: src/interactives/jpeg-compression/index.astro
+msgid "Display numbers:"
+msgstr ""
+
+#: src/interactives/jpeg-compression/index.astro
+msgid "Processed Image Pixels"
+msgstr ""
+
+#: src/interactives/jpeg-compression/index.astro
+msgid "Difference Values:"
+msgstr ""
+
+#: src/interactives/jpeg-compression/index.astro
+msgid "That's correct!"
+msgstr ""
+
+#: src/interactives/jpeg-compression/index.astro
+#: src/interactives/searching-algorithms/index.astro
+msgid "Next Level"
+msgstr ""
+
+#: src/interactives/jpeg-compression/index.astro
+msgid "Apply Quantisation"
+msgstr ""
+
+#: src/interactives/jpeg-compression/index.astro
+msgid "Zero All"
+msgstr ""
+
+#: src/interactives/jpeg-compression/index.astro
+msgid "Reset to Original"
+msgstr ""
+
+#: src/interactives/jpeg-compression/index.astro
+msgid "Basis functions"
+msgstr ""
+
+#: src/interactives/lzss-compression/index.astro
+msgid "LZSS Compression"
+msgstr ""
+
+#: src/interactives/lzss-compression/index.astro
+msgid "Enter the message you want to encode here"
+msgstr ""
+
+#: src/interactives/lzss-compression/index.astro
+msgid "Note: spaces are replaced with the &#9251; character."
+msgstr ""
+
+#: src/interactives/lzss-compression/index.astro
+msgid "Encoded Message (Text)"
+msgstr ""
+
+#: src/interactives/lzss-compression/index.astro
+msgid "Each reference is shown in parentheses: (start, length)."
+msgstr ""
+
+#: src/interactives/lzss-compression/index.astro
+msgid "Encoded Message (Visual)"
+msgstr ""
+
+#: src/interactives/lzss-compression/index.astro
+msgid "Hover over the encoded portions to see what they reference."
+msgstr ""
+
+#: src/interactives/lzw-compression/index.astro
+msgid "LZW Compression"
+msgstr ""
+
+#: src/interactives/lzw-compression/index.astro
+msgid "Message to compress"
+msgstr ""
+
+#: src/interactives/lzw-compression/index.astro
+msgid "Compressed message"
+msgstr ""
+
+#: src/interactives/lzw-compression/index.astro
+msgid "Generated Dictionary"
+msgstr ""
+
+#: src/interactives/matrix-simplifier/index.astro
+msgid "Matrix Simplifier"
+msgstr ""
+
+#: src/interactives/matrix-simplifier/index.astro
+msgid "\n      This interactive combines multiple matrix transformations to just one matrix that can apply each transformation with one operation.<br>\n      Try dragging the matrices and vectors below to change their order. Does this affect the output?\n      "
+msgstr ""
+
+#: src/interactives/matrix-simplifier/index.astro
+msgid "Matrices"
+msgstr ""
+
+#: src/interactives/matrix-simplifier/index.astro
+msgid "Add matrix"
+msgstr ""
+
+#: src/interactives/matrix-simplifier/index.astro
+msgid "Remove all matrices"
+msgstr ""
+
+#: src/interactives/matrix-simplifier/index.astro
+msgid "Vectors"
+msgstr ""
+
+#: src/interactives/matrix-simplifier/index.astro
+msgid "Add vector"
+msgstr ""
+
+#: src/interactives/matrix-simplifier/index.astro
+msgid "Remove all vectors"
+msgstr ""
+
+#: src/interactives/matrix-simplifier/index.astro
+msgid "For convenience this code can be pasted into the Scene Editor interactive."
+msgstr ""
+
+#: src/interactives/matrix-simplifier/index.astro
+#: src/interactives/rsa-encryption/index.astro
+#: src/interactives/rsa-key-generator/index.astro
+msgid "Copy to clipboard"
+msgstr ""
+
+#: src/interactives/matrix-simplifier/index.astro
+msgid "Remove all"
+msgstr ""
+
+#: src/interactives/matrix-simplifier/index.astro
+msgid "Add a matrix"
+msgstr ""
+
+#: src/interactives/matrix-simplifier/index.astro
+#: src/interactives/scene-editor/index.astro
+msgid "Matrix"
+msgstr ""
+
+#: src/interactives/matrix-simplifier/index.astro
+msgid "Update matrix"
+msgstr ""
+
+#: src/interactives/matrix-simplifier/index.astro
+msgid "Add a vector"
+msgstr ""
+
+#: src/interactives/matrix-simplifier/index.astro
+#: src/interactives/scene-editor/index.astro
+msgid "Vector"
+msgstr ""
+
+#: src/interactives/matrix-simplifier/index.astro
+msgid "Update vector"
+msgstr ""
+
+#: src/interactives/menu-keystrokes/index.astro
+msgid "New File"
+msgstr ""
+
+#: src/interactives/menu-keystrokes/index.astro
+msgid "Open..."
+msgstr ""
+
+#: src/interactives/menu-keystrokes/index.astro
+msgid "Save"
+msgstr ""
+
+#: src/interactives/menu-keystrokes/index.astro
+msgid "Close Tab"
+msgstr ""
+
+#: src/interactives/menu-keystrokes/index.astro
+msgid "Close Pane"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "Hello World!"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "You can change what is between the quotes if you like"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "# Do the addition\n# For this, we first need to put the values\n# to add into registers ($t0 and $t1)\n# You can change the 30 below to another value"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "You can change the 20 below to another value"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "# Now we can add the values in $t0\n# and $t1, putting the result in special register $a0"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "# Set up for printing the value in $a0.\n# A 1 in $v0 means we want to print an integer"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "# The system call looks at what is in $v0\n# and $a0, and knows to print what is in $a0"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "# Now we want to print Hello World\n# So we load the (address of the) string into $a0.\n# The address of the string is too big to be stored\n# by one instruction, so we first load the upper half,\n# shift it across, then load the lower half"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "And put a 4 in $v0 to mean print a string"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "# And just like before syscall looks at\n# $v0 and $a0 and knows to print the string"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "Nicely end the program"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "# Define the data strings"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "GO!!!!!"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "# Where should we start?"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "# Put our starting value 5 into register $t0. We will update it as we go"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "# Put our stopping value 0 into register $t1"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "# This label is just used for the jumps to refer to"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "# This says that if the values in $t0 and $t1 are the same,\n  # it should jump down to the end_loop label. This is the\n  # main loop condition"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "# These three lines prepare for and print the current int\n  # It must be moved into $a0 for the printing"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "# These three lines print a new line character so that\n  # each number is on a new line"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "# Add -1 to the value in $t0, i.e decrement it by 1"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "# Jump back up to the start_loop label"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "# This is the end loop label that we jump to\n# when the loop condition becomes true"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "# These three lines print the “GO!!!!” string."
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "# And these two lines make the program exit nicely"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "MIPS Assembler"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+#, python-format
+msgid "\n          Enter MIPS code below to see the assembler output.<br>\n          Then copy the plain output to the <a href=\"%(simulator_link)s\" target=\"_blank\">MIPS Simulator</a> interactive to run it.<br>\n          <strong>Note:</strong> Only a subset of MIPS is implemented. Comments start with #.<br>\n          "
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "Supported Instructions"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "The following instructions are supported by both MIPS interactives"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "The <code>la</code>, <code>li</code> and <code>move</code> instructions are also supported and assembled to appropriate instructions from the list."
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "See all MIPS instructions on <a rel=\"noopener noreferrer\" href=\"https://en.wikipedia.org/wiki/MIPS_architecture\" target=\"_blank\">Wikipedia</a>."
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "MIPS Input"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "Assembler Output"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+#: src/interactives/mips-simulator/index.astro
+msgid "Show context"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "Show details"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "Binary output"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+#: src/interactives/mips-simulator/index.astro
+msgid "Show colours"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+#: src/interactives/mips-simulator/index.astro
+msgid "Load advanced example"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+#: src/interactives/mips-simulator/index.astro
+msgid "Load basic example"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "Assemble!"
+msgstr ""
+
+#: src/interactives/mips-assembler/index.astro
+msgid "This simplified Javascript sandbox is based on the work of <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/alanhogan/online-mips-assembler\">Alan J. Hogan</a>."
+msgstr ""
+
+#: src/interactives/mips-simulator/index.astro
+msgid "MIPS Simulator"
+msgstr ""
+
+#: src/interactives/mips-simulator/index.astro
+#, python-format
+msgid "\n        Enter the assembled MIPS code from the <a href=\"%(assembler_link)s\" target=\"_blank\">MIPS Assembler</a> interactive to run it.<br>\n        Enter only the assembled hexadecimal values, no other assembler output.<br>\n        <strong>Note:</strong> Only a subset of MIPS is implemented, negative values are rarely supported.\n      "
+msgstr ""
+
+#: src/interactives/mips-simulator/index.astro
+msgid "Assembled MIPS Input"
+msgstr ""
+
+#: src/interactives/mips-simulator/index.astro
+msgid "Program Output"
+msgstr ""
+
+#: src/interactives/mips-simulator/index.astro
+msgid "Show register trace"
+msgstr ""
+
+#: src/interactives/mips-simulator/index.astro
+msgid "Run Program!"
+msgstr ""
+
+#: src/interactives/mips-simulator/index.astro
+msgid "This simplified Javascript sandbox is based on the work of <a href=\"https://github.com/alanhogan/miphps-mips-simulator\" target=\"_blank\">Alan J. Hogan</a>."
+msgstr ""
+
+#: src/interactives/nfa-guesser/index.astro
+msgid "Practice traversing a NFA"
+msgstr ""
+
+#: src/interactives/nfa-guesser/index.astro
+msgid "Traverse the NFA map below with the input sequence and select all the resulting states."
+msgstr ""
+
+#: src/interactives/nfa-guesser/index.astro
+msgid "Input sequence: <span id=\"interactive-nfa-guesser-input-sequence-value\"></span>"
+msgstr ""
+
+#: src/interactives/nfa-guesser/index.astro
+msgid "Possible end states:"
+msgstr ""
+
+#: src/interactives/nfa-guesser/index.astro
+msgid "Check answer"
+msgstr ""
+
+#: src/interactives/nfa-guesser/index.astro
+msgid "Show answer"
+msgstr ""
+
+#: src/interactives/nfa-guesser/index.astro
+msgid "Generate new input sequence"
+msgstr ""
+
+#: src/interactives/no-help/index.astro
+msgid "Click me for help"
+msgstr ""
+
+#: src/interactives/number-generator/index.astro
+msgid "Number Generator"
+msgstr ""
+
+#: src/interactives/number-generator/index.astro
+msgid "ISBN-10"
+msgstr ""
+
+#: src/interactives/number-generator/index.astro
+msgid "GTIN-13 / ISBN-13"
+msgstr ""
+
+#: src/interactives/number-generator/index.astro
+msgid "Credit Card"
+msgstr ""
+
+#: src/interactives/number-generator/index.astro
+msgid "Trains"
+msgstr ""
+
+#: src/interactives/number-generator/index.astro
+msgid "Tax ID Number"
+msgstr ""
+
+#: src/interactives/number-generator/index.astro
+msgid "Passport Dates"
+msgstr ""
+
+#: src/interactives/number-generator/index.astro
+#: src/interactives/rsa-key-generator/index.astro
+msgid "Generate"
+msgstr ""
+
+#: src/interactives/number-generator/index.astro
+msgid "The following codes are a combination of valid and invalid codes"
+msgstr ""
+
+#: src/interactives/number-generator/index.astro
+msgid "Codes are generated with no dashes/spaces/etc"
+msgstr ""
+
+#: src/interactives/number-memory/index.astro
+msgid "Number"
+msgstr ""
+
+#: src/interactives/number-memory/index.astro
+#: src/interactives/trainsylvania/index.astro
+msgid "Start over"
+msgstr ""
+
+#: src/interactives/off-by-one/index.astro
+msgid "Clear form"
+msgstr ""
+
+#: src/interactives/off-by-one/index.astro
+msgid "Submit now"
+msgstr ""
+
+#: src/interactives/packet-attack-level-creator/index.astro
+msgid "Message:"
+msgstr ""
+
+#: src/interactives/packet-attack-level-creator/index.astro
+msgid "The message to be sent"
+msgstr ""
+
+#: src/interactives/packet-attack-level-creator/index.astro
+msgid "Delays:"
+msgstr ""
+
+#: src/interactives/packet-attack-level-creator/index.astro
+msgid "The number of delay uses"
+msgstr ""
+
+#: src/interactives/packet-attack-level-creator/index.astro
+msgid "Corrupts:"
+msgstr ""
+
+#: src/interactives/packet-attack-level-creator/index.astro
+msgid "The number of corrupt uses"
+msgstr ""
+
+#: src/interactives/packet-attack-level-creator/index.astro
+msgid "Kills:"
+msgstr ""
+
+#: src/interactives/packet-attack-level-creator/index.astro
+msgid "The number of kill uses"
+msgstr ""
+
+#: src/interactives/packet-attack-level-creator/index.astro
+msgid "Shields:"
+msgstr ""
+
+#: src/interactives/packet-attack-level-creator/index.astro
+msgid "TRUE"
+msgstr ""
+
+#: src/interactives/packet-attack-level-creator/index.astro
+msgid "FALSE"
+msgstr ""
+
+#: src/interactives/packet-attack-level-creator/index.astro
+msgid "Shields protect packets from corruption"
+msgstr ""
+
+#: src/interactives/packet-attack-level-creator/index.astro
+msgid "Numbers:"
+msgstr ""
+
+#: src/interactives/packet-attack-level-creator/index.astro
+msgid "Numbers protect packet order"
+msgstr ""
+
+#: src/interactives/packet-attack-level-creator/index.astro
+msgid "Replies:"
+msgstr ""
+
+#: src/interactives/packet-attack-level-creator/index.astro
+msgid "Replies tell the sender about packet status'"
+msgstr ""
+
+#: src/interactives/packet-attack-level-creator/index.astro
+msgid "Timeouts:"
+msgstr ""
+
+#: src/interactives/packet-attack-level-creator/index.astro
+msgid "A packet will be resent if it doesn't get a reply in time"
+msgstr ""
+
+#: src/interactives/packet-attack-level-creator/index.astro
+msgid "CREATE LEVEL"
+msgstr ""
+
+#: src/interactives/packet-attack/index.astro
+msgid "Sorry, this interactive is only available on screens larger than 820x550px<br>If you are using a tablet, this may be achieved by holding it in landscape."
+msgstr ""
+
+#: src/interactives/packet-attack/index.astro
+msgid "PACKET ATTACK"
+msgstr ""
+
+#: src/interactives/packet-attack/index.astro
+msgid "Information"
+msgstr ""
+
+#: src/interactives/packet-attack/index.astro
+msgid "Welcome to Packet Attack.<br>\n        In this game, your job is to attack the packet creatures and stop messages being delivered.<br>\n        You pass a level if the received message is any different from the one sent.<br>\n        While a creature is in the Danger Zone (indicated by the yellow and grey area) you may attack by clicking the command buttons.<br>\n        Good luck!"
+msgstr ""
+
+#: src/interactives/packet-attack/index.astro
+msgid "START"
+msgstr ""
+
+#: src/interactives/parity/index.astro
+msgid "Parity Trick"
+msgstr ""
+
+#: src/interactives/parity/index.astro
+msgid "The grid is considered valid if each row and column has an even number of black squares."
+msgstr ""
+
+#: src/interactives/parity/index.astro
+#: src/interactives/run-length-encoding/index.astro
+msgid "Grid Size:"
+msgstr ""
+
+#: src/interactives/parity/index.astro
+msgid "Click the parity bits in the last row and column to set them correctly. Click the 'Flip a bit' button when you are done."
+msgstr ""
+
+#: src/interactives/parity/index.astro
+msgid "Flip a bit"
+msgstr ""
+
+#: src/interactives/parity/index.astro
+msgid "A bit has changed! Click on the single bit that has changed."
+msgstr ""
+
+#: src/interactives/parity/index.astro
+msgid "Check parity"
+msgstr ""
+
+#: src/interactives/parity/index.astro
+msgid "Add random data"
+msgstr ""
+
+#: src/interactives/parity/index.astro
+msgid "Clear all"
+msgstr ""
+
+#: src/interactives/parity/index.astro
+msgid "Start Over"
+msgstr ""
+
+#: src/interactives/parity/index.astro
+msgid "<strong>Confusation</strong><br>Please wait"
+msgstr ""
+
+#: src/interactives/password-guesser/index.astro
+msgid "Database:"
+msgstr ""
+
+#: src/interactives/password-guesser/index.astro
+#: src/interactives/system-layers/index.astro
+msgid "User"
+msgstr ""
+
+#: src/interactives/password-guesser/index.astro
+msgid "Salt"
+msgstr ""
+
+#: src/interactives/password-guesser/index.astro
+msgid "Password Hash"
+msgstr ""
+
+#: src/interactives/password-guesser/index.astro
+msgid "Guesser:"
+msgstr ""
+
+#: src/interactives/password-guesser/index.astro
+msgid "Password:"
+msgstr ""
+
+#: src/interactives/password-guesser/index.astro
+msgid "<strong>Warning:</strong> Do not enter any real password into this interactive."
+msgstr ""
+
+#: src/interactives/password-guesser/index.astro
+msgid "Salt:"
+msgstr ""
+
+#: src/interactives/password-guesser/index.astro
+msgid "Calculate Hash"
+msgstr ""
+
+#: src/interactives/password-guesser/index.astro
+msgid "Whitespace is removed automatically"
+msgstr ""
+
+#: src/interactives/password-guesser/index.astro
+msgid "Clues"
+msgstr ""
+
+#: src/interactives/password-guesser/index.astro
+msgid "The first few passwords are in your language (we hope the translations are accurate!):"
+msgstr ""
+
+#: src/interactives/password-guesser/index.astro
+msgid "Alice, Bob, Casey and Dave all chose their favourite school subjects as passwords."
+msgstr ""
+
+#: src/interactives/password-guesser/index.astro
+msgid "The remaining passwords are all in English, if applicable.\n          These next few are all simple words, some of which you might find in a dictionary or <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://en.wikipedia.org/wiki/List_of_the_most_common_passwords\">list of the most common passwords</a>:"
+msgstr ""
+
+#: src/interactives/password-guesser/index.astro
+msgid "Evelyn and Frank both chose really simple passwords.\n              Without realising, they both chose the same one!"
+msgstr ""
+
+#: src/interactives/password-guesser/index.astro
+msgid "Grant looked down at his keyboard and picked the first thing he saw."
+msgstr ""
+
+#: src/interactives/password-guesser/index.astro
+msgid "Hannah and Isabelle set up the database and chose basic passwords based on their roles; user and administrator."
+msgstr ""
+
+#: src/interactives/password-guesser/index.astro
+msgid "The next few passwords are quite a bit more difficult!\n          All are 8 characters, and have at least one lower case letter, upper case letter, and digit.\n          Some also have a number of symbols:"
+msgstr ""
+
+#: src/interactives/password-guesser/index.astro
+msgid "Jack chose one of the most simple and popular passwords ever so he could remember it, but swapped a few characters to make it harder.\n              Jack chose three digits and/or symbols as replacements that look a lot like the original letters &ndash; you can still read his password as an English word."
+msgstr ""
+
+#: src/interactives/password-guesser/index.astro
+msgid "Kate chose her least favourite type of schoolwork but also made sure to use two upper case letters and two numbers.\n              Again, you can still read it as if it were a full word."
+msgstr ""
+
+#: src/interactives/password-guesser/index.astro
+msgid "Liam is a businessman who enjoys a strong drink to wake up in the morning and really likes hexadecimal."
+msgstr ""
+
+#: src/interactives/password-guesser/index.astro
+msgid "Michaela used her name, \"Michaela\", but replaced four letters with two symbols and two digits.\n              She chose the replacements logically but not necessarily for their appearance."
+msgstr ""
+
+#: src/interactives/password-guesser/index.astro
+msgid "Nat chose the three letters of her name, \"NAT\", then five random characters on her keyboard; two numbers, two letters and a symbol.\n              These additions were truly random, you'll have a tough time getting this one!"
+msgstr ""
+
+#: src/interactives/password-guesser/index.astro
+msgid "These passwords are all weak compared to what you should use in practice and can be guessed relatively quickly with the aid of a computer."
+msgstr ""
+
+#: src/interactives/password-strength-brute/index.astro
+msgid "Brute Force Password Cracking Estimate"
+msgstr ""
+
+#: src/interactives/password-strength-brute/index.astro
+#: src/interactives/password-strength-dict/index.astro
+msgid "Please do not enter real passwords into this activity."
+msgstr ""
+
+#: src/interactives/password-strength-brute/index.astro
+#: src/interactives/password-strength-dict/index.astro
+msgid "Password"
+msgstr ""
+
+#: src/interactives/password-strength-brute/index.astro
+#: src/interactives/password-strength-dict/index.astro
+msgid "Get Cracking"
+msgstr ""
+
+#: src/interactives/password-strength-brute/index.astro
+msgid "Halve Power"
+msgstr ""
+
+#: src/interactives/password-strength-brute/index.astro
+msgid "Double Power"
+msgstr ""
+
+#: src/interactives/password-strength-brute/index.astro
+msgid "<b>Max Time to Crack:</b>"
+msgstr ""
+
+#: src/interactives/password-strength-brute/index.astro
+#: src/interactives/password-strength-dict/index.astro
+msgid "Nothing Entered"
+msgstr ""
+
+#: src/interactives/password-strength-brute/index.astro
+msgid "\n\t\t\t\tThis shows how long a brute force attack, trying every possible combination, would take to crack your password.\n\t\t\t\tIt estimates the time based on how long your password is, and what sort of characters are in it.\n\t\t\t\tNote that brute force attacks are not the most common password attack vector.\n\t\t\t\t"
+msgstr ""
+
+#: src/interactives/password-strength-dict/index.astro
+msgid "Dictionary Attack Password Cracking Estimate"
+msgstr ""
+
+#: src/interactives/password-strength-dict/index.astro
+msgid "<b>Status:</b>"
+msgstr ""
+
+#: src/interactives/password-strength-dict/index.astro
+msgid "This shows how long a dictionary attack would take to crack your password!"
+msgstr ""
+
+#: src/interactives/password-strength-dict/index.astro
+msgid "\n\t\t\t\tIt compares your password to a dictionary of common passwords. If there is a match, your password will be cracked!\n\t\t\t\tThe dictionary we use only contains 318,971 different passwords, so don't be too confident if what you enter doesn't get cracked.\n\t\t\t\t"
+msgstr ""
+
+#: src/interactives/payment-interface/index.astro
+msgid "Payment Amount"
+msgstr ""
+
+#: src/interactives/payment-interface/index.astro
+msgid "How much to pay?"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+msgid "Short term memory picture game"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+msgid "What items can you remember in 30 seconds? Don't write anything down!<br>When you are ready, click the button below to display the items!"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+msgid "Ready"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+msgid "Time left: <b><span id=\"time-left\">30</span> seconds</b>"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+msgid "Congratulations, you remembered all of the items!"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+msgid "You remembered <span id=\"num-correct\">0</span> out of 16 items! Here's what you missed:"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+msgid "You thought you saw the following items when they were never shown!"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+msgid "What items do you remember?"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+msgid "Backpack"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+msgid "Banana"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+msgid "Bike"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+msgid "Book"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+msgid "Cactus"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+msgid "Camera"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+msgid "Chair"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+msgid "Mug"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+msgid "Duck"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+msgid "Envelope"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+msgid "Football"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+msgid "Forklift"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+msgid "Glasses"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+msgid "Guitar"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+msgid "Scissors"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+msgid "Sheep"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+msgid "Sock"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+#: src/interactives/scene-editor/index.astro
+msgid "Teapot"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+msgid "T-Shirt"
+msgstr ""
+
+#: src/interactives/picture-memory/index.astro
+msgid "Toothbrush"
+msgstr ""
+
+#: src/interactives/pixel-viewer/index.astro
+msgid "Zoom In"
+msgstr ""
+
+#: src/interactives/pixel-viewer/index.astro
+msgid "Zoom Out"
+msgstr ""
+
+#: src/interactives/pixel-viewer/index.astro
+msgid "Toggle Menu"
+msgstr ""
+
+#: src/interactives/pixel-viewer/index.astro
+msgid "Original image"
+msgstr ""
+
+#: src/interactives/pixel-viewer/index.astro
+msgid "Pixel Viewer Interactive"
+msgstr ""
+
+#: src/interactives/pixel-viewer/index.astro
+msgid "This interactive allows you to see the pixels of an image, and details about those pixels. <strong>Click Zoom\n                        In</strong> to see details about individual pixels."
+msgstr ""
+
+#: src/interactives/pixel-viewer/index.astro
+msgid "This interactive works best on a desktop browser, due to the heavy performance load."
+msgstr ""
+
+#: src/interactives/pixel-viewer/index.astro
+msgid "Options"
+msgstr ""
+
+#: src/interactives/pixel-viewer/index.astro
+msgid "Show pixel background"
+msgstr ""
+
+#: src/interactives/pixel-viewer/index.astro
+msgid "Colour code: "
+msgstr ""
+
+#: src/interactives/pixel-viewer/index.astro
+msgid "Decimal (separate RGB)"
+msgstr ""
+
+#: src/interactives/pixel-viewer/index.astro
+msgid "Hexadecimal (separate RGB)"
+msgstr ""
+
+#: src/interactives/pixel-viewer/index.astro
+msgid "Hexadecimal (web colour)"
+msgstr ""
+
+#: src/interactives/pixel-viewer/index.astro
+msgid "Brightness (average)"
+msgstr ""
+
+#: src/interactives/pixel-viewer/index.astro
+msgid "Binary (seperate RGB)"
+msgstr ""
+
+#: src/interactives/pixel-viewer/index.astro
+msgid "Reload with a different configuration"
+msgstr ""
+
+#: src/interactives/pixel-viewer/index.astro
+msgid "Default"
+msgstr ""
+
+#: src/interactives/pixel-viewer/index.astro
+msgid "Colour Threshold"
+msgstr ""
+
+#: src/interactives/pixel-viewer/index.astro
+msgid "Greyscale Threshold"
+msgstr ""
+
+#: src/interactives/pixel-viewer/index.astro
+msgid "Blur"
+msgstr ""
+
+#: src/interactives/pixel-viewer/index.astro
+msgid "Edge Detection"
+msgstr ""
+
+#: src/interactives/pixel-viewer/index.astro
+msgid "Upload your own image"
+msgstr ""
+
+#: src/interactives/pixel-viewer/index.astro
+msgid "Either drag and drop an image onto this page, or click the button below to load your own image into\n                    the interactive. The image will be resized for performance."
+msgstr ""
+
+#: src/interactives/pixel-viewer/index.astro
+msgid "You can save an image of this interactive by right clicking on the zoomed image and clicking \"Save\n                    image as...\" (Chrome/Firefox)."
+msgstr ""
+
+#: src/interactives/pixel-viewer/index.astro
+msgid "Copyright information"
+msgstr ""
+
+#: src/interactives/product-code-check-digit-calculation/index.astro
+msgid "Product Code Check Digit Calculation"
+msgstr ""
+
+#: src/interactives/product-code-check-digit-calculation/index.astro
+msgid "This interactive may not fit on your screen, we recommend using it on a large screen or device."
+msgstr ""
+
+#: src/interactives/product-code-check-digit-calculation/index.astro
+msgid "Select the type of product code you are calculating the check digit for:"
+msgstr ""
+
+#: src/interactives/python-interpreter/index.astro
+msgid "Program"
+msgstr ""
+
+#: src/interactives/python-interpreter/index.astro
+msgid "Run program"
+msgstr ""
+
+#: src/interactives/python-interpreter/index.astro
+msgid "Output"
+msgstr ""
+
+#: src/interactives/python-syntax-error/index.astro
+msgid "SyntaxError: invalid syntax"
+msgstr ""
+
+#: src/interactives/qr-code-generator/index.astro
+msgid "Highlight changed bits"
+msgstr ""
+
+#: src/interactives/regular-expression-filter/index.astro
+msgid "Regular Expression Filter"
+msgstr ""
+
+#: src/interactives/regular-expression-filter/index.astro
+msgid "Load word file (2.8MB)"
+msgstr ""
+
+#: src/interactives/regular-expression-filter/index.astro
+msgid "Load more"
+msgstr ""
+
+#: src/interactives/regular-expression-filter/index.astro
+msgid "Loading word file..."
+msgstr ""
+
+#: src/interactives/regular-expression-filter/index.astro
+msgid "Regular Expression"
+msgstr ""
+
+#: src/interactives/regular-expression-filter/index.astro
+msgid "Filter words"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "Regular Expression Search"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "Enter a regular expression below to highlight words in the box."
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "You can edit the text below to use your own text to search."
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "\nThe fat cat sat on the mat.\nThe vindication was catastrophic.\nThe bilocation of the cataract required certification.\nThe 42 buffalo baffled them with a pfffffffft sound.\nPennsylvania 6-5000.\nAssorted exhalations: pfft pffft pft.\nWas that a match or was it not?"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "Quick Reference Guide"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "Expression"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "Description"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "Zero or one of a"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "Zero or more of a"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "One or more of a"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "Exactly 3 of a"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "3 or more of a"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "Between 3 and 6 of a"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "Any single character except: a, b, or c"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "Any single character in the range a-z"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "Any single character in the range a-z or A-Z"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "Start of line"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "End of line"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "Start of string"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "End of string"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "Any single character"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "Any whitespace character"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "Any non-whitespace character"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "Any digit"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "Any non-digit"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "Any word character (letter, number, underscore)"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "Any non-word character"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "Any word boundary"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "Capture everything enclosed"
+msgstr ""
+
+#: src/interactives/regular-expression-search/index.astro
+msgid "a or b"
+msgstr ""
+
+#: src/interactives/remote-complicated/index.astro
+#: src/interactives/remote-modified/index.astro
+#: src/interactives/remote-simple/index.astro
+msgid "Power"
+msgstr ""
+
+#: src/interactives/remote-complicated/index.astro
+msgid "INPUT"
+msgstr ""
+
+#: src/interactives/remote-complicated/index.astro
+msgid "GUIDE"
+msgstr ""
+
+#: src/interactives/remote-complicated/index.astro
+msgid "STATUS"
+msgstr ""
+
+#: src/interactives/remote-complicated/index.astro
+#: src/interactives/remote-modified/index.astro
+msgid "CH"
+msgstr ""
+
+#: src/interactives/remote-complicated/index.astro
+#: src/interactives/remote-modified/index.astro
+msgid "VOL"
+msgstr ""
+
+#: src/interactives/remote-complicated/index.astro
+#: src/interactives/remote-simple/index.astro
+msgid "MENU"
+msgstr ""
+
+#: src/interactives/remote-complicated/index.astro
+msgid "OPTION"
+msgstr ""
+
+#: src/interactives/remote-complicated/index.astro
+msgid "EXIT"
+msgstr ""
+
+#: src/interactives/remote-complicated/index.astro
+msgid "DIRECT NAVIGATOR"
+msgstr ""
+
+#: src/interactives/rgb-mixer/index.astro
+msgid "Pixelmania"
+msgstr ""
+
+#: src/interactives/rgb-mixer/index.astro
+msgid "RGB Colour Mixer - Used by Screens"
+msgstr ""
+
+#: src/interactives/rgb-mixer/index.astro
+msgid "Currently set to"
+msgstr ""
+
+#: src/interactives/rsa-decryption/index.astro
+msgid "RSA Decryption"
+msgstr ""
+
+#: src/interactives/rsa-decryption/index.astro
+#: src/interactives/rsa-encryption/index.astro
+msgid "Mode:"
+msgstr ""
+
+#: src/interactives/rsa-decryption/index.astro
+msgid "Public key decryption"
+msgstr ""
+
+#: src/interactives/rsa-decryption/index.astro
+msgid "Private key decryption"
+msgstr ""
+
+#: src/interactives/rsa-decryption/index.astro
+#: src/interactives/rsa-encryption/index.astro
+msgid "Key Format Scheme:"
+msgstr ""
+
+#: src/interactives/rsa-decryption/index.astro
+#: src/interactives/rsa-encryption/index.astro
+msgid "PKCS"
+msgstr ""
+
+#: src/interactives/rsa-decryption/index.astro
+#: src/interactives/rsa-encryption/index.astro
+msgid "Components"
+msgstr ""
+
+#: src/interactives/rsa-decryption/index.astro
+msgid "<strong>Warning:</strong> Do not trust this interactive for any real decryption purposes."
+msgstr ""
+
+#: src/interactives/rsa-decryption/index.astro
+#: src/interactives/rsa-encryption/index.astro
+msgid "Key:"
+msgstr ""
+
+#: src/interactives/rsa-decryption/index.astro
+#: src/interactives/rsa-encryption/index.astro
+msgid "Paste your key into this box or enter the components individually"
+msgstr ""
+
+#: src/interactives/rsa-decryption/index.astro
+#: src/interactives/rsa-encryption/index.astro
+msgid "Encrypted Message:"
+msgstr ""
+
+#: src/interactives/rsa-decryption/index.astro
+msgid "Decrypted Message:"
+msgstr ""
+
+#: src/interactives/rsa-encryption/index.astro
+msgid "RSA Encryption"
+msgstr ""
+
+#: src/interactives/rsa-encryption/index.astro
+msgid "Public key encryption"
+msgstr ""
+
+#: src/interactives/rsa-encryption/index.astro
+msgid "Private key encryption"
+msgstr ""
+
+#: src/interactives/rsa-encryption/index.astro
+msgid "Padding:"
+msgstr ""
+
+#: src/interactives/rsa-encryption/index.astro
+msgid "Padding"
+msgstr ""
+
+#: src/interactives/rsa-encryption/index.astro
+msgid "No padding"
+msgstr ""
+
+#: src/interactives/rsa-encryption/index.astro
+msgid "<strong>Warning:</strong> Do not trust this interactive for any real encryption purposes."
+msgstr ""
+
+#: src/interactives/rsa-encryption/index.astro
+msgid "Plain Message:"
+msgstr ""
+
+#: src/interactives/rsa-encryption/index.astro
+msgid "Copy Encrypted Message"
+msgstr ""
+
+#: src/interactives/rsa-key-generator/index.astro
+msgid "RSA Key Generator"
+msgstr ""
+
+#: src/interactives/rsa-key-generator/index.astro
+msgid "Key Size"
+msgstr ""
+
+#: src/interactives/rsa-key-generator/index.astro
+msgid "Format Scheme"
+msgstr ""
+
+#: src/interactives/rsa-key-generator/index.astro
+msgid "256 bits"
+msgstr ""
+
+#: src/interactives/rsa-key-generator/index.astro
+msgid "512 bits"
+msgstr ""
+
+#: src/interactives/rsa-key-generator/index.astro
+msgid "1024 bits"
+msgstr ""
+
+#: src/interactives/rsa-key-generator/index.astro
+msgid "2048 bits"
+msgstr ""
+
+#: src/interactives/rsa-key-generator/index.astro
+msgid "PKCS #1 (base64)"
+msgstr ""
+
+#: src/interactives/rsa-key-generator/index.astro
+msgid "PKCS #8 (base64)"
+msgstr ""
+
+#: src/interactives/rsa-key-generator/index.astro
+msgid "Components (base16)"
+msgstr ""
+
+#: src/interactives/rsa-key-generator/index.astro
+msgid "<strong>Warning:</strong> Keys larger than 512 bits may take longer than a second to create."
+msgstr ""
+
+#: src/interactives/rsa-key-generator/index.astro
+msgid "Public Key:"
+msgstr ""
+
+#: src/interactives/rsa-key-generator/index.astro
+msgid "Copy Public Key"
+msgstr ""
+
+#: src/interactives/rsa-key-generator/index.astro
+msgid "Private Key:"
+msgstr ""
+
+#: src/interactives/rsa-key-generator/index.astro
+msgid "Copy Private Key"
+msgstr ""
+
+#: src/interactives/run-length-encoding/index.astro
+msgid "Run Length Encoding"
+msgstr ""
+
+#: src/interactives/run-length-encoding/index.astro
+msgid "Number of bits for grid: <span id=\"bit-count\"></span>"
+msgstr ""
+
+#: src/interactives/run-length-encoding/index.astro
+msgid "Number of characters for encoding: <span id=\"char-count\"></span>"
+msgstr ""
+
+#: src/interactives/run-length-encoding/index.astro
+msgid "Run length encoding"
+msgstr ""
+
+#: src/interactives/run-length-encoding/index.astro
+msgid "Invert"
+msgstr ""
+
+#: src/interactives/run-length-encoding/index.astro
+msgid "Clear all black pixels"
+msgstr ""
+
+#: src/interactives/run-length-encoding/index.astro
+msgid "Created by Hannah Taylor - Adapted by Jack Morgan & Alasdair Smith"
+msgstr ""
+
+#: src/interactives/scene-editor/index.astro
+msgid "Target:"
+msgstr ""
+
+#: src/interactives/scene-editor/index.astro
+msgid "You can paste your code from Matrix Simplifier into any box!"
+msgstr ""
+
+#: src/interactives/scene-editor/index.astro
+msgid "Apply"
+msgstr ""
+
+#: src/interactives/scene-editor/index.astro
+msgid "Delete"
+msgstr ""
+
+#: src/interactives/scene-editor/index.astro
+msgid "New object:"
+msgstr ""
+
+#: src/interactives/scene-editor/index.astro
+msgid "Sphere"
+msgstr ""
+
+#: src/interactives/scene-editor/index.astro
+msgid "Cube"
+msgstr ""
+
+#: src/interactives/scene-editor/index.astro
+msgid "Cone"
+msgstr ""
+
+#: src/interactives/scene-editor/index.astro
+msgid "Name (optional)"
+msgstr ""
+
+#: src/interactives/scene-editor/index.astro
+msgid "Colour (Hexadecimal)"
+msgstr ""
+
+#: src/interactives/scene-editor/index.astro
+msgid "Leave blank for a random colour"
+msgstr ""
+
+#: src/interactives/scene-editor/index.astro
+msgid "Add object"
+msgstr ""
+
+#: src/interactives/scene-editor/index.astro
+msgid "Applied matrices:"
+msgstr ""
+
+#: src/interactives/searching-algorithms/index.astro
+msgid "Searching Algorithms"
+msgstr ""
+
+#: src/interactives/searching-algorithms/index.astro
+msgid "The boxes are in a <span id='order'></span> order. Out of <span id='num-boxes'></span> boxes, the number to find is <span id='target'>100</span>."
+msgstr ""
+
+#: src/interactives/searching-algorithms/index.astro
+msgid "You have <span id='num-guesses'></span> guesses to find it."
+msgstr ""
+
+#: src/interactives/searching-algorithms/index.astro
+msgid "You ran out of guesses!"
+msgstr ""
+
+#: src/interactives/searching-algorithms/index.astro
+msgid "You found it!"
+msgstr ""
+
+#: src/interactives/searching-algorithms/index.astro
+msgid "Restart Level"
+msgstr ""
+
+#: src/interactives/searching-algorithms/index.astro
+msgid "Restart From First Level"
+msgstr ""
+
+#: src/interactives/sha2/index.astro
+msgid "SHA2 Hashing"
+msgstr ""
+
+#: src/interactives/sha2/index.astro
+msgid "Text to convert"
+msgstr ""
+
+#: src/interactives/sha2/index.astro
+msgid "Hash"
+msgstr ""
+
+#: src/interactives/sha2/index.astro
+msgid "Hashed message will be shown here"
+msgstr ""
+
+#: src/interactives/shannon-experiment/index.astro
+msgid "Create your own experiment"
+msgstr ""
+
+#: src/interactives/shannon-experiment/index.astro
+msgid "Use this window to create a link to your own experiment."
+msgstr ""
+
+#: src/interactives/shannon-experiment/index.astro
+msgid "Enter each sentence on a new line."
+msgstr ""
+
+#: src/interactives/shannon-experiment/index.astro
+msgid "The interactive automatically adds any extra required characters."
+msgstr ""
+
+#: src/interactives/shannon-experiment/index.astro
+msgid "Show statistics"
+msgstr ""
+
+#: src/interactives/shannon-experiment/index.astro
+msgid "Open the statistics panel when loading the page."
+msgstr ""
+
+#: src/interactives/shannon-experiment/index.astro
+msgid "Hide builder"
+msgstr ""
+
+#: src/interactives/shannon-experiment/index.astro
+msgid "Hide the button for this builder window."
+msgstr ""
+
+#: src/interactives/shannon-experiment/index.astro
+msgid "Shannon's prediction and entropy of printed text experiment"
+msgstr ""
+
+#: src/interactives/sorting-algorithm-comparison/index.astro
+msgid "Click an image to play sorting animations"
+msgstr ""
+
+#: src/interactives/sorting-algorithm-comparison/index.astro
+msgid "Selection sort"
+msgstr ""
+
+#: src/interactives/sorting-algorithm-comparison/index.astro
+msgid "Quick sort"
+msgstr ""
+
+#: src/interactives/sorting-algorithm-comparison/index.astro
+msgid "Animations provided by David Martin from <a href=\"http://www.sorting-algorithms.com/\">www.sorting-algorithms.com"
+msgstr ""
+
+#: src/interactives/sorting-algorithms-configurator/index.astro
+msgid "Sorting Algorithms Configurator"
+msgstr ""
+
+#: src/interactives/sorting-algorithms-configurator/index.astro
+msgid "Choose how the data gets shuffled:"
+msgstr ""
+
+#: src/interactives/sorting-algorithms-configurator/index.astro
+msgid "Sorted"
+msgstr ""
+
+#: src/interactives/sorting-algorithms-configurator/index.astro
+msgid "Nearly sorted"
+msgstr ""
+
+#: src/interactives/sorting-algorithms-configurator/index.astro
+msgid "Reverse"
+msgstr ""
+
+#: src/interactives/sorting-algorithms-configurator/index.astro
+msgid "Reveal an icon that lets you view the box weights:"
+msgstr ""
+
+#: src/interactives/sorting-algorithms-configurator/index.astro
+msgid "Enable peek mode"
+msgstr ""
+
+#: src/interactives/sorting-algorithms-configurator/index.astro
+msgid "Open interactive"
+msgstr ""
+
+#: src/interactives/sorting-algorithms/index.astro
+msgid "Sorting Algorithms"
+msgstr ""
+
+#: src/interactives/sorting-algorithms/index.astro
+msgid "Box"
+msgstr ""
+
+#: src/interactives/sorting-algorithms/index.astro
+msgid "Scales"
+msgstr ""
+
+#: src/interactives/sorting-algorithms/index.astro
+msgid "Points to heavier box"
+msgstr ""
+
+#: src/interactives/sorting-algorithms/index.astro
+msgid "Lightest box"
+msgstr ""
+
+#: src/interactives/sorting-algorithms/index.astro
+msgid "Heaviest box"
+msgstr ""
+
+#: src/interactives/sorting-algorithms/index.astro
+msgid "Check Order"
+msgstr ""
+
+#: src/interactives/sorting-algorithms/index.astro
+msgid "Reshuffle weights"
+msgstr ""
+
+#: src/interactives/sorting-algorithms/index.astro
+msgid "Loading"
+msgstr ""
+
+#: src/interactives/system-layers/index.astro
+msgid "Your computer as a layered system"
+msgstr ""
+
+#: src/interactives/system-layers/index.astro
+msgid "Google Chrome"
+msgstr ""
+
+#: src/interactives/system-layers/index.astro
+msgid "Microsoft Word"
+msgstr ""
+
+#: src/interactives/system-layers/index.astro
+msgid "Safari"
+msgstr ""
+
+#: src/interactives/system-layers/index.astro
+msgid "Microsoft Edge"
+msgstr ""
+
+#: src/interactives/system-layers/index.astro
+msgid "Programs"
+msgstr ""
+
+#: src/interactives/system-layers/index.astro
+msgid "Windows 10"
+msgstr ""
+
+#: src/interactives/system-layers/index.astro
+msgid "Apple"
+msgstr ""
+
+#: src/interactives/system-layers/index.astro
+msgid "Linux"
+msgstr ""
+
+#: src/interactives/system-layers/index.astro
+msgid "Operating System"
+msgstr ""
+
+#: src/interactives/system-layers/index.astro
+msgid "CPU"
+msgstr ""
+
+#: src/interactives/system-layers/index.astro
+msgid "RAM"
+msgstr ""
+
+#: src/interactives/system-layers/index.astro
+msgid "Hard drive"
+msgstr ""
+
+#: src/interactives/system-layers/index.astro
+msgid "Hardware"
+msgstr ""
+
+#: src/interactives/tcp-segment/index.astro
+msgid "Address<br>to"
+msgstr ""
+
+#: src/interactives/tcp-segment/index.astro
+msgid "Address<br>from"
+msgstr ""
+
+#: src/interactives/tcp-segment/index.astro
+msgid "ACK<br>number<br>(if ack)"
+msgstr ""
+
+#: src/interactives/tcp-segment/index.astro
+msgid "Packet<br>number"
+msgstr ""
+
+#: src/interactives/tcp-segment/index.astro
+msgid "Flags"
+msgstr ""
+
+#: src/interactives/tcp-segment/index.astro
+msgid "and"
+msgstr ""
+
+#: src/interactives/tcp-segment/index.astro
+msgid "options"
+msgstr ""
+
+#: src/interactives/tcp-segment/index.astro
+msgid "Checksum"
+msgstr ""
+
+#: src/interactives/three-tier-website/index.astro
+msgid "Facebook as a three-tier system"
+msgstr ""
+
+#: src/interactives/three-tier-website/index.astro
+msgid "Presentation layer"
+msgstr ""
+
+#: src/interactives/three-tier-website/index.astro
+msgid "Algorithms for:<br>\n            &nbsp;- Finding friends<br>\n            &nbsp;- Home feed<br>\n            &nbsp;- Birthdays<br>\n            And many more"
+msgstr ""
+
+#: src/interactives/three-tier-website/index.astro
+msgid "Logic Layer"
+msgstr ""
+
+#: src/interactives/three-tier-website/index.astro
+msgid "Huge databases:<br>\n            &nbsp;- User Information<br>\n            &nbsp;- Encoded passwords<br>\n            &nbsp;- Photos<br>\n            &nbsp;- Messages<br>"
+msgstr ""
+
+#: src/interactives/three-tier-website/index.astro
+msgid "Data Layer"
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "Sorry, this interactive is only available on screens wider than 490px, and optimised for those wider than 610px."
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "trAIning ground"
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "In this game, take turns with the AI (Nathaniel) picking 1, 2, or 3 sticks.\n        Whoever picks the last stick wins!<br>\n        Watch how Nathaniel's picks change as it plays more games."
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "Sticks remaining:"
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "AI wins:"
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "Games played:"
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "Simulate"
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "Rematch"
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "Quit"
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "STOP"
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "Show game parameters"
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "Game parameters:"
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "Nathaniel starts (%):"
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "How likely is the AI to start each game?"
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "Number of sticks:"
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "How many sticks in the pile?"
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "AI sensitivity (%):"
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "How much to change after each game."
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "Number of simulations:"
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "Nathaniel can practice before we start."
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "Practice opponent:"
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "What is Nathaniel&#39;s opponent during simulations?"
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "Smartbot"
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "Randobot"
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "Nathaniel"
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "The smartbot has a probability table that favours \"correct\" choices.\n                      The fewer sticks that remain, the more likely it is to choose a number that prevents its opponent from winning."
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "The randobot has an equal probability of choosing any valid number of sticks.\n                      It cannot choose more sticks than there are remaining."
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "Both AI will use the same probability table to face eachother.\n                      Whether they win or lose, both will contribute to Nathaniel's neural network."
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "Quick simulations:"
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "Simulations will be hidden but much faster."
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "False"
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "True"
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "Stop simulating"
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "Quit current game to make changes"
+msgstr ""
+
+#: src/interactives/training-ground/index.astro
+msgid "Hide game parameters"
+msgstr ""
+
+#: src/interactives/trainsylvania-planner/index.astro
+msgid "Trainsylvania Planner"
+msgstr ""
+
+#: src/interactives/trainsylvania-planner/index.astro
+msgid "If you take the trains:"
+msgstr ""
+
+#: src/interactives/trainsylvania-planner/index.astro
+msgid "Enter sequence of A's and B's here"
+msgstr ""
+
+#: src/interactives/trainsylvania/index.astro
+msgid "Find your way to <strong>Harbour Station!</strong>"
+msgstr ""
+
+#: src/interactives/trainsylvania/index.astro
+msgid "You are currently at:"
+msgstr ""
+
+#: src/interactives/trainsylvania/index.astro
+msgid "Do you want to travel on:"
+msgstr ""
+
+#: src/interactives/trainsylvania/index.astro
+msgid "Train A"
+msgstr ""
+
+#: src/interactives/trainsylvania/index.astro
+msgid "Train B"
+msgstr ""
+
+#: src/interactives/trainsylvania/index.astro
+msgid "Congratulations! You made it!"
+msgstr ""
+
+#: src/interactives/trig-function-calculator/index.astro
+msgid "Trig Function Calculator"
+msgstr ""
+
+#: src/interactives/trig-function-calculator/index.astro
+msgid "Calculate the sine and cosine values of an angle given in degrees.<br>(Calculations give up to 9 decimal places)."
+msgstr ""
+
+#: src/interactives/trig-function-calculator/index.astro
+msgid "Invalid input!"
+msgstr ""
+
+#: src/interactives/udp-layers/index.astro
+msgid "UDP Packet Layers"
+msgstr ""
+
+#: src/interactives/udp-layers/index.astro
+msgid "Application"
+msgstr ""
+
+#: src/interactives/udp-layers/index.astro
+msgid "Transport"
+msgstr ""
+
+#: src/interactives/udp-layers/index.astro
+msgid "Internet"
+msgstr ""
+
+#: src/interactives/udp-layers/index.astro
+msgid "Link"
+msgstr ""
+
+#: src/interactives/udp-layers/index.astro
+msgid "Frame data"
+msgstr ""
+
+#: src/interactives/udp-layers/index.astro
+msgid "Packet data"
+msgstr ""
+
+#: src/interactives/udp-layers/index.astro
+msgid "UDP<br>header"
+msgstr ""
+
+#: src/interactives/udp-layers/index.astro
+msgid "UDP<br>data"
+msgstr ""
+
+#: src/interactives/udp-layers/index.astro
+msgid "Packet<br>header"
+msgstr ""
+
+#: src/interactives/udp-layers/index.astro
+msgid "Frame<br>header"
+msgstr ""
+
+#: src/interactives/udp-layers/index.astro
+msgid "Frame<br>footer"
+msgstr ""
+
+#: src/interactives/udp-layers/index.astro
+msgid "\n    Recreated from <a href=\"https://commons.wikimedia.org/wiki/File:UDP_encapsulation.svg\" target=\"_blank\">this image by Cburnett</a><br>\n    Licenced under the <a href=\"https://en.wikipedia.org/wiki/Creative_Commons\" target=\"_blank\">Creative Commons</a> <a href=\"https://creativecommons.org/licenses/by-sa/3.0/deed.en\" target=\"_blank\">Attribution-Share Alike 3.0 Unported</a> licence\n    "
+msgstr ""
+
+#: src/interactives/unexpected-error/index.astro
+msgid "Audio Player"
+msgstr ""
+
+#: src/interactives/unexpected-error/index.astro
+msgid "An error occurred while troubleshooting:"
+msgstr ""
+
+#: src/interactives/unexpected-error/index.astro
+msgid "An unexpected error has occurred. The troubleshooting wizard can't continue."
+msgstr ""
+
+#: src/interactives/unicode-binary/index.astro
+msgid "Unicode to Binary (UTF-<span id=\"interactive-unicode-binary-mode\">8</span>)"
+msgstr ""
+
+#: src/interactives/unicode-binary/index.astro
+#: src/interactives/unicode-chars/index.astro
+msgid "Character"
+msgstr ""
+
+#: src/interactives/unicode-chars/index.astro
+msgid "Unicode Characters"
+msgstr ""
+
+#: src/interactives/unicode-chars/index.astro
+msgid "Enter an integer"
+msgstr ""
+
+#: src/interactives/unicode-chars/index.astro
+msgid "No corresponding character"
+msgstr ""
+
+#: src/interactives/unicode-chars/index.astro
+msgid "Enter a character"
+msgstr ""
+
+#: src/interactives/unicode-length/index.astro
+msgid "Unicode Encoding Size"
+msgstr ""
+
+#: src/interactives/unicode-length/index.astro
+msgid "Enter text for length calculation:"
+msgstr ""
+
+#: src/interactives/unicode-length/index.astro
+msgid "Calculate Bit Lengths"
+msgstr ""
+
+#: src/interactives/unicode-length/index.astro
+msgid "Encoding lengths:"
+msgstr ""
+
+#: src/interactives/unicode-length/index.astro
+msgid "UTF-8:</b> <span id=\"interactive-unicode-length-utf8\">0 bits"
+msgstr ""
+
+#: src/interactives/unicode-length/index.astro
+msgid "UTF-16:</b> <span id=\"interactive-unicode-length-utf16\">0 bits"
+msgstr ""
+
+#: src/interactives/unicode-length/index.astro
+msgid "UTF-32:</b> <span id=\"interactive-unicode-length-utf32\">0 bits"
+msgstr ""
+
+#: src/interactives/viola-jones-face-detector/index.astro
+msgid "Viola-Jones Face Detection"
+msgstr ""
+
+#: src/interactives/viola-jones-face-detector/index.astro
+msgid "Click and drag the five Haar features on the left side of the image, onto the faces where they are valid."
+msgstr ""
+
+#: src/interactives/viola-jones-face-detector/index.astro
+msgid "White Square intensity:</strong> <span id=\"whiteValue\">0</span>"
+msgstr ""
+
+#: src/interactives/viola-jones-face-detector/index.astro
+msgid "Black Square intensity:</strong> <span id=\"blackValue\">0</span>"
+msgstr ""
+
+#: src/interactives/viola-jones-face-detector/index.astro
+msgid "Haar-like Features found:</strong> <span id=\"found\">0</span>/5"
+msgstr ""
+
+#: src/interactives/viola-jones-face-detector/index.astro
+msgid "Upload a custom image:"
+msgstr ""
+
+#: src/interactives/viola-jones-face-detector/index.astro
+msgid "After you have found the 5 Haar-like features, use the 'find faces' button below to run a basic version of the Viola-Jones algorithm."
+msgstr ""
+
+#: src/interactives/viola-jones-face-detector/index.astro
+msgid "Find faces"
+msgstr ""
+
+#: src/interactives/viola-jones-face-detector/index.astro
+msgid "Hide faces"
+msgstr ""
+
+#: src/interactives/viola-jones-face-detector/index.astro
+msgid "Haar feature"
+msgstr ""
+
+#: src/interactives/waterfall-process/index.astro
+msgid "The Waterfall process"
+msgstr ""
+
+#: src/interactives/waterfall-process/index.astro
+msgid "Usually not<br>allowed!"
+msgstr ""
+
+#: src/layouts/Page.astro
+#: src/pages/[locale]/appendices/sitemap.astro
+#: src/pages/[locale]/index.astro
+msgid "Computer Science Field Guide"
+msgstr ""
+
+#: src/layouts/Page.astro
+msgid "An online interactive resource for high school students learning about computer science"
+msgstr ""
+
+#: src/layouts/Page.astro
+#: src/pages/[locale]/appendices/index.astro
+#: src/pages/[locale]/appendices/sitemap.astro
+msgid "Appendices"
+msgstr ""
+
+#: src/lib/panels.ts
+msgid "Teacher Note"
+msgstr ""
+
+#: src/lib/panels.ts
+msgid "Additional Information"
+msgstr ""
+
+#: src/lib/panels.ts
+msgid "Curiosity"
+msgstr ""
+
+#: src/lib/panels.ts
+msgid "Challenge"
+msgstr ""
+
+#: src/lib/panels.ts
+msgid "Caution"
+msgstr ""
+
+#: src/lib/panels.ts
+msgid "Jargon Buster"
+msgstr ""
+
+#: src/lib/panels.ts
+msgid "Spoiler!"
+msgstr ""
+
+#: src/lib/panels.ts
+msgid "Project"
+msgstr ""
+
+#: src/lib/panels.ts
+msgid "Exercise"
+msgstr ""
+
+#: src/pages/[locale]/appendices/about.astro
+#: src/pages/[locale]/appendices/contributors.astro
+#: src/pages/[locale]/appendices/sitemap.astro
+#: src/pages/[locale]/chapters/glossary/index.astro
+#: src/pages/[locale]/interactives/index.astro
+msgid "Appendix"
+msgstr ""
+
+#: src/pages/[locale]/appendices/about.astro
+msgid "The Computer Science Field Guide is a free online resource for teaching Computer Science to students.\n    This guide was initially developed as an online interactive textbook to support the new achievement standards in Computer Science that were being rolled out in New Zealand (2011-2013), and is now being adapted for use all over the world.\n    The New Zealand project started in 2012, with the first materials released to the public in 2013."
+msgstr ""
+
+#: src/pages/[locale]/appendices/about.astro
+msgid "This guide is free for you to copy, share and even modify.\n    It will also be downloadable as a PDF file (although it's recommended to read through the website because you can watch the videos and use the interactive activities).\n    The source material (all raw text, images, videos and interactive programs) is <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/uccser/cs-field-guide\">available on GitHub</a>."
+msgstr ""
+
+#: src/pages/[locale]/appendices/about.astro
+msgid "This guide is licenced under a <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://creativecommons.org/licenses/by-sa/4.0/\">Creative Commons Attribution-ShareAlike licence</a>, which means that you are welcome to take copies and modify them.\n    If you do make improvements, we ask that you share those, and acknowledge this guide by linking back to our web site.\n    You can give away the guide (or any derivatives), use it for teaching, or use it for commerical purposes."
+msgstr ""
+
+#: src/pages/[locale]/appendices/about.astro
+msgid "The Computer Science Field Guide has been developed by the <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"http://www.cosc.canterbury.ac.nz/research/RG/CSE/\">University of Canterbury Computer Science Education Research Group</a>, and has been funded by various generous groups.\n    A list of supporters is available above the footer of this page, and we welcome donations to support further work on the guide.\n    You can contact us at <a href=\"mailto:csse-education-research@canterbury.ac.nz\">csse-education-research@canterbury.ac.nz</a>."
+msgstr ""
+
+#: src/pages/[locale]/appendices/about.astro
+msgid "If you are a teacher (or involved in education), you can join the <a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://groups.google.com/forum/?fromgroups#!forum/csfg-teachers\">CSFG teachers group</a> to receive updates.\n    You can access the teacher's version on the guide by using the link in the page footer."
+msgstr ""
+
+#: src/pages/[locale]/appendices/about.astro
+msgid "Press Contact Details"
+msgstr ""
+
+#: src/pages/[locale]/appendices/about.astro
+msgid "Project Lead"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+#: src/pages/[locale]/appendices/index.astro
+#: src/pages/[locale]/appendices/sitemap.astro
+msgid "Contributors"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "This project is the result of contributions from a large community of Computer Science education enthusiasts from all over the world."
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Project Leads"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "International Field Guide, co-founder"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Project Manager"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Mātanga"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Writers"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Formal Languages, Compression, Human Computer Interaction, and Coding Introduction"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "NCEA Assessment Guides, Programming Languages, Data Representation, Compression, Encryption, Error Control, Artificial Intelligence, and Complexity and Tractability"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Algorithms"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Network Communication Protocols"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Computer Vision"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Computer Vision (Depth)"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Computer Graphics"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Software Engineering"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Human Computer Interaction, Compression"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Software Development"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Technical Lead"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Interactive Development"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Editors"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Advisors"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Artificial Intelligence, Complexity and Tractability, Data Representation, Compression, Error Control, and Encryption"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Curriculum (NCEA)"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Curriculum (AP-CSP)"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Computer Graphics, Computer Vision"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Network Communication Protocols, Encryption"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Formal Languages"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Programming Languages"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Runestone Interactive"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Translators"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Translators are listed on our Crowdin page <a href=\"https://crowdin.com/project/cs-field-guide\">here"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Other"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Research"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Interactive games and related material"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Video production"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Formal languages material"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Illustrations"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Community Contributors"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "<strong>Note:</strong> If there is an error in the list, please raise an issue on the GitHub repository."
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Acknowledgements"
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "This project has grown out of a partnership for an international field guide to computing.\n    In the <a href=\"http://www.canterbury.ac.nz/\">University of Canterbury</a> CSSE department, it grew from the <a href=\"https://www.csunplugged.org\">Computer Science Unplugged project</a> and the New Zealand Computer Science resource guides.\n    At the Naval Postgraduate School in Monterey, California, it grew from a project called <a href=\"http://nps.edu/Cebrowski/FGSC.html\">A Field Guide to the Science of Computation</a> and the <a href=\"http://denninginstitute.com/pjd/GP/GP-site/welcome.html\">Great Principles of Computing project</a>, both led by Peter Denning."
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Funding for this online textbook has been provided by our sponsors listed at the end of this page.\n    In addition, countless hours of volunteer time have been contributed by those listed above.\n    Tim Bell prepared an initial draft of this material while visiting Huazhong University of Science and Technology, Wuhan, China, whom we thank for providing an excellent environment for writing\n    The project is based at the <a href=\"http://www.canterbury.ac.nz/\">University of Canterbury</a>, Christchurch, New Zealand; other authors are at <a href=\"http://www.victoria.ac.nz/\">Victoria University of Wellington</a>, New Zealand, and <a href=\"http://www.cam.ac.uk/\">Cambridge University</a>, UK."
+msgstr ""
+
+#: src/pages/[locale]/appendices/contributors.astro
+msgid "Partial funding for the US field guide project was provided by the US National Science Foundation under Grant No. 0938809."
+msgstr ""
+
+#: src/pages/[locale]/appendices/index.astro
+msgid "Documentation"
+msgstr ""
+
+#: src/pages/[locale]/appendices/index.astro
+#: src/pages/[locale]/appendices/sitemap.astro
+msgid "Changelog"
+msgstr ""
+
+#: src/pages/[locale]/appendices/index.astro
+#: src/pages/[locale]/appendices/sitemap.astro
+msgid "Sitemap"
+msgstr ""
+
+#: src/pages/[locale]/appendices/sitemap.astro
+msgid "All pages within the Computer Science Field Guide are listed here:"
+msgstr ""
+
+#: src/pages/[locale]/chapters/[chapter]/index.astro
+msgid "Introduction"
+msgstr ""
+
+#: src/pages/[locale]/chapters/[chapter]/index.astro
+msgid "Chapter sections"
+msgstr ""
+
+#: src/pages/[locale]/chapters/index.astro
+msgid "The following chapters cover key topics within Computer Science."
+msgstr ""
+
+#: src/pages/[locale]/curriculum-guides/[guide]/[section].astro
+msgid "Table of contents"
+msgstr ""
+
+#: src/pages/[locale]/curriculum-guides/index.astro
+msgid "We currently provide guides for using the Computer Science Field Guide in the following curricula.\n    We aim to provide guides for curricula all over the world, to aid educators and students on how to teach and learn Computer Science using the Computer Science Field Guide."
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "You can find more information about the Computer Science Field Guide on the about page."
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "View about page"
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "The Computer Science Field Guide has many chapters to inform you of the various areas of Computer Science."
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "View chapters"
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "We provide guides for using the Computer Science Field Guide in different curricula."
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "View curriculum guides"
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "We have many interactives throughout the website that teach many different computer science concepts."
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "View interactives"
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "Teacher's guide"
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "If you are an educator, we recommend reading the teacher version for extra information on how to use this guide for teaching."
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "This is the teacher's guide!"
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "The teacher version has extra information on how to use this guide for teaching."
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "Open source"
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "This project is completely open source and available on GitHub."
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "View on GitHub"
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "An online interactive resource for high school students learning about computer science."
+msgstr ""
+
+#: src/pages/[locale]/interactives/index.astro
+msgid "No interactives are available for this chapter."
+msgstr ""
