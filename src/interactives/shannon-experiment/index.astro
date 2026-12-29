@@ -1,0 +1,143 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading, Subheading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div
+  class="modal fade"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="modal-title"
+  aria-hidden="true"
+  id="shannon-builder"
+>
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <Subheading class="h5 modal-title">{_("Create your own experiment")}</Subheading>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>{_("Use this window to create a link to your own experiment.")}</p>
+
+        <div class="form-group">
+          <label for="builder-custom-sentences">Sentences</label>
+          <textarea class="form-control" id="builder-custom-sentences" rows="4"></textarea>
+          <small class="form-text text-muted">
+            {_("Enter each sentence on a new line.")}
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="builder-custom-language">Default sentence language</label>
+          <select class="form-control" id="builder-custom-language"></select>
+          <small class="form-text text-muted">
+            {_("The interactive automatically adds any extra required characters.")}
+          </small>
+        </div>
+
+        <div class="form-group">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" value="" id="builder-show-statistics" />
+            <label class="form-check-label" for="builder-show-statistics">
+              {_("Show statistics")}
+            </label>
+            <small class="form-text text-muted">
+              {_("Open the statistics panel when loading the page.")}
+            </small>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" value="" id="builder-hide-builder" />
+            <label class="form-check-label" for="builder-hide-builder">
+              {_("Hide builder")}
+            </label>
+            <small class="form-text text-muted">
+              {_("Hide the button for this builder window.")}
+            </small>
+          </div>
+        </div>
+      </div>
+      <div id="builder-generated-link-container" class="modal-footer">
+        <p><small>Click the link below to access your custom experiment:</small></p>
+        <a class="mt-2" target="_blank" id="builder-generated-link"></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="shannon-experiment" class="container">
+  <Heading class="h1 h2">
+    {_("Shannon's prediction and entropy of printed text experiment")}
+  </Heading>
+
+  <div id="shannon-language-picker">
+    <label for="shannon-language-select">Text language:</label>
+    <select name="shannon-language" id="shannon-language-select"></select>
+  </div>
+  <button id="new-sentence-button">New sentence</button>
+  <p id="shannon-language-description"></p>
+
+  <Subheading class="h2 h3">Available alphabet</Subheading>
+  <p>Click the character you expect to be next in the sentence.</p>
+  <p class="instruction-tip">
+    <strong>Tip:</strong> The <span class="space-character">␣</span> character is used to represent
+    the space character between words.
+  </p>
+  <div id="alphabet-buttons-container"></div>
+
+  <Subheading class="h2 h3">Sentence</Subheading>
+  <div id="sentence-container"></div>
+
+  <button
+    id="shannon-builder-button"
+    type="button"
+    data-toggle="modal"
+    data-target="#shannon-builder"
+  >
+    {_("Create your own experiment")}
+  </button>
+  <button id="toggle-statistics-button">
+    {_("Show statistics")}
+  </button>
+  <div id="statistics-container">
+    <Subheading class="h2 h3">Statistics</Subheading>
+    <p><em>Statistics are updated after each correctly guessed character.</em></p>
+    <div class="row">
+      <div class="col-12 col-xl-6">
+        <Subheading class="h3 text-center">Guesses for each character</Subheading>
+        <canvas id="statistics-guess-per-character-chart" width="500" height="200"></canvas>
+      </div>
+      <div class="col-12 col-xl-6">
+        <Subheading class="h3 text-center">Guess totals</Subheading>
+        <canvas id="statistics-guess-counts-chart" width="500" height="200"></canvas>
+        <p class="text-center my-3">
+          For example: You have guessed
+          <span id="statistics-guess-counts-chart-example-value">0 characters</span>
+          on the 1st time.
+        </p>
+      </div>
+    </div>
+    <div id="statistics-plaintext">
+      <strong>Total guesses:</strong>
+      <span id="statistic-total-guesses">?</span>
+      <br />
+      <strong>Approximate bound of bits per character:</strong>
+      <span id="statistic-bit-bounds">?</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "../support/bootstrap.js";
+  import "./shannon-experiment.js";
+</script>

@@ -1,0 +1,42 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container mb-3">
+  <Heading class="h3 text-center">{_("Unicode Encoding Size")}</Heading>
+  <div id="interactive-unicode-length" class="d-flex justify-content-center">
+    <div class="mr-5">
+      <p>{_("Enter text for length calculation:")}</p>
+      <textarea
+        aria-label={_("Enter text for length calculation:")}
+        id="interactive-unicode-length-text"
+        class="form-control mb-1"
+      ></textarea>
+      <button id="interactive-unicode-length-button" class="btn btn-primary">
+        {_("Calculate Bit Lengths")}
+      </button>
+    </div>
+    <div id="interactive-unicode-length-bit-lengths">
+      <p>{_("Encoding lengths:")}</p>
+      <p
+        set:html={`<b>${_('UTF-8:</b> <span id="interactive-unicode-length-utf8">0 bits')}</span>`}
+      />
+      <p
+        set:html={`<b>${_('UTF-16:</b> <span id="interactive-unicode-length-utf16">0 bits')}</span>`}
+      />
+      <p
+        set:html={`<b>${_('UTF-32:</b> <span id="interactive-unicode-length-utf32">0 bits')}</span>`}
+      />
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./unicode-length.js";
+</script>

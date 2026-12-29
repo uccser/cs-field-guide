@@ -1,0 +1,11 @@
+:where(.interactive[data-interactive="date-picker"]) {
+  #interactive-date-picker {
+    select {
+      width: auto !important;
+    }
+    #interactive-date-picker-feedback {
+      color: red;
+      font-weight: bold;
+    }
+  }
+}

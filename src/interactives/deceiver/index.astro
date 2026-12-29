@@ -1,0 +1,42 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale } = Astro.props;
+const _ = translator(locale);
+---
+
+<div id="interactive-deceiver">
+  <div id="interactive-deceiver-heading" class="h4 interactive-deceiver-text mb-3"></div>
+  <div id="interactive-deceiver-start-panel">
+    <button id="interactive-deceiver-start-button" class="btn btn-success btn-lg px-4">
+      {_("Start")}
+    </button>
+  </div>
+  <div id="interactive-deceiver-game-buttons" style="display: none">
+    <button
+      id="interactive-deceiver-button-left"
+      class="btn btn-primary btn-lg interactive-deceiver-button px-4"
+    >
+      {_("Even")}
+    </button>
+    <button
+      id="interactive-deceiver-button-right"
+      class="btn btn-primary btn-lg interactive-deceiver-button px-4"
+    >
+      {_("Odd")}
+    </button>
+  </div>
+  <div id="interactive-deceiver-feedback-container">
+    <div id="interactive-deceiver-feedback" class="interactive-deceiver-text"></div>
+  </div>
+  <div id="interactive-deceiver-timer">
+    <Fragment set:html={_('<span id="interactive-deceiver-seconds">15</span> seconds left')} />
+  </div>
+</div>
+
+<script>
+  import "./deceiver.js";
+</script>

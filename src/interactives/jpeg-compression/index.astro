@@ -1,0 +1,81 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading, Subheading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container p-3">
+  <div class="row left-align" id="images">
+    <div class="col-sm-12 col-md-12 col-lg-4" id="big-image">
+      <Heading class="h6">{_("Drag the square around the image:")}</Heading>
+      <canvas id="before-image-canvas" width="360" height="240"></canvas>
+      <canvas style="display: none" id="placeholder-canvas" width="8" height="8"></canvas>
+      <div class="draggable" id="little-drag-square"></div>
+    </div>
+    <div class="col-sm-12 col-md-12 col-lg-4" id="puzzle-stuff">
+      <Subheading class="h5">{_("Instructions")}</Subheading>
+      <p>{_("Adjust the numbers below the basis functions to make the image on the right.")}</p>
+      <p>
+        {_(
+          "The error value below shows how different the two images are. The goal is to make it equal zero.",
+        )}
+      </p>
+      <p><Fragment set:html={_('Error: <span id="mse">0</span>')} /></p>
+      <p id="level-specific">{_("Level 1 - the image can be made using just 1 basis function.")}</p>
+      <p>{_("Press the help button to have 1 basis function set to the correct value for you.")}</p>
+      <button class="btn jpeg-btn btn-success" id="helpButton">{_("Help Me")}</button>
+    </div>
+    <div class="col-sm-6 col-md-4 col-lg-3" id="before">
+      <Subheading class="h6">{_("Original Image Pixels")}</Subheading>
+      <canvas id="before-8-by-8" width="240" height="240"></canvas>
+      <table id="before-labels-8-by-8" style="width: 240px; height: 240px"></table>
+      <div class="switch" id="toggleNumberBefore">
+        <label
+          >{_("Display numbers:")}
+          <input id="toggleNumberBeforeCheckbox" type="checkbox" checked /><span
+            class="lever"
+          ></span
+        ></label>
+      </div>
+    </div>
+    <div class="col-sm-6 col-md-4 col-lg-3" id="after">
+      <Subheading class="h6">{_("Processed Image Pixels")}</Subheading>
+      <canvas id="after-8-by-8" width="240" height="240"></canvas>
+      <table id="after-labels-8-by-8" style="width: 240px; height: 240px"></table>
+      <div class="switch" id="toggleDifference">
+        <label
+          >{_("Difference Values:")} <input id="toggleDifferenceCheckbox" type="checkbox" /><span
+            class="lever"
+          ></span
+        ></label>
+      </div>
+    </div>
+    <div class="col-sm-12 col-md-12 col-lg-12" id="help">
+      <div id="puzzle-next-level">
+        <Subheading class="h5">{_("That's correct!")}</Subheading>
+        <button class="btn jpeg-btn btn-primary" id="nextLevelButton">{_("Next Level")}</button>
+      </div>
+    </div>
+    <div class="col-sm-12 col-md-12 col-lg-12" id="right-of-dct">
+      <button class="btn jpeg-btn btn-primary" id="quantisationButton">
+        {_("Apply Quantisation")}
+      </button>
+      <button class="btn jpeg-btn btn-primary" id="zeroButton">{_("Zero All")}</button>
+      <button class="btn jpeg-btn btn-primary" id="resetButton">{_("Reset to Original")}</button>
+    </div>
+    <div class="col-sm-12">
+      <div id="jpeg-compression">
+        <Subheading class="h5">{_("Basis functions")}</Subheading>
+        <table id="dct-table"></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./jpeg-compression.js";
+</script>

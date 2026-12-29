@@ -1,0 +1,205 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading, Subheading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container my-3">
+  <div class="row" id="rsa-encryption">
+    <div class="col s12">
+      <Heading class="h3">{_("RSA Encryption")}</Heading>
+
+      <div class="row mb-2 text-left">
+        <div class="col-12 col-md-4 mt-2">
+          <Subheading class="h5">{_("Mode:")}</Subheading>
+          <select
+            aria-label={_("Mode:")}
+            id="rsa-encryption-key-type"
+            class="browser-default form-control"
+          >
+            <option value="public" selected>{_("Public key encryption")}</option>
+            <option value="private">{_("Private key encryption")}</option>
+          </select>
+        </div>
+
+        <div class="col-12 col-md-4 mt-2">
+          <Subheading class="h5">{_("Key Format Scheme:")}</Subheading>
+          <select
+            aria-label={_("Key Format Scheme:")}
+            id="rsa-encryption-key-format"
+            class="browser-default form-control"
+          >
+            <option value="pkcs" selected>{_("PKCS")}</option>
+            <option value="components">{_("Components")}</option>
+          </select>
+        </div>
+
+        <div class="col-12 col-md-4 mt-2">
+          <Subheading class="h5">{_("Padding:")}</Subheading>
+          <select
+            aria-label={_("Padding:")}
+            id="rsa-encryption-key-padding"
+            class="browser-default form-control"
+          >
+            <option value="padding" selected>{_("Padding")}</option>
+            <option value="no-padding">{_("No padding")}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row text-left">
+        <div class="col-12">
+          <p class="text-muted">
+            <em
+              ><Fragment
+                set:html={_(
+                  "<strong>Warning:</strong> Do not trust this interactive for any real encryption purposes.",
+                )}
+            /></em>
+          </p>
+          <p id="rsa-encryption-autoswitch-text" class="text-danger"></p>
+        </div>
+      </div>
+
+      <div class="row mb-2 text-left">
+        <div class="col-12">
+          <Subheading class="h5">{_("Key:")}</Subheading>
+          <textarea
+            aria-label={_("Key:")}
+            id="rsa-encryption-key"
+            class="form-control"
+            rows="8"
+          ></textarea>
+          <div id="rsa-encryption-key-components" class="col-12 d-none">
+            <div class="col-12">
+              <textarea
+                id="rsa-encryption-components-box"
+                class="form-control"
+                rows="3"
+                placeholder={_("Paste your key into this box or enter the components individually")}
+              ></textarea>
+            </div>
+
+            <div id="rsa-encryption-public-key-components" class="col-12">
+              <form>
+                <div class="form-group">
+                  <label for="rsa-encryption-key-e">e:</label>
+                  <input
+                    id="rsa-encryption-key-e"
+                    type="text"
+                    class="form-control"
+                    placeholder="01 00 01"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="rsa-encryption-key-n">n:</label>
+                  <textarea
+                    id="rsa-encryption-key-n"
+                    class="form-control"
+                    rows="1"
+                    placeholder="01 23 45 67 89 AB CD EF"
+                  ></textarea>
+                </div>
+              </form>
+            </div>
+
+            <div id="rsa-encryption-private-key-components" class="col-12 d-none">
+              <form>
+                <div class="form-group">
+                  <label for="rsa-encryption-key-p">p:</label>
+                  <textarea
+                    id="rsa-encryption-key-p"
+                    class="form-control"
+                    rows="1"
+                    placeholder="01 23 45 67 89 AB CD EF"
+                  ></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="rsa-encryption-key-q">q:</label>
+                  <textarea
+                    id="rsa-encryption-key-q"
+                    class="form-control"
+                    rows="1"
+                    placeholder="01 23 45 67 89 AB CD EF"
+                  ></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="rsa-encryption-key-d">d:</label>
+                  <textarea
+                    id="rsa-encryption-key-d"
+                    class="form-control"
+                    rows="1"
+                    placeholder="01 23 45 67 89 AB CD EF"
+                  ></textarea>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mb-2 text-left">
+        <div class="col-12">
+          <Subheading class="h5">{_("Plain Message:")}</Subheading>
+          <textarea
+            aria-label={_("Plain Message:")}
+            id="rsa-encryption-plaintext"
+            class="form-control"
+            rows="4"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="row text-left">
+        <div class="col-12 my-2">
+          <button id="rsa-encryption-button" class="btn btn-primary">{_("Encrypt")}</button>
+          <p id="rsa-encryption-status-text"></p>
+        </div>
+      </div>
+
+      <div class="row mb-2 text-left">
+        <div class="col-12 col-md-6">
+          <Subheading class="h5">{_("Encrypted Message:")}</Subheading>
+        </div>
+        <div class="col-12 col-md-6 pb-1">
+          <button
+            id="rsa-encryption-copy-button"
+            class="btn btn-primary disabled"
+            type="button"
+            data-toggle="tooltip"
+            data-placement="bottom"
+            id="interactive-rsa-key-generator-copy-public"
+            title={_("Copy to clipboard")}
+            disabled="true"
+            aria-disabled="true"
+          >
+            {_("Copy Encrypted Message")}
+          </button>
+        </div>
+      </div>
+      <div class="row mb-2 text-left">
+        <div class="col-12">
+          <textarea
+            aria-label={_("Encrypted Message:")}
+            id="rsa-encryption-ciphertext"
+            class="form-control"
+            rows="4"
+            readonly
+          ></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "../support/bootstrap.js";
+  import "./rsa-encryption.js";
+</script>

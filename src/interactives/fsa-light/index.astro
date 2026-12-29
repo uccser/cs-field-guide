@@ -1,0 +1,44 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container">
+  <div id="interactive-fsa-light" data-iframe-height>
+    <div id="interactive-fsa-light-state-text" class="text-center">
+      <Fragment
+        set:html={_('Current state: <span id="interactive-fsa-light-current-state-text"></span>')}
+      />
+    </div>
+
+    <div id="interactive-fsa-light-images" class="text-center">
+      <img
+        alt={_("Light off")}
+        id="interactive-fsa-light-bulb-off"
+        src="/static/interactives/fsa-light/img/lightbulb-off.png"
+      />
+      <img
+        alt={_("Light on")}
+        id="interactive-fsa-light-bulb-on"
+        src="/static/interactives/fsa-light/img/lightbulb.png"
+      />
+    </div>
+
+    <div id="interactive-fsa-light-buttons" class="text-center"></div>
+
+    <div class="text-center">
+      <button id="interactive-fsa-light-reset" class="btn btn-danger">
+        {_("Reset to start state")}
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./fsa-light.js";
+</script>

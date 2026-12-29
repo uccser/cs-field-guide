@@ -1,0 +1,47 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container">
+  <div id="interactive-high-score-boxes">
+    <Heading class="h3 text-center">{_("High Score Boxes")}</Heading>
+    <p class="text-center">
+      {_(
+        "Clicking a box will reveal its number; your task is to find the highest number and enter it below.",
+      )}
+    </p>
+    <div id="boxes-container"></div>
+    <div class="col-12 text-center">
+      <div class="row justify-content-center">
+        <strong>{_("Highest number:")}</strong>
+      </div>
+      <div class="row justify-content-center">
+        <input
+          type="number"
+          id="interactive-high-score-boxes-input"
+          placeholder="Enter answer here..."
+          class="form-control col-4 my-2"
+        />
+      </div>
+      <div class="row justify-content-center">
+        <button id="submit-button" class="btn btn-primary mb-2">{_("Submit")}</button>
+      </div>
+      <div class="row justify-content-center">
+        <p id="completion-message"></p>
+      </div>
+      <div class="row justify-content-center">
+        <button id="restart-button" class="btn btn-danger">{_("Restart")}</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./high-score-boxes.js";
+</script>

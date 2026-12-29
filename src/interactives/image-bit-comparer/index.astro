@@ -1,0 +1,66 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading, Subheading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container">
+  <div class="row">
+    <div class="col s12">
+      <div id="interactive-image-bit-comparer">
+        <Heading class="h4 mt-4">{_("Image Bit Comparer")}</Heading>
+
+        <div class="row">
+          <div class="col s12 m4">
+            <Subheading class="h5">{_("Select Image")}</Subheading>
+            <select
+              aria-label={_("Select Image")}
+              id="interactive-image-bit-comparer-selected-image"
+              class="browser-default form-control"
+            ></select>
+          </div>
+          <div class="col s12 m4">
+            <Subheading class="h5">{_("Upload Image")}</Subheading>
+            <p>
+              {_(
+                "Either drag and drop or click the button below to load your own landscape image into the interactive.",
+              )}
+              <input
+                aria-label={_("Upload Image")}
+                id="image-input"
+                type="file"
+                name="image"
+                accept="image/*"
+              />
+            </p>
+          </div>
+          <div class="col s12 m4">
+            <Subheading class="h5">{_("Image Preview Size")}</Subheading>
+            <select
+              aria-label={_("Image Preview Size")}
+              id="interactive-image-bit-comparer-image-size"
+              class="browser-default form-control"
+            >
+              <option value="0.6">{_("Small")}</option>
+              <option value="1" selected="true">{_("Medium")}</option>
+              <option value="2.4">{_("Large (may take longer to load)")}</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="interactive-image-bit-comparer-canvas-parent-container"></div>
+
+        <!-- Source canvas for loading images, hidden from user -->
+        <canvas id="interactive-image-bit-comparer-source-canvas"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./image-bit-comparer.js";
+</script>

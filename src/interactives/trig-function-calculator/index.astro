@@ -1,0 +1,50 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container" id="trig-function-calculator">
+  <div class="trig-title">{_("Trig Function Calculator")}</div>
+  <p id="info">
+    <Fragment
+      set:html={_(
+        "Calculate the sine and cosine values of an angle given in degrees.<br>(Calculations give up to 9 decimal places).",
+      )}
+    />
+  </p>
+
+  <div id="input">
+    <div class="form-inline d-flex justify-content-center">
+      <div class="trig-variable mt-1 mr-1">X =</div>
+      <input aria-label="X" id="x" class="form-control mr-1" />
+      <button id="calculate" class="btn btn-primary">{_("Calculate")}</button>
+    </div>
+  </div>
+
+  <div id="error">
+    <p>{_("Invalid input!")}</p>
+  </div>
+
+  <div id="output" class="text-center">
+    <div class="trig-subtitle">{_("Result:")}</div>
+    <div id="result">
+      <div id="sin-output">
+        <p>sin(X) =</p>
+        <p id="sin-result"></p>
+      </div>
+      <div id="cos-output">
+        <p>cos(X) =</p>
+        <p id="cos-result"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./trig-function-calculator.js";
+</script>

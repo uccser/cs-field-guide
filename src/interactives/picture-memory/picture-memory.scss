@@ -1,0 +1,15 @@
+:where(.interactive[data-interactive="picture-memory"]) {
+  .stm-item {
+    > svg {
+      max-height: 120px;
+    }
+  }
+
+  #stm-instructions {
+    color: red;
+  }
+
+  #items-correct-text {
+    color: limegreen;
+  }
+}

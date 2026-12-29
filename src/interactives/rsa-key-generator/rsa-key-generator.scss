@@ -1,0 +1,20 @@
+:where(.interactive[data-interactive="rsa-key-generator"]) {
+  #interactive-rsa-key-generator button {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  #interactive-rsa-key-generator textarea {
+    min-height: initial;
+    font-family: monospace;
+    overflow: auto;
+  }
+
+  #interactive-rsa-key-generator select {
+    border-color: black;
+  }
+
+  #interactive-rsa-key-generator-generate {
+    height: 3rem;
+  }
+}

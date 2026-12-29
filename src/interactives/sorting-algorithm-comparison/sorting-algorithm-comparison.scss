@@ -1,0 +1,15 @@
+:where(.interactive[data-interactive="sorting-algorithm-comparison"]) {
+  img {
+    max-width: 100%;
+  }
+  .sorting-algorithm-comparison-preload {
+    display: none;
+  }
+  .sorting-algorithm-comparison-subtitle {
+    font-weight: bold;
+  }
+  #sorting-algorithm-comparison-credit {
+    font-size: 0.8rem;
+    color: grey;
+  }
+}

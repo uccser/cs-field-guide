@@ -1,0 +1,376 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+import { svg } from "../support/svg";
+
+type Props = InteractiveProps;
+
+const { locale, Heading, Subheading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container">
+  <Heading class="h3 text-center">{_("Matrix Simplifier")}</Heading>
+  <p class="text-center">
+    <Fragment
+      set:html={_(
+        "\n      This interactive combines multiple matrix transformations to just one matrix that can apply each transformation with one operation.<br>\n      Try dragging the matrices and vectors below to change their order. Does this affect the output?\n      ",
+      )}
+    />
+  </p>
+  <div class="row mb-5">
+    <div class="col-md-6 col-sm-12 text-center mb-3">
+      <Subheading class="h5">{_("Matrices")}</Subheading>
+      <div id="matrix-input-container" class="containers">
+        <div class="draggable content border rounded m-1 center-block">
+          <span role="img" class="close move-eqtn" aria-label="Move">
+            <Fragment set:html={svg("matrix-simplifier/icons8-drag-reorder")} />
+            <div class="handle cover"></div>
+          </span>
+          <button
+            id="close-matrix-0"
+            type="button"
+            class="close dismiss-eqtn invisible"
+            aria-label="Close"
+          >
+            <span aria-hidden="true">&times;</span>
+          </button>
+          <button
+            id="edit-matrix-0"
+            type="button"
+            class="close edit-eqtn invisible"
+            aria-label="Edit"
+            data-toggle="modal"
+            data-target="#matrix-modal"
+          >
+            <Fragment set:html={svg("matrix-simplifier/icons8-pencil")} />
+          </button>
+          <div id="matrix-0" class="matrix invisible" data-matrix-order="0">
+            \[ \begin{"{"}bmatrix{"}"} cos(45) & 0 & sin(45) \\ 0 & 1 & 0 \\ -sin(45) & 0 & cos(45)
+            \\ \end{"{"}bmatrix{"}"}
+            \]
+          </div>
+        </div>
+
+        <div class="draggable content border rounded m-1 center-block">
+          <span role="img" class="close move-eqtn" aria-label="Move">
+            <Fragment set:html={svg("matrix-simplifier/icons8-drag-reorder")} />
+            <div class="handle cover"></div>
+          </span>
+          <button
+            id="close-matrix-1"
+            type="button"
+            class="close dismiss-eqtn invisible"
+            aria-label="Close"
+          >
+            <span aria-hidden="true">&times;</span>
+          </button>
+          <button
+            id="edit-matrix-1"
+            type="button"
+            class="close edit-eqtn invisible"
+            aria-label="Edit"
+            data-toggle="modal"
+            data-target="#matrix-modal"
+          >
+            <Fragment set:html={svg("matrix-simplifier/icons8-pencil")} />
+          </button>
+          <div id="matrix-1" class="matrix invisible" data-matrix-order="1">
+            \[ \begin{"{"}bmatrix{"}"} 10 & 0 & 0 \\ 0 & 10 & 0 \\ 0 & 0 & 10 \\ \end{"{"}bmatrix{
+              "}"
+            }
+            \]
+          </div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between btn-container">
+        <button
+          id="add-matrix-btn"
+          type="button"
+          class="btn btn-primary d-none"
+          data-toggle="modal"
+          data-target="#matrix-modal"
+        >
+          {_("Add matrix")}
+        </button>
+        <button id="remove-all-matrices" type="button" class="btn btn-danger d-none">
+          {_("Remove all matrices")}
+        </button>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-sm-12 text-center mb-3">
+      <Subheading class="h5">{_("Vectors")}</Subheading>
+      <div id="vector-input-container" class="containers">
+        <div class="draggable content border rounded m-1 center-block">
+          <span role="img" class="close move-eqtn" aria-label="Move">
+            <Fragment set:html={svg("matrix-simplifier/icons8-drag-reorder")} />
+            <div class="handle cover"></div>
+          </span>
+          <button
+            id="close-vector-0"
+            type="button"
+            class="close dismiss-eqtn invisible"
+            aria-label="Close"
+          >
+            <span aria-hidden="true">&times;</span>
+          </button>
+          <button
+            id="edit-vector-0"
+            type="button"
+            class="close edit-eqtn invisible"
+            aria-label="Edit"
+            data-toggle="modal"
+            data-target="#vector-modal"
+          >
+            <Fragment set:html={svg("matrix-simplifier/icons8-pencil")} />
+          </button>
+          <div id="vector-0" class="vector invisible" data-vector-order="0">
+            \[ \begin{"{"}bmatrix{"}"} 10 \\ 0 \\ 0 \\ \end{"{"}bmatrix{"}"}
+            \]
+          </div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between btn-container">
+        <button
+          id="add-vector-btn"
+          type="button"
+          class="btn btn-primary d-none"
+          data-toggle="modal"
+          data-target="#vector-modal"
+        >
+          {_("Add vector")}
+        </button>
+        <button id="remove-all-vectors" type="button" class="btn btn-danger d-none">
+          {_("Remove all vectors")}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <Subheading class="h5 col-12 text-center">{_("Result")}</Subheading>
+  </div>
+
+  <div class="row justify-content-center mb-3">
+    <div id="output-container" class="col-12 text-center invisible">
+      <div class="result-step mb-3">
+        \[ \begin{"{"}bmatrix{"}"} x^\prime \\ y^\prime \\ z^\prime \\ \end{"{"}bmatrix{"}"}
+        \] =
+        <div id="matrix-output" class="d-inline"></div>
+        \[ \begin{"{"}bmatrix{"}"} x \\ y \\ z \\ \end{"{"}bmatrix{"}"}
+        \] +
+        <div id="vector-output" class="d-inline"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row justify-content-center mb-1">
+    <small class="text-muted text-center">{
+      _("For convenience this code can be pasted into the Scene Editor interactive.")
+    }</small>
+  </div>
+
+  <div class="row justify-content-center mb-2">
+    <textarea
+      aria-label={_("Copy to clipboard")}
+      id="code-to-copy"
+      class="form-control col-md-4 col-sm-12"
+      rows="1"
+      readonly
+    ></textarea>
+  </div>
+
+  <div class="row justify-content-center mb-5">
+    <button
+      id="copy-eqtn"
+      type="button"
+      class="btn btn-primary col-md-2 col-sm-6 d-none"
+      data-toggle="tooltip"
+      data-placement="bottom"
+      title={_("Copy to clipboard")}
+    >
+      {_("Copy to clipboard")}
+    </button>
+  </div>
+
+  <div class="row justify-content-center">
+    <button id="remove-all" type="button" class="btn btn-danger btn-sm col-md-2 col-sm-6 d-none">
+      {_("Remove all")}
+    </button>
+  </div>
+
+  <!-- Modal for adding a matrix -->
+  <div aria-label={_("Add a matrix")} id="matrix-modal" class="modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <Subheading id="matrix-modal-title" class="h5 modal-title">{
+            _("Add a matrix")
+          }</Subheading>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="matrix-row">
+            <input
+              aria-label={`${_("Matrix")}, 1, 1`}
+              class="form-control text-center"
+              id="matrix-row-0-col-0"
+              value="1"
+            />
+            <input
+              aria-label={`${_("Matrix")}, 1, 2`}
+              class="form-control text-center"
+              id="matrix-row-0-col-1"
+              value="0"
+            />
+            <input
+              aria-label={`${_("Matrix")}, 1, 3`}
+              class="form-control text-center"
+              id="matrix-row-0-col-2"
+              value="0"
+            />
+          </div>
+
+          <div class="matrix-row">
+            <input
+              aria-label={`${_("Matrix")}, 2, 1`}
+              class="form-control text-center"
+              id="matrix-row-1-col-0"
+              value="0"
+            />
+            <input
+              aria-label={`${_("Matrix")}, 2, 2`}
+              class="form-control text-center"
+              id="matrix-row-1-col-1"
+              value="1"
+            />
+            <input
+              aria-label={`${_("Matrix")}, 2, 3`}
+              class="form-control text-center"
+              id="matrix-row-1-col-2"
+              value="0"
+            />
+          </div>
+          <div class="matrix-row">
+            <input
+              aria-label={`${_("Matrix")}, 3, 1`}
+              class="form-control text-center"
+              id="matrix-row-2-col-0"
+              value="0"
+            />
+            <input
+              aria-label={`${_("Matrix")}, 3, 2`}
+              class="form-control text-center"
+              id="matrix-row-2-col-1"
+              value="0"
+            />
+            <input
+              aria-label={`${_("Matrix")}, 3, 3`}
+              class="form-control text-center"
+              id="matrix-row-2-col-2"
+              value="1"
+            />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary close-modal" data-dismiss="modal">
+            {_("Close")}
+          </button>
+          <button
+            id="add-matrix-from-input"
+            type="button"
+            class="btn btn-primary add-from-input"
+            data-dismiss="modal"
+          >
+            {_("Add matrix")}
+          </button>
+          <button
+            id="update-matrix"
+            type="button"
+            class="btn btn-primary add-from-input d-none"
+            data-dismiss="modal"
+          >
+            {_("Update matrix")}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Modal for adding a vector -->
+  <div aria-label={_("Add a vector")} id="vector-modal" class="modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <Subheading id="vector-modal-title" class="h5 modal-title">{
+            _("Add a vector")
+          }</Subheading>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="matrix-row">
+            <input
+              aria-label={`${_("Vector")}, 1`}
+              class="form-control text-center"
+              id="vector-row-0"
+              value="0"
+            />
+          </div>
+          <div class="matrix-row">
+            <input
+              aria-label={`${_("Vector")}, 2`}
+              class="form-control text-center"
+              id="vector-row-1"
+              value="0"
+            />
+          </div>
+          <div class="matrix-row">
+            <input
+              aria-label={`${_("Vector")}, 3`}
+              class="form-control text-center"
+              id="vector-row-2"
+              value="0"
+            />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary close-modal" data-dismiss="modal">
+            {_("Close")}
+          </button>
+          <button
+            id="add-vector-from-input"
+            type="button"
+            class="btn btn-primary add-from-input"
+            data-dismiss="modal"
+          >
+            {_("Add vector")}
+          </button>
+          <button
+            id="update-vector"
+            type="button"
+            class="btn btn-primary add-from-input d-none"
+            data-dismiss="modal"
+          >
+            {_("Update vector")}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- helper divs so we can access the SVG in the JS file -->
+  <div id="pencil-svg-helper" class="d-none">
+    <Fragment set:html={svg("matrix-simplifier/icons8-pencil")} />
+  </div>
+  <div id="dragger-svg-helper" class="d-none">
+    <Fragment set:html={svg("matrix-simplifier/icons8-drag-reorder")} />
+  </div>
+</div>
+
+<script>
+  import "../support/bootstrap.js";
+  import "./matrix-simplifier.js";
+</script>

@@ -1,0 +1,203 @@
+---
+import { translator } from "../../lib/i18n";
+import { interactiveUrl } from "../../lib/urls";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading, Subheading } = Astro.props;
+const _ = translator(locale);
+
+// in full, since every line break counts
+const basicExample = `.data
+str:  .asciiz "\\n${_("Hello World!")}\\n"
+# ${_("You can change what is between the quotes if you like")}
+
+.text
+.globl main
+
+main:
+${_("# Do the addition\n# For this, we first need to put the values\n# to add into registers ($t0 and $t1)\n# You can change the 30 below to another value")}
+li $t0, 30
+# ${_("You can change the 20 below to another value")}
+li $t1, 20
+
+${_("# Now we can add the values in $t0\n# and $t1, putting the result in special register $a0")}
+add $a0, $t0, $t1
+
+${_("# Set up for printing the value in $a0.\n# A 1 in $v0 means we want to print an integer")}
+li $v0, 1
+
+${_("# The system call looks at what is in $v0\n# and $a0, and knows to print what is in $a0")}
+syscall
+
+${_("# Now we want to print Hello World\n# So we load the (address of the) string into $a0.\n# The address of the string is too big to be stored\n# by one instruction, so we first load the upper half,\n# shift it across, then load the lower half")}
+la $a0, str
+
+# ${_("And put a 4 in $v0 to mean print a string")}
+li $v0, 4
+
+${_("# And just like before syscall looks at\n# $v0 and $a0 and knows to print the string")}
+syscall
+
+# ${_("Nicely end the program")}
+li $v0, 0
+jr $ra
+  `;
+const advancedExample = `${_("# Define the data strings")}
+.data
+go_str:   .asciiz "${_("GO!!!!!")}\\n"
+new_line: .asciiz "\\n"
+
+.text
+${_("# Where should we start?")}
+.globl main
+
+main:
+  ${_("# Put our starting value 5 into register $t0. We will update it as we go")}
+  li $t0, 5
+  ${_("# Put our stopping value 0 into register $t1")}
+  li $t1, 0
+
+${_("# This label is just used for the jumps to refer to")}
+start_loop:
+  ${_("# This says that if the values in $t0 and $t1 are the same,\n  # it should jump down to the end_loop label. This is the\n  # main loop condition")}
+  beq $t0, $t1, end_loop
+  ${_("# These three lines prepare for and print the current int\n  # It must be moved into $a0 for the printing")}
+  move $a0, $t0
+  li $v0, 1
+  syscall
+  ${_("# These three lines print a new line character so that\n  # each number is on a new line")}
+  li $v0, 4
+  la $a0, new_line
+  syscall
+  ${_("# Add -1 to the value in $t0, i.e decrement it by 1")}
+  addi $t0, $t0, -1
+  ${_("# Jump back up to the start_loop label")}
+  j start_loop
+
+${_("# This is the end loop label that we jump to\n# when the loop condition becomes true")}
+end_loop:
+  ${_("# These three lines print the “GO!!!!” string.")}
+  li $v0, 4
+  la $a0, go_str
+  syscall
+  ${_("# And these two lines make the program exit nicely")}
+  li $v0, 0
+  jr $ra
+  `;
+const simulator_link = interactiveUrl(locale, "mips-simulator");
+---
+
+<div class="mb-3 container-fluid padded">
+  <!-- Title Block -->
+  <div id="interactive-mips-assembler" class="row justify-content-center">
+    <Heading class="h1">{_("MIPS Assembler")}</Heading>
+  </div>
+  <div class="row">
+    <div class="col-md-6 col-sm-12">
+      <p>
+        <Fragment
+          set:html={_(
+            '\n          Enter MIPS code below to see the assembler output.<br>\n          Then copy the plain output to the <a href="%(simulator_link)s" target="_blank">MIPS Simulator</a> interactive to run it.<br>\n          <strong>Note:</strong> Only a subset of MIPS is implemented. Comments start with #.<br>\n          ',
+            { simulator_link },
+          )}
+        />
+      </p>
+    </div>
+    <div class="col-md-6 col-sm-12">
+      <details id="details">
+        <summary>{_("Supported Instructions")}</summary>
+        {_("The following instructions are supported by both MIPS interactives")}:<br />
+        <code>sll</code>, <code>jr</code>, <code>add</code>, <code>addu</code>, <code>sub</code>,
+        <code>subu</code>, <code>and</code>, <code>or</code>, <code>xor</code>, <code>nor</code>,
+        <code>beq</code>, <code>bne</code>, <code>addi</code>, <code>addiu</code>,
+        <code>andi</code>, <code>ori</code>, <code>xori</code>, <code>j</code> <br />
+        <Fragment
+          set:html={_(
+            "The <code>la</code>, <code>li</code> and <code>move</code> instructions are also supported and assembled to appropriate instructions from the list.",
+          )}
+        /><br />
+        <Fragment
+          set:html={_(
+            'See all MIPS instructions on <a rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/MIPS_architecture" target="_blank">Wikipedia</a>.',
+          )}
+        />
+      </details>
+    </div>
+  </div>
+
+  <!-- Assembler -->
+  <div class="row justify-content-center">
+    <!-- Input Column -->
+    <div class="col-md-6 col-sm-12 mb-2">
+      <Subheading class="h3">{_("MIPS Input")}</Subheading>
+      <!-- Code Block -->
+      <div class="row textarea-padding">
+        <textarea aria-label={_("MIPS Input")} id="mips-input" class="code">        </textarea>
+      </div>
+    </div>
+
+    <!-- Output Column -->
+    <div class="col-md-6 col-sm-12 mb-2">
+      <Subheading class="h3">{_("Assembler Output")}</Subheading>
+      <div id="assembler-output" class="code scroll"></div>
+    </div>
+  </div>
+
+  <!-- Options Block -->
+  <div class="row justify-content-left">
+    <div class="col-lg-2">
+      <div class="form-group form-check">
+        <input id="show-blank" type="checkbox" class="form-check-input" />
+        <label class="form-check-label" for="show-blank">{_("Show context")}</label>
+      </div>
+      <div class="form-group form-check">
+        <input id="show-instructions" type="checkbox" class="form-check-input" />
+        <label class="form-check-label" aria-describedby="note-block" for="show-instructions">{
+          _("Show details")
+        }</label>
+      </div>
+      <div class="form-group form-check">
+        <input id="show-binary" type="checkbox" class="form-check-input" />
+        <label class="form-check-label" for="show-binary">{_("Binary output")}</label>
+      </div>
+      <div class="form-group form-check">
+        <input id="show-colours" type="checkbox" class="form-check-input" />
+        <label class="form-check-label" for="show-colours">{_("Show colours")}</label>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <button id="reset-adv" type="button" class="btn btn-outline-danger mb-2">
+        {_("Load advanced example")}
+      </button>
+      <button id="reset-basic" type="button" class="btn btn-outline-danger mb-2">
+        {_("Load basic example")}
+      </button>
+    </div>
+    <div class="col-lg-2">
+      <button id="submit-mips" type="button" class="btn btn-success">{_("Assemble!")}</button>
+    </div>
+  </div>
+
+  <!-- Contributions -->
+  <div class="row justify-content-center upper-padding">
+    <p>
+      <Fragment
+        set:html={_(
+          'This simplified Javascript sandbox is based on the work of <a target="_blank" rel="noopener noreferrer" href="https://github.com/alanhogan/online-mips-assembler">Alan J. Hogan</a>.',
+        )}
+      />
+    </p>
+  </div>
+</div>
+
+<!-- Hidden Text: Basic Example Code -->
+<div id="basic-example" class="d-none" set:text={basicExample} />
+
+<!-- Hidden Text: Advanced Example Code -->
+<div id="advanced-example" class="d-none" set:text={advancedExample} />
+
+<script>
+  import "./mips-assembler.js";
+</script>

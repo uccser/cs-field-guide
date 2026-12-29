@@ -1,0 +1,63 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="row mb-3 mx-1 uninteractive bordered">
+  <!-- Header -->
+  <div class="col-7">
+    <div class="row">
+      <!-- Addresses -->
+      <div class="col-4">
+        <div class="row size-half text bordered bottom-bordered">
+          <Fragment set:html={_("Address<br>to")} />
+        </div>
+        <div class="row size-half text">
+          <Fragment set:html={_("Address<br>from")} />
+        </div>
+      </div>
+
+      <!-- Numbers -->
+      <div class="col-4 bordered left-bordered">
+        <div class="row size-half text bordered bottom-bordered">
+          <Fragment set:html={_("ACK<br>number<br>(if ack)")} />
+        </div>
+        <div class="row size-half text">
+          <Fragment set:html={_("Packet<br>number")} />
+        </div>
+      </div>
+
+      <!-- Flags -->
+      <div class="col-4 bordered left-bordered">
+        <div class="row size-five-sixths bordered bottom-bordered">
+          <div class="col">
+            <div class="row size-one-sixth bordered bottom-bordered grey-border"></div>
+            <div class="row size-one-sixth text center-text bordered bottom-bordered grey-border">
+              {_("Flags")}
+            </div>
+            <div class="row size-one-sixth text center-text bordered bottom-bordered grey-border">
+              {_("and")}
+            </div>
+            <div class="row size-one-sixth text center-text bordered bottom-bordered grey-border">
+              {_("options")}
+            </div>
+            <div class="row size-one-sixth bordered bottom-bordered"></div>
+          </div>
+        </div>
+        <div class="row size-one-sixth text center-text">
+          {_("Checksum")}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data -->
+  <div class="col-5 text big-text center-text bordered left-bordered">
+    {_("Data")}
+  </div>
+</div>

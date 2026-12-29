@@ -1,0 +1,41 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<Heading class="h4 text-center">{_("Frequency Analysis")}</Heading>
+<div class="row justify-content-center mb-2">
+  <div class="col-sm-12 col-md-8">
+    <textarea
+      placeholder={_("Enter some text")}
+      class="interactive-frequency-analysis form-control"
+      rows="5"
+      id="interactive-frequency-analysis-input"
+    ></textarea>
+  </div>
+  <div class="col-sm-12 text-center">
+    <button
+      id="interactive-frequency-analysis-button"
+      class="interactive-frequency-analysis btn btn-primary btn-lg my-2"
+    >
+      {_("Analyse!")}
+    </button>
+  </div>
+  <div id="chart" class="d-none col-sm-12 col-md-8 text-center">
+    <canvas id="interactive-frequency-analysis-chart-display"></canvas>
+    <small>
+      {_(
+        "Click a bar to see the exact number of occurences. All characters with 0 occurences are not shown.",
+      )}
+    </small>
+  </div>
+</div>
+
+<script>
+  import "./frequency-analysis.js";
+</script>

@@ -1,0 +1,49 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale } = Astro.props;
+const _ = translator(locale);
+---
+
+<div id="interactive-action-menu" class="container-fluid my-2">
+  <div class="row justify-content-center">
+    <div class="dropdown">
+      <button
+        class="btn btn-secondary dropdown-toggle"
+        type="button"
+        id="interactive-action-menu-button"
+        data-toggle="dropdown"
+        aria-haspopup="true"
+        aria-expanded="false"
+      >
+        {_("Menu")}
+      </button>
+      <div class="dropdown-menu" aria-labelledby="interactive-action-menu-button">
+        <a class="dropdown-item" data-feedback={_("Pizza ordered!")}>
+          {_("Order a pizza")}
+        </a>
+        <a class="dropdown-item" data-feedback={_("TV turned on!")}>
+          {_("Turn on TV")}
+        </a>
+        <a
+          class="dropdown-item"
+          data-feedback={_("Nuclear attack launched... why did you do that?")}
+        >
+          {_("Launch nuclear attack")}
+        </a>
+        <a class="dropdown-item" data-feedback={_("Water boiled!")}>
+          {_("Boil Water")}
+        </a>
+      </div>
+    </div>
+  </div>
+  <p id="interactive-action-menu-feedback"></p>
+</div>
+
+<script>
+  import "../support/bootstrap.js";
+  import "./action-menu.js";
+</script>

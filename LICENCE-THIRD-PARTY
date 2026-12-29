@@ -823,3 +823,145 @@ Modified work Copyright 2014 Contributors
 licensed under MIT/X11 licence.
 third-party-licences/yargs.txt
 ==============================================================================
+
+==============================================================================
+Open Sans
+------------------------------------------------------------------------------
+https://github.com/googlefonts/opensans
+Designed by Steve Matteson
+Copyright 2020 The Open Sans Project Authors (https://github.com/googlefonts/opensans)
+Licensed under the SIL Open Font Licence 1.1.
+third-party-licences/open-sans.txt
+==============================================================================
+
+==============================================================================
+arrows-svg
+------------------------------------------------------------------------------
+https://github.com/sasza2/arrows
+Copyright (c) 2021 sasza
+Licensed under MIT licence.
+third-party-licences/arrows-svg.txt
+==============================================================================
+
+==============================================================================
+assert
+------------------------------------------------------------------------------
+https://github.com/browserify/commonjs-assert
+Copyright Joyent, Inc. and other Node contributors. All rights reserved.
+Licensed under MIT licence.
+third-party-licences/assert.txt
+==============================================================================
+
+==============================================================================
+constants-browserify
+------------------------------------------------------------------------------
+https://github.com/juliangruber/constants-browserify
+By Julian Gruber
+Licensed under MIT licence.
+==============================================================================
+
+==============================================================================
+crypto-browserify
+------------------------------------------------------------------------------
+https://github.com/browserify/crypto-browserify
+Copyright (c) 2013 Dominic Tarr
+Licensed under MIT licence.
+third-party-licences/crypto-browserify.txt
+==============================================================================
+
+==============================================================================
+DataTables
+------------------------------------------------------------------------------
+https://github.com/DataTables/Dist-DataTables
+Includes the arrows for sorting a table (sort_*.png)
+Copyright SpryMedia Limited and other contributors
+Licensed under MIT licence.
+third-party-licences/datatables.txt
+==============================================================================
+
+==============================================================================
+DataTables Buttons
+------------------------------------------------------------------------------
+https://github.com/DataTables/Dist-DataTables-Buttons
+Copyright SpryMedia Limited and other contributors
+Licensed under MIT licence.
+third-party-licences/datatables-buttons.txt
+==============================================================================
+
+==============================================================================
+events
+------------------------------------------------------------------------------
+https://github.com/Gozala/events
+Copyright Joyent, Inc. and other Node contributors.
+Licensed under MIT licence.
+third-party-licences/events.txt
+==============================================================================
+
+==============================================================================
+jQuery UI
+------------------------------------------------------------------------------
+https://github.com/jquery/jquery-ui
+Copyright jQuery Foundation and other contributors, https://jquery.org/
+Licensed under MIT licence.
+third-party-licences/jquery-ui.txt
+==============================================================================
+
+==============================================================================
+JsBarcode
+------------------------------------------------------------------------------
+https://github.com/lindell/JsBarcode
+By Johan Lindell
+Licensed under MIT licence.
+==============================================================================
+
+==============================================================================
+process
+------------------------------------------------------------------------------
+https://github.com/shtylman/node-process
+Copyright (c) 2013 Roman Shtylman <shtylman@gmail.com>
+Licensed under MIT licence.
+third-party-licences/process.txt
+==============================================================================
+
+==============================================================================
+qrcode-generator
+------------------------------------------------------------------------------
+https://github.com/kazuhikoarase/qrcode-generator
+By Kazuhiko Arase
+Licensed under MIT licence.
+==============================================================================
+
+==============================================================================
+stream-browserify
+------------------------------------------------------------------------------
+https://github.com/browserify/stream-browserify
+Copyright (c) James Halliday
+Licensed under MIT licence.
+third-party-licences/stream-browserify.txt
+==============================================================================
+
+==============================================================================
+string_decoder
+------------------------------------------------------------------------------
+https://github.com/nodejs/string_decoder
+Copyright Node.js contributors. All rights reserved.
+Licensed under MIT licence.
+third-party-licences/string-decoder.txt
+==============================================================================
+
+==============================================================================
+"Translation" icon
+------------------------------------------------------------------------------
+https://thenounproject.com/term/translation/987/
+Created by Geremy Good, 2011
+Public Domain.
+Used for the language menu: src/assets/svg/language.svg
+==============================================================================
+
+==============================================================================
+IcoMoon Free
+------------------------------------------------------------------------------
+https://github.com/Keyamoon/IcoMoon-Free
+Created by Keyamoon
+The search icon on the Django site, up to version 3.17.0. Not used since.
+==============================================================================

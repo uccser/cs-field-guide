@@ -1,0 +1,65 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale } = Astro.props;
+const _ = translator(locale);
+---
+
+<div id="firewall-sorting">
+  <div id="firewall-header">
+    <div id="yourIP">
+      <span id="yourIPText"></span>
+    </div>
+  </div>
+  <div id="healthBarContainer">
+    <div id="healthBarLabel">
+      {_("Business Health")}
+    </div>
+    <div id="healthBar"></div>
+  </div>
+  <div id="firewall-body">
+    <div id="contentContainer">
+      <div id="portrait">
+        <img alt={_("Package")} src="/static/interactives/firewall-sorting/img/BoxA.png" id="box" />
+        <div id="packageTagText">
+          <Fragment
+            set:html={_(
+              '\n\t\t\t\t\t<div id="packageSourceIP"> Source IP: <span id="sourceIP"></span> </div>\n\t\t\t\t\t<div id="packageDestinationIP">Destination IP: <span id="destinationIP"></span></div>\n\t\t\t\t\t<div id="packageSourcePort">Source Port: <span id="sourcePort"></span></div>\n\t\t\t\t\t<div id="packageDestinationPort">Destination Port: <span id="destinationPort"></span></div>\n\t\t\t\t\t<button id="restart" class="firewall-button">\n\t\t\t\t\t\tRestart\n\t\t\t\t\t</button>\n\t\t\t\t\t',
+            )}
+          />
+        </div>
+      </div>
+      <div id="buttons">
+        <button id="accept" class="firewall-button">
+          {_("Accept")}
+        </button>
+        <button id="deny" class="firewall-button">
+          {_("Deny")}
+        </button>
+        <div id="warningText">
+          <span id="warningTextDisplay"></span>
+        </div>
+      </div>
+    </div>
+    <div id="rules">
+      <div id="rulesText">
+        <div id="rulesHeading">{_("Rules")}</div>
+        <div id="rulesContent">
+          <div id="destinationIPRule">{_("Only allow packets meant for us")}</div>
+          <div id="sourceIPRule"><span id="rule2"></span> <span id="allowFrom"></span></div>
+          <div id="sourcePortRule"><span id="rule3"></span> <span id="allowFromPort"></span></div>
+          <div id="destinationPortRule">
+            <span id="rule4"></span> <span id="allowToPort"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./firewall-sorting.js";
+</script>

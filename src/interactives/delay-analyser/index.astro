@@ -1,0 +1,69 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading, Subheading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div id="delay-analyser-interactive" class="row mt-3">
+  <div class="col-12 text-center">
+    <Heading class="h1" id="heading">{_("Delay Analyser")}</Heading>
+  </div>
+  <div id="instructions" class="col-sm-12 col-md-5 col-lg-6">
+    <Subheading class="h2 text-center">{_("Instructions")}</Subheading>
+    <ol>
+      <li>
+        {_("Click on any tile of the grid. This will reveal a small tile of a larger image.")}
+      </li>
+      <li>
+        {_(
+          "If you perceived any delay in the tile being revealed, in other words 'it didn't feel like it appeared instantly' then click on this tile again. The tile will be coloured green, indicating that you have decided there was a perceivable delay.",
+        )}
+      </li>
+      <li>
+        {_("If you made a mistake by clicking it, you can change your mind by clicking again.")}
+      </li>
+      <li>{_("Repeat this on all other cells to reveal the complete image.")}</li>
+      <li>{_("View the statistics page to see experiment results.")}</li>
+    </ol>
+    <div class="text-center">
+      <button id="toggle-view" class="btn btn-success btn-lg">
+        {_("View statistics")}
+      </button>
+    </div>
+  </div>
+  <div class="col-sm-12 col-md-7 col-lg-6">
+    <div id="delay-grid"></div>
+    <div id="statistics-div">
+      <p id="statistics-feedback"></p>
+      <table id="statistics-table" class="table">
+        <thead>
+          <tr>
+            <th>{_("Not Perceived")}</th>
+            <th>{_("Perceived")}</th>
+          </tr>
+        </thead>
+        <tbody id="statistics-table-values"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="col-12 text-center">
+    <button id="reset" class="btn btn-danger m-5">
+      {_("Reset experiment")}
+    </button>
+  </div>
+  <div id="footer" class="col-12 text-center text-muted pt-5">
+    <p>
+      <small>
+        {_("Created by Rhem Munro - Adapted by Jack Morgan")}
+      </small>
+    </p>
+  </div>
+</div>
+
+<script>
+  import "./delay-analyser.js";
+</script>

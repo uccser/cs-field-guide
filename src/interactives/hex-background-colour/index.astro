@@ -1,0 +1,42 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div id="interactive-hex-background-colour" class="container">
+  <Heading class="h3" id="interactive-hex-background-colour-heading">{
+    _("RGB Background Colour Changer")
+  }</Heading>
+  <div id="interactive-hex-background-colour-container" class="row my-2">
+    <div class="input-group col-6">
+      <div id="interactive-hex-background-colour-prefix" class="input-group-prepend">
+        <label class="input-group-text" for="interactive-hex-background-colour-input">#</label>
+      </div>
+      <input
+        type="text"
+        maxlength="6"
+        class="form-control"
+        id="interactive-hex-background-colour-input"
+        value="FFFFFF"
+        onfocus="this.value = ''"
+      />
+    </div>
+    <div>
+      <button class="btn btn-primary" id="interactive-hex-background-colour-submit-btn">
+        {_("Change")}
+      </button>
+      <button class="btn btn-primary" id="interactive-hex-background-colour-reset-btn">
+        {_("Reset")}
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./hex-background-colour.js";
+</script>

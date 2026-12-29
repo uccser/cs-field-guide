@@ -1,0 +1,63 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading, Subheading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container">
+  <div class="row text-center">
+    <div class="col-12">
+      <div id="interactive-regular-expression-filter">
+        <Heading class="h3">{_("Regular Expression Filter")}</Heading>
+
+        <button id="interactive-regular-expression-filter-load" class="btn btn-primary">
+          {_("Load word file (2.8MB)")}
+        </button>
+        <button
+          id="interactive-regular-expression-filter-load-more"
+          class="btn btn-sm btn-primary d-none"
+        >
+          {_("Load more")}
+        </button>
+
+        <div id="interactive-regular-expression-filter-loading">
+          <Subheading class="h6">{_("Loading word file...")}</Subheading>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-8" id="interactive-regular-expression-filter-controls">
+            <Subheading class="h5">{_("Regular Expression")}</Subheading>
+            <input
+              id="interactive-regular-expression-filter-regex"
+              type="text"
+              placeholder="Enter expression here"
+              class="form-control mb-2"
+            />
+            <button
+              id="interactive-regular-expression-filter-filter"
+              class="btn btn-primary btn-expand"
+            >
+              {_("Filter words")}
+            </button>
+
+            <p id="interactive-regular-expression-filter-feedback"></p>
+          </div>
+
+          <div class="col-6">
+            <p id="interactive-regular-expression-filter-words" class="text-left"></p>
+          </div>
+        </div>
+
+        <a hidden id="interactive-regular-expression-filter-link" href="./"></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./regular-expression-filter.js";
+</script>

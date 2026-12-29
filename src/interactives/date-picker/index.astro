@@ -1,0 +1,79 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div id="interactive-date-picker">
+  <Heading class="h5">{_("Pick a date")}</Heading>
+  <select
+    aria-label={_("Day")}
+    name="dropdown"
+    id="interactive-date-picker-day"
+    size="1"
+    class="custom-select"
+  >
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+    <option value="4">4</option>
+    <option value="5">5</option>
+    <option value="6">6</option>
+    <option value="7">7</option>
+    <option value="8">8</option>
+    <option value="9">9</option>
+    <option value="10">10</option>
+    <option value="11">11</option>
+    <option value="12">12</option>
+    <option value="13">13</option>
+    <option value="14">14</option>
+    <option value="15">15</option>
+    <option value="16">16</option>
+    <option value="17">17</option>
+    <option value="18">18</option>
+    <option value="19">19</option>
+    <option value="20">20</option>
+    <option value="21">21</option>
+    <option value="22">22</option>
+    <option value="23">23</option>
+    <option value="24">24</option>
+    <option value="25">25</option>
+    <option value="26">26</option>
+    <option value="27">27</option>
+    <option value="28">28</option>
+    <option value="29">29</option>
+    <option value="30">30</option>
+    <option value="31">31</option></select
+  >​
+  <select aria-label={_("Month")} id="interactive-date-picker-month" size="1" class="custom-select">
+    <option value="1">{_("January")}</option>
+    <option value="2">{_("February")}</option>
+    <option value="3">{_("March")}</option>
+    <option value="4">{_("April")}</option>
+    <option value="5">{_("May")}</option>
+    <option value="6">{_("June")}</option>
+    <option value="7">{_("July")}</option>
+    <option value="8">{_("August")}</option>
+    <option value="9">{_("September")}</option>
+    <option value="10">{_("October")}</option>
+    <option value="11">{_("November")}</option>
+    <option value="12">{_("December")}</option></select
+  >​
+  <select
+    aria-label={_("Year")}
+    id="interactive-date-picker-year"
+    size="1"
+    class="custom-select"
+  ></select>
+  <div id="interactive-date-picker-feedback" class="invisible">
+    {_("Do you realise that's not a real date?")}
+  </div>
+</div>
+
+<script>
+  import "./date-picker.js";
+</script>

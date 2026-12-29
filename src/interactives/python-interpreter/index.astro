@@ -1,0 +1,40 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading, Subheading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container mb-3">
+  <div class="row">
+    <div class="col">
+      <div id="interactive-python-interpreter">
+        <form>
+          <Heading class="h4">{_("Program")}</Heading>
+          <textarea
+            aria-label={_("Program")}
+            id="interactive-python-interpreter-code"
+            wrap="off"
+            class="form-control"
+          ></textarea>
+          <button
+            id="interactive-python-interpreter-run"
+            type="button"
+            class="btn btn-primary btn-expand"
+          >
+            {_("Run program")}
+          </button>
+          <Subheading class="h4">{_("Output")}</Subheading>
+          <pre id="interactive-python-interpreter-output" class="form-control"></pre>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./python-interpreter.js";
+</script>

@@ -1,0 +1,93 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container-fluid my-3 text-center">
+  <Heading id="data-vis-title" class="h1 col-12">{_("Data Visualisation")}</Heading>
+  <div id="data-vis-instructions" class="col-12">
+    <div class="col-12">
+      {_(
+        "\n        Find the mode (most common number) of the data below.\n        You will have a limited amount of time to view the data.\n        ",
+      )}
+    </div>
+    <button id="button-start" type="button" class="btn btn-success my-1">{_("Start")}</button>
+  </div>
+  <div id="data-vis-guesser" class="col-12 d-none">
+    <label for="data-vis-selector">{
+      _("What was the mode (most common number) of the data?")
+    }</label>
+    <form class="form-inline justify-content-center">
+      <select id="data-vis-selector" class="form-control text-center d-inline mx-2 my-1" size="1">
+        <option>0</option>
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+        <option>4</option>
+        <option>5</option>
+        <option>6</option>
+        <option>7</option>
+        <option>8</option>
+        <option>9</option>
+      </select>
+      <button id="button-submit" type="button" class="btn btn-secondary d-inline mx-2 my-1">
+        {_("Submit")}
+      </button>
+    </form>
+  </div>
+  <div id="data-vis-next" class="col-12 my-1 d-none">
+    <button id="button-next" type="button" class="btn btn-secondary d-inline mx-2">
+      {_("Continue")}
+    </button>
+    <button id="button-quit" type="button" class="btn btn-danger d-inline mx-2">
+      {_("End Game")}
+    </button>
+  </div>
+  <div id="data-vis-restart" class="col-12 my-1 d-none">
+    <button id="button-restart" type="button" class="btn btn-primary d-inline mx-2">
+      {_("Restart Game")}
+    </button>
+  </div>
+  <div id="data-vis-game" class="col-12 d-none">
+    <table id="data-vis-grid" class="my-3"></table>
+    <canvas
+      id="data-vis-barchart"
+      height="400"
+      width="800"
+      role="img"
+      aria-label="Bar chart showing how many times each value appears in the data."
+    ></canvas>
+    <canvas
+      id="data-vis-piechart"
+      height="400"
+      width="600"
+      role="img"
+      aria-label="Pie chart showing the relative proportions of each value in the data."
+    ></canvas>
+  </div>
+  <div id="data-vis-results" class="col-12 d-none">
+    <table id="data-vis-performance" class="my-3">
+      <tr>
+        <th>{_("Chart type")}</th>
+        <th>{_("Mode (most common value) of data")}</th>
+        <th>{_("Your answer")}</th>
+      </tr>
+    </table>
+    <canvas
+      id="data-vis-results-chart"
+      height="400"
+      width="800"
+      role="img"
+      aria-label="Bar chart to compare your performace with different data visualisations."
+    ></canvas>
+  </div>
+</div>
+
+<script>
+  import "./data-visualisation.js";
+</script>

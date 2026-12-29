@@ -1,0 +1,10 @@
+:where(.interactive[data-interactive="hex-background-colour"]) {
+  #interactive-hex-background-colour-input:focus {
+    -webkit-box-shadow: none;
+    box-shadow: none;
+  }
+
+  #interactive-hex-background-colour-heading {
+    text-align: left;
+  }
+}

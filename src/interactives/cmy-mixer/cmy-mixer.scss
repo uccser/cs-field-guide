@@ -1,0 +1,80 @@
+@import "nouislider/dist/nouislider";
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins";
+
+:where(.interactive[data-interactive="cmy-mixer"]) {
+  #interactive-cmy-mixer .noUi-pips {
+    padding-top: 5px;
+  }
+
+  #interactive-cmy-mixer-container {
+    display: flex;
+    justify-content: space-between;
+    padding-right: 1rem;
+  }
+
+  #interactive-cmy-mixer-result {
+    background: rgb(127, 127, 127);
+    color: rgb(127, 127, 127);
+    border: 1px solid black;
+    box-shadow: 0 0 10px;
+  }
+
+  #interactive-cmy-mixer-sliders > div {
+    padding-bottom: 5rem;
+  }
+
+  #interactive-cmy-mixer-sliders > div:last-child {
+    padding-bottom: 3rem;
+  }
+
+  .interactive-cmy-mixer-slider {
+    margin-top: 0.2rem;
+  }
+
+  /* CMY colours */
+  #interactive-cmy-mixer-sliders > div:nth-child(1) .noUi-connect {
+    background: cyan;
+  }
+  #interactive-cmy-mixer-sliders > div:nth-child(2) .noUi-connect {
+    background: magenta;
+  }
+  #interactive-cmy-mixer-sliders > div:nth-child(3) .noUi-connect {
+    background: yellow;
+  }
+
+  #interactive-cmy-mixer-colour-code {
+    font:
+      1.5rem "Courier New",
+      monospace;
+    word-break: break-word;
+  }
+
+  /* Settings for displaying on different sized screens */
+  @include media-breakpoint-up(xl) {
+    #interactive-cmy-mixer {
+      padding: 10rem;
+    }
+  }
+
+  @include media-breakpoint-up(lg) {
+    #interactive-cmy-mixer {
+      padding: 5rem;
+    }
+  }
+
+  @include media-breakpoint-up(md) {
+    #interactive-cmy-mixer {
+      padding: 2rem;
+    }
+  }
+
+  @include media-breakpoint-down(sm) {
+    // We should avoid using viewport height on mobile devices - https://chanind.github.io/javascript/2019/09/28/avoid-100vh-on-mobile-web.html
+    // Viewport height is used in the centered.html template.
+    #csfg-center-page-content {
+      height: auto !important;
+    }
+  }
+}

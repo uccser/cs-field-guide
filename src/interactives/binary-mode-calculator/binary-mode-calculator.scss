@@ -1,0 +1,42 @@
+:where(.interactive[data-interactive="binary-mode-calculator"]) {
+  #binary-mode-calculator {
+    .calculator {
+      border: 2px solid #d0d0d0;
+      border-radius: 2px;
+      margin-top: 1rem;
+      padding: 0.1rem 0.6rem 0.6rem 0.6rem !important;
+      margin: 0.3rem;
+
+      @media (max-width: 767px) {
+        margin-right: 0;
+        margin-left: 0;
+      }
+    }
+    button {
+      width: 100%;
+      padding: 0;
+      margin: 2px;
+      color: white;
+    }
+    .calculator-input {
+      margin: 0;
+      padding: 0 0.3rem;
+      width: 100%;
+      background-color: #efefef;
+      color: #000;
+      text-align: right;
+      font-size: 1.4rem;
+      border: 1px solid #d0d0d0;
+      border-radius: 2px;
+    }
+    .form-group {
+      @media (max-width: 767px) {
+        margin-right: 0;
+        margin-left: 0;
+      }
+    }
+    .mode-dropdown {
+      background-color: #efefef;
+    }
+  }
+}

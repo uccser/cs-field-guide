@@ -1,0 +1,152 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container mb-3 mt-2" id="interactive-regular-expression-search">
+  <!-- Content -->
+  <div>
+    <Heading class="h3">{_("Regular Expression Search")}</Heading>
+    <p id="interactive-regular-expression-search-regex">
+      {_("Enter a regular expression below to highlight words in the box.")}
+    </p>
+
+    <p>{_("You can edit the text below to use your own text to search.")}</p>
+
+    <textarea
+      aria-label={_("You can edit the text below to use your own text to search.")}
+      id="interactive-regular-expression-search-text"
+      >{
+        _(
+          "\nThe fat cat sat on the mat.\nThe vindication was catastrophic.\nThe bilocation of the cataract required certification.\nThe 42 buffalo baffled them with a pfffffffft sound.\nPennsylvania 6-5000.\nAssorted exhalations: pfft pffft pft.\nWas that a match or was it not?",
+        )
+      }</textarea>
+  </div>
+
+  <!-- Quick Reference Guide -->
+  <div>
+    <button
+      class="btn btn-secondary my-2"
+      type="button"
+      data-toggle="collapse"
+      data-target="#quick-reference"
+    >
+      {_("Quick Reference Guide")}
+    </button>
+
+    <div class="collapse" id="quick-reference">
+      <table class="table table-striped table-sm">
+        <thead class="thead-dark">
+          <tr>
+            <th scope="col">{_("Expression")}</th>
+            <th scope="col">{_("Description")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>a?</td>
+            <td>{_("Zero or one of a")}</td>
+          </tr>
+          <tr>
+            <td>a*</td>
+            <td>{_("Zero or more of a")}</td>
+          </tr>
+          <tr>
+            <td>a+</td>
+            <td>{_("One or more of a")}</td>
+          </tr>
+          <tr>
+            <td>a{"{"}3{"}"}</td>
+            <td>{_("Exactly 3 of a")}</td>
+          </tr>
+          <tr>
+            <td>a{"{"}3,{"}"}</td>
+            <td>{_("3 or more of a")}</td>
+          </tr>
+          <tr>
+            <td>a{"{"}3,6{"}"}</td>
+            <td>{_("Between 3 and 6 of a")}</td>
+          </tr>
+          <tr>
+            <td>[^abc]</td>
+            <td>{_("Any single character except: a, b, or c")}</td>
+          </tr>
+          <tr>
+            <td>[a-z]</td>
+            <td>{_("Any single character in the range a-z")}</td>
+          </tr>
+          <tr>
+            <td>[a-zA-Z]</td>
+            <td>{_("Any single character in the range a-z or A-Z")}</td>
+          </tr>
+          <tr>
+            <td>^</td>
+            <td>{_("Start of line")}</td>
+          </tr>
+          <tr>
+            <td>$</td>
+            <td>{_("End of line")}</td>
+          </tr>
+          <tr>
+            <td>\A</td>
+            <td>{_("Start of string")}</td>
+          </tr>
+          <tr>
+            <td>\z</td>
+            <td>{_("End of string")}</td>
+          </tr>
+          <tr>
+            <td>.</td>
+            <td>{_("Any single character")}</td>
+          </tr>
+          <tr>
+            <td>\s</td>
+            <td>{_("Any whitespace character")}</td>
+          </tr>
+          <tr>
+            <td>\S</td>
+            <td>{_("Any non-whitespace character")}</td>
+          </tr>
+          <tr>
+            <td>\d</td>
+            <td>{_("Any digit")}</td>
+          </tr>
+          <tr>
+            <td>\D</td>
+            <td>{_("Any non-digit")}</td>
+          </tr>
+          <tr>
+            <td>\w</td>
+            <td>{_("Any word character (letter, number, underscore)")}</td>
+          </tr>
+          <tr>
+            <td>\W</td>
+            <td>{_("Any non-word character")}</td>
+          </tr>
+          <tr>
+            <td>\b</td>
+            <td>{_("Any word boundary")}</td>
+          </tr>
+          <tr>
+            <td>(...)</td>
+            <td>{_("Capture everything enclosed")}</td>
+          </tr>
+          <tr>
+            <td>(a|b)</td>
+            <td>{_("a or b")}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "../support/bootstrap.js";
+  import "./regular-expression-search.js";
+</script>

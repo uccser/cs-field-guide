@@ -1,0 +1,261 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div id="sorting-algorithms-interactive" class="row mt-3">
+  <div class="col-12 text-center">
+    <Heading class="h1" id="heading">{_("Sorting Algorithms")}</Heading>
+  </div>
+  <div id="content" class="container">
+    <div
+      id="sorting-algorithms-interactive-item-unsorted-row-1"
+      class="d-flex justify-content-between mb-3"
+    >
+      <div class="dashed-box square">
+        <div id="group-0" class="sorting-box">
+          <img
+            alt={`${_("Box")} 1`}
+            id="img-0"
+            class="box-img"
+            data-weight=""
+            src="/static/img/interactives/colourful-box-images/square1-256px.png"
+          />
+        </div>
+      </div>
+
+      <div class="dashed-box square">
+        <div id="group-1" class="sorting-box">
+          <img
+            alt={`${_("Box")} 2`}
+            id="img-1"
+            class="box-img"
+            data-weight=""
+            src="/static/img/interactives/colourful-box-images/square2-256px.png"
+          />
+        </div>
+      </div>
+
+      <div class="dashed-box square">
+        <div id="group-2" class="sorting-box">
+          <img
+            alt={`${_("Box")} 3`}
+            id="img-2"
+            class="box-img"
+            data-weight=""
+            src="/static/img/interactives/colourful-box-images/square3-256px.png"
+          />
+        </div>
+      </div>
+
+      <div class="dashed-box square">
+        <div id="group-3" class="sorting-box">
+          <img
+            alt={`${_("Box")} 4`}
+            id="img-3"
+            class="box-img"
+            data-weight=""
+            src="/static/img/interactives/colourful-box-images/square4-256px.png"
+          />
+        </div>
+      </div>
+
+      <div class="dashed-box square">
+        <div id="group-4" class="sorting-box">
+          <img
+            alt={`${_("Box")} 5`}
+            id="img-4"
+            class="box-img"
+            data-weight=""
+            src="/static/img/interactives/colourful-box-images/square5-256px.png"
+          />
+        </div>
+      </div>
+
+      <div class="dashed-box square">
+        <div id="group-5" class="sorting-box">
+          <img
+            alt={`${_("Box")} 6`}
+            id="img-5"
+            class="box-img"
+            data-weight=""
+            src="/static/img/interactives/colourful-box-images/square6-256px.png"
+          />
+        </div>
+      </div>
+
+      <div class="dashed-box square">
+        <div id="group-6" class="sorting-box">
+          <img
+            alt={`${_("Box")} 7`}
+            id="img-6"
+            class="box-img"
+            data-weight=""
+            src="/static/img/interactives/colourful-box-images/square7-256px.png"
+          />
+        </div>
+      </div>
+
+      <div class="dashed-box square">
+        <div id="group-7" class="sorting-box">
+          <img
+            alt={`${_("Box")} 8`}
+            id="img-7"
+            class="box-img"
+            data-weight=""
+            src="/static/img/interactives/colourful-box-images/square8-256px.png"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="sorting-algorithms-interactive-item-unsorted-row-2"
+      class="d-none justify-content-between mb-3"
+    >
+      <div class="dashed-box square"></div>
+      <div class="dashed-box square"></div>
+      <div class="dashed-box square"></div>
+      <div class="dashed-box square"></div>
+      <div class="dashed-box square"></div>
+      <div class="dashed-box square"></div>
+      <div class="dashed-box square"></div>
+      <div class="dashed-box square"></div>
+    </div>
+
+    <div id="sorting-algorithms-interactive-item-scales" class="d-flex justify-content-center">
+      <div id="left-weight-content" class="dashed-box square"></div>
+      <img
+        alt={_("Scales")}
+        id="scale"
+        class="item-box-content point-up square"
+        src="/static/interactives/sorting-algorithms/assets/scalebar-sheet0.png"
+      />
+      <div id="right-weight-content" class="dashed-box square"></div>
+    </div>
+
+    <div class="row mb-3 justify-content-center">
+      <div id="eyecons" class="d-none">
+        <img
+          alt=""
+          id="eye-open"
+          class="d-none mr-1"
+          src="/static/interactives/sorting-algorithms/assets/icons8-eye-80-scaled.png"
+        />
+        <img
+          alt=""
+          id="eye-closed"
+          class="mr-1"
+          src="/static/interactives/sorting-algorithms/assets/icons8-closed-eye-80-scaled.png"
+        />
+      </div>
+      <p class="text-center">
+        {_("Points to heavier box")}
+      </p>
+    </div>
+
+    <div
+      id="sorting-algorithms-interactive-item-sorted-row"
+      class="d-flex justify-content-between mb-1"
+    >
+      <div class="dashed-box square"></div>
+      <div class="dashed-box square"></div>
+      <div class="dashed-box square"></div>
+      <div class="dashed-box square"></div>
+      <div class="dashed-box square"></div>
+      <div class="dashed-box square"></div>
+      <div class="dashed-box square"></div>
+      <div class="dashed-box square"></div>
+    </div>
+
+    <div class="d-flex justify-content-between mb-3 px-1">
+      <strong>
+        {_("Lightest box")}
+      </strong>
+      <strong>
+        {_("Heaviest box")}
+      </strong>
+    </div>
+
+    <div class="text-center">
+      <div id="check-order-result-text-feedback" class="h5">
+        <br />
+      </div>
+      <div class="mb-1">
+        <button class="btn btn-primary" type="button" id="check-sorted-button">
+          {_("Check Order")}
+        </button>
+        <button class="btn btn-warning" type="button" id="reset-button">{_("Reset")}</button>
+      </div>
+      <div class="mb-1">
+        <button class="btn btn-danger" type="button" id="reshuffle-button">
+          {_("Reshuffle weights")}
+        </button>
+      </div>
+      <p id="comparison-counter-text"></p>
+      <button class="btn btn-secondary btn-sm" type="button" id="toggle-second-row">
+        {_("Loading")}
+      </button>
+    </div>
+  </div>
+  <!-- Invisible images for peeking -->
+  <div id="image-store" class="d-none">
+    <img
+      alt="1"
+      id="number-1"
+      class="item-weight"
+      src="/static/interactives/sorting-algorithms/assets/icons8-number-1.png"
+    />
+    <img
+      alt="2"
+      id="number-2"
+      class="item-weight"
+      src="/static/interactives/sorting-algorithms/assets/icons8-number-2.png"
+    />
+    <img
+      alt="3"
+      id="number-3"
+      class="item-weight"
+      src="/static/interactives/sorting-algorithms/assets/icons8-number-3.png"
+    />
+    <img
+      alt="4"
+      id="number-4"
+      class="item-weight"
+      src="/static/interactives/sorting-algorithms/assets/icons8-number-4.png"
+    />
+    <img
+      alt="5"
+      id="number-5"
+      class="item-weight"
+      src="/static/interactives/sorting-algorithms/assets/icons8-number-5.png"
+    />
+    <img
+      alt="6"
+      id="number-6"
+      class="item-weight"
+      src="/static/interactives/sorting-algorithms/assets/icons8-number-6.png"
+    />
+    <img
+      alt="7"
+      id="number-7"
+      class="item-weight"
+      src="/static/interactives/sorting-algorithms/assets/icons8-number-7.png"
+    />
+    <img
+      alt="8"
+      id="number-8"
+      class="item-weight"
+      src="/static/interactives/sorting-algorithms/assets/icons8-number-8.png"
+    />
+  </div>
+</div>
+
+<script>
+  import "./sorting-algorithms.js";
+</script>

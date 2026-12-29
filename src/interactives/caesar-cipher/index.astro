@@ -1,0 +1,52 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading, Subheading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="row container-fluid" data-iframe-height>
+  <div class="col-sm-12 col-md-4">
+    <Heading class="h4">{_("Plaintext")}</Heading>
+    <textarea
+      aria-label={_("Plaintext")}
+      id="interactive-caesar-plaintext"
+      class="form-control mb-1"
+      rows="5"
+    ></textarea>
+    <button id="interactive-caesar-encrypt" type="button" class="btn btn-primary btn-expand mb-2">
+      {_("Encrypt")}
+    </button>
+  </div>
+  <div class="col-sm-12 col-md-4">
+    <Subheading class="h4">{_("Rotation Amount")}</Subheading>
+    <input
+      aria-label={_("Rotation Amount")}
+      id="interactive-caesar-key-input"
+      type="number"
+      min="1"
+      max="26"
+      value="1"
+      class="interactive-input form-control mb-2"
+    />
+  </div>
+  <div class="col-sm-12 col-md-4">
+    <Subheading class="h4">{_("Ciphertext")}</Subheading>
+    <textarea
+      aria-label={_("Ciphertext")}
+      id="interactive-caesar-ciphertext"
+      class="form-control mb-1"
+      rows="5"
+    ></textarea>
+    <button id="interactive-caesar-decrypt" type="button" class="btn btn-primary btn-expand">
+      {_("Decrypt")}
+    </button>
+  </div>
+</div>
+
+<script>
+  import "./caesar-cipher.js";
+</script>

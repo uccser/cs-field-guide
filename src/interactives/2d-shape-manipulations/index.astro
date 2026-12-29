@@ -1,0 +1,338 @@
+---
+import { translator } from "../../lib/i18n";
+import { interactiveUrl } from "../../lib/urls";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="row mb-3 shape-manipulations">
+  <div class="col no-margins" role="group">
+    <title>{_("2D Shape Manipulations")}</title>
+    <div id="container">
+      <div id="warning">
+        <label>{_("This interactive is designed for screens larger than 600x600px.")}</label>
+      </div>
+
+      <svg class="svg-background" width="100%" height="100%">
+        <polygon id="target-polygon" points="0,0 0,0 0,0 0,0 0,0 0,0 0,0" />
+        <polygon id="dynamic-polygon" points="0,0 0,0 0,0 0,0 0,0 0,0 0,0" />
+        <circle id="c0" cx="0" cy="0" r="3" />
+        <circle id="c1" cx="0" cy="0" r="3" />
+        <circle id="c2" cx="0" cy="0" r="3" />
+        <circle id="c3" cx="0" cy="0" r="3" />
+        <circle id="c4" cx="0" cy="0" r="3" />
+        <circle id="c5" cx="0" cy="0" r="3" />
+        <circle id="c6" cx="0" cy="0" r="3" />
+      </svg>
+
+      <div id="shape-manipulation" class="container-fluid">
+        <div class="row justify-content-center">
+          <label id="y-label">y</label>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <div id="instructions">
+              <div class="h1" id="title"></div>
+              <p id="task"></p>
+              <div class="dropdown d-none" id="config-dropdown">
+                <button
+                  class="btn btn-secondary dropdown-toggle"
+                  type="button"
+                  id="config-changer"
+                  data-toggle="dropdown"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                >
+                  {_("Select a configuration")}
+                </button>
+                <div class="dropdown-menu" aria-labelledby="config-changer">
+                  <a
+                    class="dropdown-item"
+                    id="coord-translate"
+                    href={`${interactiveUrl(locale, "2d-shape-manipulations")}?config=coord-translate&showIndex`}
+                  >
+                    {_("Coordinates: Translation")}</a
+                  >
+                  <a
+                    class="dropdown-item"
+                    id="coord-scale"
+                    href={`${interactiveUrl(locale, "2d-shape-manipulations")}?config=coord-scale&showIndex`}
+                  >
+                    {_("Coordinates: Scaling")}</a
+                  >
+                  <a
+                    class="dropdown-item"
+                    id="coord-scale-translate"
+                    href={`${interactiveUrl(locale, "2d-shape-manipulations")}?config=coord-scale-translate&showIndex`}
+                  >
+                    {_("Coordinates: Scaling and Translation")}</a
+                  >
+                  <a
+                    class="dropdown-item"
+                    id="coord-swap"
+                    href={`${interactiveUrl(locale, "2d-shape-manipulations")}?config=coord-swap&showIndex`}
+                  >
+                    {_("Coordinates: Swapping Coordinates")}</a
+                  >
+                  <a
+                    class="dropdown-item"
+                    id="matrix-scale"
+                    href={`${interactiveUrl(locale, "2d-shape-manipulations")}?config=matrix-scale&showIndex`}
+                  >
+                    {_("Matrix: Scaling")}</a
+                  >
+                  <a
+                    class="dropdown-item"
+                    id="matrix-rotate"
+                    href={`${interactiveUrl(locale, "2d-shape-manipulations")}?config=matrix-rotate&showIndex`}
+                  >
+                    {_("Matrix: Rotation")}</a
+                  >
+                  <a
+                    class="dropdown-item"
+                    id="matrix-translate"
+                    href={`${interactiveUrl(locale, "2d-shape-manipulations")}?config=matrix-translate&showIndex`}
+                  >
+                    {_("Matrix: Translation")}</a
+                  >
+                  <a
+                    class="dropdown-item"
+                    id="matrix-scale-translate"
+                    href={`${interactiveUrl(locale, "2d-shape-manipulations")}?config=matrix-scale-translate&showIndex`}
+                  >
+                    {_("Matrix: Scaling and Translation I")}</a
+                  >
+                  <a
+                    class="dropdown-item"
+                    id="matrix-scale-translate-2"
+                    href={`${interactiveUrl(locale, "2d-shape-manipulations")}?config=matrix-scale-translate-2&showIndex`}
+                  >
+                    {_("Matrix: Scaling and Translation II")}</a
+                  >
+                  <a
+                    class="dropdown-item"
+                    id="matrix-scale-translate-3"
+                    href={`${interactiveUrl(locale, "2d-shape-manipulations")}?config=matrix-scale-translate-3&showIndex`}
+                  >
+                    {_("Matrix: Scaling and Translation III")}</a
+                  >
+                  <a
+                    class="dropdown-item"
+                    id="matrix-rotate-translate"
+                    href={`${interactiveUrl(locale, "2d-shape-manipulations")}?config=matrix-rotate-translate&showIndex`}
+                  >
+                    {_("Matrix: Rotation and Translation")}</a
+                  >
+                  <a
+                    class="dropdown-item"
+                    id="matrix-rotate-scale-translate"
+                    href={`${interactiveUrl(locale, "2d-shape-manipulations")}?config=matrix-rotate-scale-translate&showIndex`}
+                  >
+                    {_("Matrix: Multiple Transformation Challenge I")}</a
+                  >
+                  <a
+                    class="dropdown-item"
+                    id="matrix-rotate-scale-translate-2"
+                    href={`${interactiveUrl(locale, "2d-shape-manipulations")}?config=matrix-rotate-scale-translate-2&showIndex`}
+                  >
+                    {_("Matrix: Multiple Transformation Challenge II")}</a
+                  >
+                  <a
+                    class="dropdown-item"
+                    id="matrix-single"
+                    href={`${interactiveUrl(locale, "2d-shape-manipulations")}?config=matrix-single&showIndex`}
+                  >
+                    {_("Matrix: Single Matrix Challenge")}</a
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div id="modules">
+              <div id="coordinates">
+                <div id="heading">
+                  <p>x</p>
+                  <p>y</p>
+                </div>
+                <div node-id="c0">
+                  <input aria-label={`${_("Point")} 1, x`} class="input-box" id="p0-input-x" />
+                  <input aria-label={`${_("Point")} 1, y`} class="input-box" id="p0-input-y" />
+                </div>
+                <div node-id="c1">
+                  <input aria-label={`${_("Point")} 2, x`} class="input-box" id="p1-input-x" />
+                  <input aria-label={`${_("Point")} 2, y`} class="input-box" id="p1-input-y" />
+                </div>
+                <div node-id="c2">
+                  <input aria-label={`${_("Point")} 3, x`} class="input-box" id="p2-input-x" />
+                  <input aria-label={`${_("Point")} 3, y`} class="input-box" id="p2-input-y" />
+                </div>
+                <div node-id="c3">
+                  <input aria-label={`${_("Point")} 4, x`} class="input-box" id="p3-input-x" />
+                  <input aria-label={`${_("Point")} 4, y`} class="input-box" id="p3-input-y" />
+                </div>
+                <div node-id="c4">
+                  <input aria-label={`${_("Point")} 5, x`} class="input-box" id="p4-input-x" />
+                  <input aria-label={`${_("Point")} 5, y`} class="input-box" id="p4-input-y" />
+                </div>
+                <div node-id="c5">
+                  <input aria-label={`${_("Point")} 6, x`} class="input-box" id="p5-input-x" />
+                  <input aria-label={`${_("Point")} 6, y`} class="input-box" id="p5-input-y" />
+                </div>
+                <div node-id="c6">
+                  <input aria-label={`${_("Point")} 7, x`} class="input-box" id="p6-input-x" />
+                  <input aria-label={`${_("Point")} 7, y`} class="input-box" id="p6-input-y" />
+                </div>
+              </div>
+
+              <div id="matrices">
+                <div id="matrix-first-scale">
+                  <Heading class="h2">{_("Multiplication Matrix")}</Heading>
+
+                  <!-- default value is identity matrix -->
+                  <div class="matrix-row">
+                    <input
+                      aria-label={`${_("Multiplication Matrix")}, 1, 1`}
+                      class="input-box"
+                      id="matrix-first-scale-row-0-col-0"
+                      value="1"
+                    />
+                    <input
+                      aria-label={`${_("Multiplication Matrix")}, 1, 2`}
+                      class="input-box"
+                      id="matrix-first-scale-row-0-col-1"
+                      value="0"
+                    />
+                  </div>
+
+                  <div class="matrix-row">
+                    <input
+                      aria-label={`${_("Multiplication Matrix")}, 2, 1`}
+                      class="input-box"
+                      id="matrix-first-scale-row-1-col-0"
+                      value="0"
+                    />
+                    <input
+                      aria-label={`${_("Multiplication Matrix")}, 2, 2`}
+                      class="input-box"
+                      id="matrix-first-scale-row-1-col-1"
+                      value="1"
+                    />
+                  </div>
+                </div>
+
+                <div id="matrix-first-translate">
+                  <Heading class="h2">{_("Translation Matrix")}</Heading>
+
+                  <!-- default value is identity matrix -->
+                  <div class="matrix-row">
+                    <input
+                      aria-label={`${_("Addition Matrix")}, 1`}
+                      class="input-box"
+                      id="matrix-first-translate-row-0-col-0"
+                      value="0"
+                    />
+                  </div>
+
+                  <div class="matrix-row">
+                    <input
+                      aria-label={`${_("Addition Matrix")}, 2`}
+                      class="input-box"
+                      id="matrix-first-translate-row-1-col-0"
+                      value="0"
+                    />
+                  </div>
+                </div>
+
+                <div id="matrix-second-scale">
+                  <Heading class="h2">{_("Multiplication Matrix")}</Heading>
+
+                  <!-- default value is identity matrix -->
+                  <div class="matrix-row">
+                    <input
+                      aria-label={`${_("Multiplication Matrix")}, 1, 1`}
+                      class="input-box"
+                      id="matrix-second-scale-row-0-col-0"
+                      value="1"
+                    />
+                    <input
+                      aria-label={`${_("Multiplication Matrix")}, 1, 2`}
+                      class="input-box"
+                      id="matrix-second-scale-row-0-col-1"
+                      value="0"
+                    />
+                  </div>
+
+                  <div class="matrix-row">
+                    <input
+                      aria-label={`${_("Multiplication Matrix")}, 2, 1`}
+                      class="input-box"
+                      id="matrix-second-scale-row-1-col-0"
+                      value="0"
+                    />
+                    <input
+                      aria-label={`${_("Multiplication Matrix")}, 2, 2`}
+                      class="input-box"
+                      id="matrix-second-scale-row-1-col-1"
+                      value="1"
+                    />
+                  </div>
+                </div>
+
+                <div id="matrix-second-translate">
+                  <Heading class="h2">{_("Translation Matrix")}</Heading>
+
+                  <!-- default value is identity matrix -->
+                  <div class="matrix-row">
+                    <input
+                      aria-label={`${_("Addition Matrix")}, 1`}
+                      class="input-box"
+                      id="matrix-second-translate-row-0-col-0"
+                      value="0"
+                    />
+                  </div>
+
+                  <div class="matrix-row">
+                    <input
+                      aria-label={`${_("Addition Matrix")}, 2`}
+                      class="input-box"
+                      id="matrix-second-translate-row-1-col-0"
+                      value="0"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div id="coord-buttons">
+                <button id="get-new-coordinates-button">{_("Update")}</button>
+                <button id="reset-coordinates-button">{_("Reset")}</button>
+              </div>
+
+              <div id="matrix-buttons">
+                <button id="matrix-operations-button">{_("Update")}</button>
+                <button id="reset-matrices-button">{_("Reset")}</button>
+              </div>
+              <label id="instant-update-label"
+                ><input class="input-box" type="checkbox" id="instant-update-check" checked />{_(
+                  "Instant Update",
+                )}</label
+              >
+            </div>
+          </div>
+          <div class="col">
+            <label id="x-label">x</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "../support/bootstrap.js";
+  import "./2d-shape-manipulations.js";
+</script>

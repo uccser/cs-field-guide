@@ -1,0 +1,58 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container">
+  <div id="lzw-compression">
+    <Heading class="h3" id="heading">{_("LZW Compression")}</Heading>
+    <div id="lzw-compression-wrapper">
+      <div id="lzw-compression-left">
+        <div class="lzw-compression-to-compress-block" id="lzw-compression-to-compress">
+          <p>{_("Message to compress")}:</p>
+          <textarea
+            aria-label={_("Message to compress")}
+            class="form-control"
+            rows="5"
+            id="lzw-compression-input"
+          ></textarea>
+          <button
+            id="lzw-compression-compress-button"
+            class="btn btn-primary btn-block"
+            type="button"
+          >
+            {_("Compress")} &rarr;
+          </button>
+        </div>
+        <p>{_("Compressed message")}:</p>
+        <div id="lzw-compression-encoded-text"></div>
+      </div>
+      <div id="lzw-compression-right">
+        <p>{_("Generated Dictionary")}:</p>
+        <div id="lzw-compression-dictionary">
+          <div
+            id="lzw-compression-dictionary-col-1"
+            class="lzw-compression-dictionary-column"
+          ></div>
+          <div
+            id="lzw-compression-dictionary-col-2"
+            class="lzw-compression-dictionary-column"
+          ></div>
+          <div
+            id="lzw-compression-dictionary-col-3"
+            class="lzw-compression-dictionary-column"
+          ></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "./lzw-compression.js";
+</script>

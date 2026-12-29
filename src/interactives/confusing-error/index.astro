@@ -1,0 +1,40 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container uninteractive">
+  <div class="row justify-content-center">
+    <div class="card col-lg-8 col-xs-12">
+      <div class="card-body text-left">
+        <Heading class="h6 card-title">{
+          _(
+            "This configuration will cause your backup device's status light to blink amber. Are you sure you want to continue?",
+          )
+        }</Heading>
+        <img
+          alt=""
+          class="float-left icon-4 mr-2"
+          src="/static/interactives/confusing-error/img/icons8-data-backup-100.png"
+        />
+        <p class="card-text">
+          <small>{
+            _(
+              "Click Ignore to prevent your backup device's status light from blinking amber for this problem.",
+            )
+          }</small>
+        </p>
+        <div class="text-right">
+          <button type="button" class="btn btn-outline-dark btn-sm mr-5">{_("Skip")}</button>
+          <button type="button" class="btn btn-outline-dark btn-sm">{_("Cancel")}</button>
+          <button type="button" class="btn btn-primary btn-sm">{_("Ignore")}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

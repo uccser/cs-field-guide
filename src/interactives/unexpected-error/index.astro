@@ -1,0 +1,27 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="card">
+      <div class="card-header text-left">
+        {_("Audio Player")}
+      </div>
+      <div class="card-body text-left">
+        <p class="card-text text-primary">{_("An error occurred while troubleshooting:")}</p>
+        <p class="card-text">
+          <small>{
+            _("An unexpected error has occurred. The troubleshooting wizard can't continue.")
+          }</small>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

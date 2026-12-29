@@ -1,0 +1,103 @@
+---
+import { translator } from "../../lib/i18n";
+import type { InteractiveProps } from "../support/props";
+
+type Props = InteractiveProps;
+
+const { locale, Heading } = Astro.props;
+const _ = translator(locale);
+---
+
+<div class="row mb-3 mx-1 uninteractive">
+  <Heading class="h1 col-12 text-center heading">{_("UDP Packet Layers")}</Heading>
+  <div class="col-4">
+    <div class="row udp-text">
+      {_("Application")}
+    </div>
+    <div class="row udp-text">
+      {_("Transport")}
+    </div>
+    <div class="row udp-text">
+      {_("Internet")}
+    </div>
+    <div class="row udp-text">
+      {_("Link")}
+    </div>
+  </div>
+
+  <div class="col-8">
+    <div class="row">
+      <!-- Application Layer -->
+      <div class="col-6 square triple border-0 center-vertical data-text frame">
+        <!-- This text crosses multiple divs, so write it out of the way,
+        then shift it to where its needed in css -->
+        {_("Frame data")}
+      </div>
+      <div class="col-2 square border-bottom-0 app-data center-vertical data-text">
+        {_("Data")}
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-6 square triple short border-0"></div>
+      <div class="col-2 square short border-bottom-0"></div>
+    </div>
+    <div class="row">
+      <!-- Transport Layer -->
+      <div class="col-4 square double border-0 center-vertical data-text packet">
+        <!-- This text crosses multiple divs, so write it out of the way,
+          then shift it to where its needed in css -->
+        {_("Packet data")}
+      </div>
+      <div class="col-2 square border-bottom-0 border-right-0 trans-data data-text">
+        <Fragment set:html={_("UDP<br>header")} />
+      </div>
+      <div class="col-2 square border-bottom-0 app-data data-text">
+        <Fragment set:html={_("UDP<br>data")} />
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-4 square double short border-0"></div>
+      <div class="col-2 square short border-bottom-0 border-right-0"></div>
+      <div class="col-2 square short border-left-0 border-bottom-0"></div>
+    </div>
+    <div class="row">
+      <!-- Internet Layer -->
+      <div class="col-2 square border-0"></div>
+      <div class="col-2 square border-bottom-0 border-right-0 ip-data data-text">
+        <Fragment set:html={_("Packet<br>header")} />
+      </div>
+      <div
+        class="col-2 square border-bottom-0 border-right-0 trans-data center-vertical text-right"
+      ></div>
+      <div
+        class="col-2 square border-left-0 border-bottom-0 app-data center-vertical text-left"
+      ></div>
+    </div>
+    <div class="row">
+      <div class="col-2 square short border-0"></div>
+      <div class="col-2 square short border-bottom-0 border-right-0"></div>
+      <div class="col-2 square short border-left-0 border-bottom-0 border-right-0"></div>
+      <div class="col-2 square short border-left-0 border-bottom-0"></div>
+    </div>
+    <div class="row">
+      <!-- Link Layer -->
+      <div class="col-2 square border-right-0 link-data data-text">
+        <Fragment set:html={_("Frame<br>header")} />
+      </div>
+      <div class="col-2 square border-right-0 ip-data"></div>
+      <div class="col-2 square border-left-0 border-right-0 trans-data center-vertical"></div>
+      <div class="col-2 square border-left-0 app-data"></div>
+      <div class="col-2 square border-left-0 link-data data-text">
+        <Fragment set:html={_("Frame<br>footer")} />
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="text-center licence-text">
+  <Fragment
+    set:html={_(
+      '\n    Recreated from <a href="https://commons.wikimedia.org/wiki/File:UDP_encapsulation.svg" target="_blank">this image by Cburnett</a><br>\n    Licenced under the <a href="https://en.wikipedia.org/wiki/Creative_Commons" target="_blank">Creative Commons</a> <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.en" target="_blank">Attribution-Share Alike 3.0 Unported</a> licence\n    ',
+    )}
+  />
+</div>
