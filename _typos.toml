@@ -19,5 +19,3 @@ extend-exclude = [
 # contributors' names
 waas = "waas"
 cornel = "cornel"
-# in a sentence translations are keyed by, so it's fixed with the translators
-commerical = "commerical"
